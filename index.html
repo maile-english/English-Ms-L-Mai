@@ -78,7 +78,6 @@
 
     <!-- MÀN HÌNH LÀM BÀI TRỰC TIẾP -->
     <div id="student-quiz-card" class="hidden fade-in">
-      <!-- Banner nhập tên nhanh khi mở trực tiếp từ link bài giao -->
       <div id="direct-name-banner" class="hidden mb-4 bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 shadow-sm fade-in">
         <label class="block text-xs font-bold uppercase text-amber-800 mb-1">Em đang mở bài giao trực tiếp — Nhập Họ và tên trước khi nộp bài nhé:</label>
         <input type="text" id="direct-student-name-input" oninput="syncDirectStudentName(this.value)" placeholder="Nhập họ và tên của em (Ví dụ: Nguyễn Văn An)..." class="w-full px-3.5 py-2 rounded-xl border border-amber-400 bg-white text-sm font-semibold outline-none focus:ring-2 focus:ring-teal-500" />
@@ -148,8 +147,11 @@
         <button onclick="switchTeacherTab('results')" id="t-tab-results" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Kết quả</button>
       </div>
       <div class="flex items-center gap-1.5">
-        <button onclick="openApiKeyModal()" title="Cài đặt khóa AI" class="px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold flex items-center gap-1">
-          <span>Khóa AI</span>
+        <button onclick="openFirebaseModal()" title="Đồng bộ Đám mây" class="px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">
+          Đồng bộ Web
+        </button>
+        <button onclick="openApiKeyModal()" title="Cài đặt khóa AI" class="px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold">
+          Khóa AI
         </button>
         <button onclick="openChangePassModal()" title="Đổi mật khẩu" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
           Đổi MK
@@ -281,7 +283,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: BÀI TẬP (CÓ NÚT CHỈNH SỬA, XÓA, CHIẾU TV CHO TỪNG BÀI) -->
+    <!-- TAB 2: BÀI TẬP -->
     <section id="teacher-sec-exercises" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
@@ -372,7 +374,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: KẾT QUẢ & XEM CHI TIẾT TỪNG HỌC SINH -->
+    <!-- TAB 5: KẾT QUẢ -->
     <section id="teacher-sec-results" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
@@ -477,6 +479,21 @@
       <div class="mt-5 flex justify-end gap-2">
         <button onclick="closeModal('modal-change-pass')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Hủy</button>
         <button id="btn-save-new-pass" onclick="saveNewTeacherPass()" disabled class="px-4 py-2 rounded-xl bg-teal-600 disabled:opacity-40 text-white text-xs font-bold">Lưu mật khẩu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Đồng bộ Đám mây Firebase (Link GitHub ngắn gọn + Lưu vĩnh viễn) -->
+  <div id="modal-firebase" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl fade-in">
+      <h3 class="text-lg font-bold text-slate-900">Đồng bộ Đám mây (Firebase miễn phí)</h3>
+      <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+        Dán đường link <strong>Realtime Database URL</strong> từ Firebase (ví dụ: <code class="bg-slate-100 px-1 rounded">https://micro-drills-12-default-rtdb.firebaseio.com</code>) để mọi bài cô tạo được lưu vĩnh viễn trên mây, học sinh mở link GitHub ngắn gọn là thấy ngay và điểm thi của các em tự đổ về máy cô.
+      </p>
+      <input type="text" id="firebase-url-input" placeholder="https://ten-project-default-rtdb.firebaseio.com" class="w-full mt-3 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeModal('modal-firebase')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Đóng</button>
+        <button onclick="saveFirebaseUrl()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Lưu & Đồng bộ</button>
       </div>
     </div>
   </div>
@@ -612,16 +629,18 @@
     ];
 
     const STORAGE_KEYS = {
-      DRILLS: "md12_drills_v11",
-      RESULTS: "md12_results_v11",
-      PASS: "md12_teacher_pass_v11",
-      API_KEY: "md12_gemini_key_v11"
+      DRILLS: "md12_drills_stable",
+      RESULTS: "md12_results_stable",
+      PASS: "md12_teacher_pass_stable",
+      API_KEY: "md12_gemini_key_stable",
+      FB_URL: "md12_firebase_url_stable"
     };
 
     let drills = JSON.parse(localStorage.getItem(STORAGE_KEYS.DRILLS)) || DEFAULT_DRILLS;
     let results = JSON.parse(localStorage.getItem(STORAGE_KEYS.RESULTS)) || [];
     let teacherPass = localStorage.getItem(STORAGE_KEYS.PASS) || "GV123";
     let customApiKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || "";
+    let firebaseUrl = localStorage.getItem(STORAGE_KEYS.FB_URL) || "";
 
     let selectedStudentTopic = "ALL";
     let selectedStudentModeFilter = "all";
@@ -634,14 +653,82 @@
     let activeTvDrillId = null;
     let pendingDirectDrillId = null;
 
-    // ==================== ĐỒNG BỘ ĐỀ & MỞ THẲNG BÀI GIAO TỪ LINK ====================
+    // ==================== ĐỒNG BỘ ĐÁM MÂY FIREBASE & LINK THAM SỐ ?b= ====================
+    async function syncFromFirebase() {
+      if (!firebaseUrl) return;
+      try {
+        const cleanFb = firebaseUrl.replace(/\/+$/, "");
+        const res = await fetch(`${cleanFb}/microdrills12.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data) return;
+
+        if (Array.isArray(data.drills) && data.drills.length > 0) {
+          drills = data.drills;
+          localStorage.setItem(STORAGE_KEYS.DRILLS, JSON.stringify(drills));
+        }
+        if (Array.isArray(data.results)) {
+          const map = new Map();
+          data.results.forEach(r => map.set(r.id, r));
+          results.forEach(r => map.set(r.id, r));
+          results = Array.from(map.values());
+          localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify(results));
+        }
+        const badge = document.getElementById("student-sync-badge");
+        if (badge) badge.textContent = `Đã đồng bộ (${drills.length} bài)`;
+      } catch (e) {
+        console.warn("Lỗi đồng bộ Firebase:", e);
+      }
+    }
+
+    async function pushToFirebase() {
+      if (!firebaseUrl) return;
+      try {
+        const cleanFb = firebaseUrl.replace(/\/+$/, "");
+        await fetch(`${cleanFb}/microdrills12.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ drills, results })
+        });
+      } catch (e) {
+        console.warn("Lỗi ghi Firebase:", e);
+      }
+    }
+
+    function openFirebaseModal() {
+      document.getElementById("firebase-url-input").value = firebaseUrl;
+      document.getElementById("modal-firebase").classList.remove("hidden");
+    }
+
+    async function saveFirebaseUrl() {
+      const val = document.getElementById("firebase-url-input").value.trim();
+      firebaseUrl = val;
+      localStorage.setItem(STORAGE_KEYS.FB_URL, firebaseUrl);
+      closeModal("modal-firebase");
+      if (firebaseUrl) {
+        await pushToFirebase();
+        showToast("Đã kết nối Firebase và đồng bộ toàn bộ bài tập!");
+      } else {
+        showToast("Đã tắt đồng bộ Firebase.");
+      }
+    }
+
+    // Dùng tham số ?b=... (thay vì #data=...) để Zalo/Messenger KHÔNG cắt mất dữ liệu khi gửi link
     function importSharedPayloadFromUrl() {
       try {
+        const params = new URLSearchParams(window.location.search);
         const hash = window.location.hash;
-        if (!hash || !hash.includes("data=")) return;
-        const encoded = hash.split("data=")[1].split("&")[0];
-        if (!encoded) return;
+        let encoded = params.get("b") || "";
+        if (!encoded && hash && hash.includes("data=")) {
+          encoded = hash.split("data=")[1].split("&")[0];
+        }
 
+        const directId = params.get("id");
+        if (directId) {
+          pendingDirectDrillId = directId;
+        }
+
+        if (!encoded) return;
         const jsonStr = LZString.decompressFromEncodedURIComponent(encoded);
         if (!jsonStr) return;
         const payload = JSON.parse(jsonStr);
@@ -657,7 +744,7 @@
               addedCount++;
             }
           });
-          saveState();
+          localStorage.setItem(STORAGE_KEYS.DRILLS, JSON.stringify(drills));
           const badge = document.getElementById("student-sync-badge");
           if (badge) {
             badge.textContent = addedCount > 0
@@ -678,7 +765,13 @@
     }
 
     function buildShareUrlWithDrills(specificDrillId = null) {
-      const baseUrl = window.location.href.split("#")[0];
+      const baseUrl = window.location.origin + window.location.pathname;
+      // Nếu đã nối Firebase thì link GitHub ngắn gọn tuyệt đối: https://...github.io/.../?id=drill-xxx
+      if (firebaseUrl) {
+        return specificDrillId ? `${baseUrl}?id=${encodeURIComponent(specificDrillId)}` : baseUrl;
+      }
+
+      // Nếu chưa nối Firebase, đóng gói đề vào tham số ?b=... (Zalo giữ nguyên vẹn 100%, không cắt như dấu #)
       const defaultIds = DEFAULT_DRILLS.map(d => d.id);
       let drillsToPack = [];
 
@@ -699,12 +792,13 @@
         drills: drillsToPack
       };
       const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(payload));
-      return `${baseUrl}#data=${compressed}`;
+      return `${baseUrl}?b=${compressed}`;
     }
 
-    function saveState() {
+    async function saveState() {
       localStorage.setItem(STORAGE_KEYS.DRILLS, JSON.stringify(drills));
       localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify(results));
+      await pushToFirebase();
     }
 
     function showToast(msg) {
@@ -1581,7 +1675,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       renderEditorQuestions();
     }
 
-    function saveCurrentDrill() {
+    async function saveCurrentDrill() {
       const title = document.getElementById("edit-drill-title").value.trim();
       const topic = document.getElementById("edit-drill-topic").value;
       const mode = document.getElementById("edit-drill-mode").value;
@@ -1609,7 +1703,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         editingDrillId = drillObj.id;
       }
 
-      saveState();
+      await saveState();
       renderExercisesTab();
       renderStudentHome();
       const updatedUrl = buildShareUrlWithDrills(drillObj.id);
@@ -1617,7 +1711,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       showToast("Đã lưu đề vào cả mục Giáo viên và mục Học sinh!");
     }
 
-    // ==================== TAB BÀI TẬP (CHỈNH SỬA, XÓA, CHIẾU TV + MÃ QR) ====================
+    // ==================== TAB BÀI TẬP & CHIẾU TV ====================
     function renderExercisesTab() {
       document.getElementById("exercises-total-count").textContent = drills.length;
       const listEl = document.getElementById("teacher-exercises-list");
@@ -1664,7 +1758,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
 
     function drawQrSafely(container, textUrl) {
       container.innerHTML = "";
-      // Cố gắng tạo QR với kích thước chuẩn; nếu bài quá dài vượt dung lượng QRCodeJS thì tự rút gọn giải thích trong QR hoặc dùng API dự phòng
       try {
         new QRCode(container, {
           text: textUrl,
@@ -1675,49 +1768,12 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           correctLevel: QRCode.CorrectLevel.L
         });
       } catch (err) {
-        // Nếu chuỗi nén quá dài cho thư viện QR cục bộ, rút gọn trường explain trong payload QR để QR luôn hiển thị sắc nét
-        try {
-          const baseUrl = window.location.href.split("#")[0];
-          const drill = drills.find(d => d.id === activeTvDrillId);
-          if (drill) {
-            const compactDrill = {
-              id: drill.id,
-              title: drill.title,
-              topic: drill.topic,
-              mode: drill.mode,
-              passage: drill.passage,
-              questions: drill.questions.map(q => ({
-                q: q.q,
-                options: q.options,
-                answer: q.answer,
-                explain: ""
-              }))
-            };
-            const compactPayload = LZString.compressToEncodedURIComponent(JSON.stringify({
-              focusId: drill.id,
-              drills: [compactDrill]
-            }));
-            const shorterUrl = `${baseUrl}#data=${compactPayload}`;
-            container.innerHTML = "";
-            new QRCode(container, {
-              text: shorterUrl,
-              width: 176,
-              height: 176,
-              colorDark: "#0f172a",
-              colorLight: "#ffffff",
-              correctLevel: QRCode.CorrectLevel.L
-            });
-            return;
-          }
-        } catch (e2) {
-          // Dự phòng cuối cùng bằng trình tạo ảnh QR trực tuyến
-          const img = document.createElement("img");
-          img.src = `https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=${encodeURIComponent(textUrl)}`;
-          img.alt = "QR Code";
-          img.className = "w-44 h-44 mx-auto";
-          container.innerHTML = "";
-          container.appendChild(img);
-        }
+        const img = document.createElement("img");
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=${encodeURIComponent(textUrl)}`;
+        img.alt = "QR Code";
+        img.className = "w-44 h-44 mx-auto";
+        container.innerHTML = "";
+        container.appendChild(img);
       }
     }
 
@@ -1786,7 +1842,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       document.getElementById("tv-review-panel").classList.toggle("hidden");
     }
 
-    function deleteDrill(id) {
+    async function deleteDrill(id) {
       if (drills.length <= 1) {
         showToast("Cần giữ lại ít nhất 1 gói bài tập!");
         return;
@@ -1799,7 +1855,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         document.getElementById("tv-projection-card").classList.add("hidden");
         activeTvDrillId = null;
       }
-      saveState();
+      await saveState();
       renderExercisesTab();
       renderHomeworkTab();
       renderStudentHome();
@@ -1846,13 +1902,13 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       }).join("");
     }
 
-    function assignHomework() {
+    async function assignHomework() {
       const id = document.getElementById("hw-drill-select").value;
       const drill = drills.find(d => d.id === id);
       if (!drill) return;
 
       drill.mode = "home";
-      saveState();
+      await saveState();
       renderHomeworkTab();
       renderExercisesTab();
       renderStudentHome();
@@ -2030,13 +2086,15 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
     }
 
     // ==================== KHỞI CHẠY ỨNG DỤNG ====================
-    importSharedPayloadFromUrl();
-    renderStudentHome();
+    (async function initApp() {
+      await syncFromFirebase();
+      importSharedPayloadFromUrl();
+      renderStudentHome();
 
-    // Nếu học sinh bấm vào link bài giao trực tiếp -> mở thẳng giao diện làm bài đó ngay
-    if (pendingDirectDrillId && drills.some(d => d.id === pendingDirectDrillId)) {
-      startStudentDrill(pendingDirectDrillId, true);
-    }
+      if (pendingDirectDrillId && drills.some(d => d.id === pendingDirectDrillId)) {
+        startStudentDrill(pendingDirectDrillId, true);
+      }
+    })();
   </script>
 </body>
 </html>
