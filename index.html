@@ -134,7 +134,7 @@
   <main id="teacher-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 fade-in">
     <div class="bg-white rounded-2xl border border-slate-200 p-2 mb-5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div class="flex flex-wrap gap-1.5">
-        <button onclick="switchTeacherTab('create')" id="t-tab-create" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold tab-active transition">Chuyển đề Online</button>
+        <button onclick="switchTeacherTab('create')" id="t-tab-create" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold tab-active transition">Tạo & Chuyển đề</button>
         <button onclick="switchTeacherTab('tv')" id="t-tab-tv" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Chiếu TV</button>
         <button onclick="switchTeacherTab('homework')" id="t-tab-homework" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Bài về nhà</button>
         <button onclick="switchTeacherTab('progress')" id="t-tab-progress" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Tiến bộ HS</button>
@@ -153,28 +153,30 @@
       </div>
     </div>
 
-    <!-- TAB 1: DÁN ĐỀ CỦA CÔ -> CHUYỂN TRẮC NGHIỆM ONLINE -->
+    <!-- TAB 1: TẠO BÀI BẰNG AI & CHUYỂN ĐỀ CÓ SẴN -->
     <section id="teacher-sec-create" class="space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Chuyển đề soạn sẵn thành Trắc nghiệm Online</h2>
-            <p class="text-xs text-slate-500">Dán nguyên văn đề của cô vào khung bên dưới — Hệ thống bóc tách chính xác 100% câu hỏi, đáp án và lời giải của cô (hoạt động ngay cả khi không có Khóa AI).</p>
+            <h2 class="text-lg font-bold text-slate-900">Trạm Soạn Bài AI & Chuyển Đề Trực Tuyến</h2>
+            <p class="text-xs text-slate-500">Hỗ trợ cả 2 chế độ: AI tự tạo đề mới theo yêu cầu của cô hoặc chuyển đề Word có sẵn thành trắc nghiệm Online.</p>
           </div>
-          <button onclick="fillSamplePasteFormat()" class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold shrink-0">
-            Xem định dạng mẫu
-          </button>
+          <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-bold shrink-0">
+            <button onclick="setCreateMode('ai')" id="mode-btn-ai" class="px-3 py-1.5 rounded-lg bg-white text-teal-700 shadow-sm">Soạn bài bằng AI</button>
+            <button onclick="setCreateMode('paste')" id="mode-btn-paste" class="px-3 py-1.5 rounded-lg text-slate-600">Dán đề có sẵn</button>
+          </div>
         </div>
 
+        <!-- Chọn Chuyên đề & Hình thức chung -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Chuyên đề ôn tập</label>
             <select id="ai-topic-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white">
-              <option value="Mục 1: Thông báo / Tờ rơi">Mục 1: Thông báo / Tờ rơi</option>
-              <option value="Mục 2: Sắp xếp hội thoại, thư, đoạn văn">Mục 2: Sắp xếp hội thoại, thư, đoạn văn</option>
-              <option value="Mục 3: Điền cụm từ, câu vào đoạn văn">Mục 3: Điền cụm từ, câu vào đoạn văn</option>
-              <option value="Mục 4: Đọc hiểu (Thông tin & Ý chính)">Mục 4: Đọc hiểu (Thông tin & Ý chính)</option>
-              <option value="Mục 5: Luyện tổng hợp các dạng câu hỏi">Mục 5: Luyện tổng hợp các dạng câu hỏi</option>
+              <option value="Mục 1: Thông báo / Tờ rơi">Mục 1: Thông báo / Tờ rơi (6 câu)</option>
+              <option value="Mục 2: Sắp xếp hội thoại, thư, đoạn văn">Mục 2: Sắp xếp hội thoại, thư, đoạn văn (4 câu)</option>
+              <option value="Mục 3: Điền cụm từ, câu vào đoạn văn">Mục 3: Điền cụm từ, câu vào đoạn văn (6 câu)</option>
+              <option value="Mục 4: Đọc hiểu (Thông tin & Ý chính)">Mục 4: Đọc hiểu (Thông tin & Ý chính) (6 câu)</option>
+              <option value="Mục 5: Luyện tổng hợp các dạng câu hỏi">Mục 5: Luyện tổng hợp các dạng câu hỏi (6 câu)</option>
             </select>
           </div>
 
@@ -187,30 +189,51 @@
           </div>
         </div>
 
-        <div class="mt-4">
-          <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
-            <label class="text-xs font-bold text-slate-700">Dán toàn bộ bài đọc + câu hỏi + đáp án của cô vào đây:</label>
-            <span class="text-[11px] text-slate-500">Mẹo: Đánh dấu <strong class="text-teal-700">*</strong> trước đáp án đúng (VD: <code class="bg-slate-100 px-1 rounded">*A. about</code>) hoặc ghi <code class="bg-slate-100 px-1 rounded">Đáp án: A</code></span>
+        <!-- CHẾ ĐỘ A: SOẠN BÀI BẰNG AI -->
+        <div id="panel-mode-ai" class="mt-4 space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nhập chủ đề & yêu cầu soạn đề cho AI</label>
+            <textarea id="ai-prompt-input" rows="3" placeholder="Ví dụ: Viết thông báo về Ngày hội Sách tại Trường THPT Nguyễn Huệ Quảng Ngãi, gồm 6 câu hỏi trắc nghiệm mức độ Nhận biết - Thông hiểu kiểm tra giới từ, từ loại, thì bị động và liên từ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
           </div>
-          <textarea id="ai-raw-paste" rows="9" placeholder="Dán đề từ file Word của cô vào đây...&#10;&#10;Ví dụ:&#10;VOLUNTEERS NEEDED FOR SUMMER CAMP&#10;Are you passionate (1) ______ protecting the environment?...&#10;&#10;Question 1: Choose the correct preposition:&#10;*A. about&#10;B. with&#10;C. at&#10;D. for&#10;Giải thích: Cấu trúc passionate about + V-ing/N." class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed font-normal focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-500">Nếu chưa gắn Khóa AI (nút <strong>Khóa AI</strong> góc trên), hệ thống sẽ tự nạp khung đề chuẩn 6 câu (hoặc 4 câu sắp xếp) theo đúng chủ đề cô nhập.</span>
+            <button id="btn-run-ai" onclick="generateDrillWithAI()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition shrink-0">
+              AI Tạo Đề Ngay
+            </button>
+          </div>
         </div>
 
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <span id="ai-status-msg" class="text-xs font-medium text-slate-500">Hệ thống giữ nguyên văn nội dung bài đọc và câu hỏi cô đã soạn.</span>
-          <div class="flex gap-2">
-            <button onclick="createBlankDrill()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">+ Soạn tay</button>
-            <button id="btn-generate-ai" onclick="parseAndConvertTeacherExam()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm flex items-center gap-2 transition">
-              <span>Chuyển thành bài Online</span>
-            </button>
+        <!-- CHẾ ĐỘ B: DÁN ĐỀ CÓ SẴN CỦA CÔ -->
+        <div id="panel-mode-paste" class="hidden mt-4 space-y-3">
+          <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-slate-700 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-teal-800">Quy định định dạng chuẩn để web tự tách câu hỏi & đáp án 100%:</span>
+              <button onclick="fillSamplePasteFormat()" class="px-2.5 py-1 rounded bg-teal-600 text-white font-bold text-[11px] hover:bg-teal-700">Dán thử mẫu chuẩn</button>
+            </div>
+            <p>• <strong>Phần 1 (Bài đọc):</strong> Dán ở trên cùng (đánh số chỗ trống <code class="bg-white px-1 rounded">(1)</code>, <code class="bg-white px-1 rounded">(2)</code>... nếu có).</p>
+            <p>• <strong>Phần 2 (Câu hỏi):</strong> Bắt đầu mỗi câu bằng <code class="bg-white px-1 rounded">Question 1:</code> (hoặc <code class="bg-white px-1 rounded">Câu 1:</code> hoặc <code class="bg-white px-1 rounded">1.</code>).</p>
+            <p>• <strong>Phần 3 (4 phương án):</strong> Ghi <code class="bg-white px-1 rounded">A.</code> <code class="bg-white px-1 rounded">B.</code> <code class="bg-white px-1 rounded">C.</code> <code class="bg-white px-1 rounded">D.</code> và thêm dấu <code class="bg-white px-1 rounded font-bold text-rose-600">*</code> ngay trước đáp án đúng (VD: <code class="bg-white px-1 rounded">*B. to announce</code>).</p>
+          </div>
+
+          <textarea id="ai-raw-paste" rows="9" placeholder="Dán toàn bộ bài đọc + câu hỏi + đáp án (có dấu * trước đáp án đúng) vào đây..." class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="paste-status-msg" class="text-xs font-medium text-slate-500">Web sẽ tách riêng Bài đọc sang cột trái và từng Câu hỏi + 4 Phương án sang các ô bên dưới.</span>
+            <div class="flex gap-2">
+              <button onclick="createBlankDrill()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">+ Soạn tay</button>
+              <button onclick="convertPastedExam()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
+                Chuyển thành bài Online
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Khung Biên tập & Duyệt đề -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div id="editor-card" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-          <h3 class="font-bold text-slate-900">Kiểm duyệt & Chỉnh sửa đề trước khi giao</h3>
-          <div class="flex gap-2">
+          <h3 class="font-bold text-slate-900">Kiểm duyệt & Chỉnh sửa chi tiết bài tập</h3>
+          <div class="flex flex-wrap gap-2">
             <button onclick="addNewEmptyQuestion()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">+ Thêm câu</button>
             <button onclick="saveCurrentDrill()" class="px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm">Lưu đề</button>
             <button onclick="copyShareLink(editingDrillId)" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm">Lấy link gửi HS</button>
@@ -244,7 +267,7 @@
         </div>
 
         <div class="mt-3">
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung bài đọc / Thông báo / Tờ rơi</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung bài đọc / Thông báo / Tờ rơi (Chỉ chứa đoạn đọc, không chứa câu hỏi)</label>
           <textarea id="edit-drill-passage" rows="6" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm leading-relaxed"></textarea>
         </div>
 
@@ -254,7 +277,7 @@
       <!-- Kho đề đã lưu -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="font-bold text-slate-900">Kho gói bài tập đã tạo (<span id="saved-drills-count">0</span>)</h3>
+          <h3 class="font-bold text-slate-900">Kho gói bài tập đã lưu (<span id="saved-drills-count">0</span>)</h3>
           <button onclick="copyShareLink()" class="px-3.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold">Sao chép link toàn bộ kho bài gửi HS</button>
         </div>
         <div id="saved-drills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -279,7 +302,7 @@
           <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col items-center justify-center text-center">
             <span class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">Quét mã QR để vào đúng bài này</span>
             <div id="tv-qrcode" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm"></div>
-            <p class="text-xs text-slate-500 mt-3">Mã QR & đường link đã đóng gói sẵn nội dung đề mới của cô để học sinh mở được trên mọi điện thoại.</p>
+            <p class="text-xs text-slate-500 mt-3">Mã QR & đường link đã đóng gói sẵn nội dung đề của cô để học sinh mở trên mọi điện thoại.</p>
           </div>
 
           <div class="lg:col-span-2 flex flex-col justify-between">
@@ -413,8 +436,8 @@
 
   <div id="modal-api-key" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
-      <h3 class="text-lg font-bold text-slate-900">Cài đặt Khóa Gemini AI (Tùy chọn)</h3>
-      <p class="text-xs text-slate-500 mt-1 leading-relaxed">Nếu có khóa API từ <a href="https://aistudio.google.com/apikey" target="_blank" class="text-teal-600 underline font-semibold">Google AI Studio</a>, AI sẽ tự động sinh thêm lời giải thích tiếng Việt nếu đề của cô chưa có sẵn lời giải.</p>
+      <h3 class="text-lg font-bold text-slate-900">Cài đặt Khóa Gemini AI (Miễn phí)</h3>
+      <p class="text-xs text-slate-500 mt-1 leading-relaxed">Dán khóa API lấy từ <a href="https://aistudio.google.com/apikey" target="_blank" class="text-teal-600 underline font-semibold">Google AI Studio</a> để tính năng <strong>Soạn bài bằng AI</strong> hoạt động trực tiếp trên trình duyệt.</p>
       <input type="password" id="custom-api-key-input" placeholder="Dán mã AIzaSy... vào đây" class="w-full mt-3 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
       <div class="mt-5 flex justify-end gap-2">
         <button onclick="closeModal('modal-api-key')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Đóng</button>
@@ -546,10 +569,10 @@
     ];
 
     const STORAGE_KEYS = {
-      DRILLS: "md12_drills_v5",
-      RESULTS: "md12_results_v5",
-      PASS: "md12_teacher_pass_v5",
-      API_KEY: "md12_gemini_key_v5"
+      DRILLS: "md12_drills_v6",
+      RESULTS: "md12_results_v6",
+      PASS: "md12_teacher_pass_v6",
+      API_KEY: "md12_gemini_key_v6"
     };
 
     let drills = JSON.parse(localStorage.getItem(STORAGE_KEYS.DRILLS)) || DEFAULT_DRILLS;
@@ -968,7 +991,114 @@
       renderStudentHome();
     }
 
-    // ==================== BỘ BÓC TÁCH ĐỀ THÔNG MINH CỦA GIÁO VIÊN ====================
+    // ==================== CHUYỂN CHẾ ĐỘ SOẠN AI / DÁN ĐỀ ====================
+    function setCreateMode(mode) {
+      const btnAi = document.getElementById("mode-btn-ai");
+      const btnPaste = document.getElementById("mode-btn-paste");
+      const panelAi = document.getElementById("panel-mode-ai");
+      const panelPaste = document.getElementById("panel-mode-paste");
+
+      if (mode === "ai") {
+        btnAi.className = "px-3 py-1.5 rounded-lg bg-white text-teal-700 shadow-sm";
+        btnPaste.className = "px-3 py-1.5 rounded-lg text-slate-600";
+        panelAi.classList.remove("hidden");
+        panelPaste.classList.add("hidden");
+      } else {
+        btnPaste.className = "px-3 py-1.5 rounded-lg bg-white text-teal-700 shadow-sm";
+        btnAi.className = "px-3 py-1.5 rounded-lg text-slate-600";
+        panelPaste.classList.remove("hidden");
+        panelAi.classList.add("hidden");
+      }
+    }
+
+    // ==================== 1. SOẠN BÀI BẰNG AI ====================
+    async function generateDrillWithAI() {
+      const topic = document.getElementById("ai-topic-select").value;
+      const assignMode = document.getElementById("ai-assign-type").value;
+      const userPrompt = document.getElementById("ai-prompt-input").value.trim();
+      const isArrangement = topic.includes("Mục 2");
+      const targetCount = isArrangement ? 4 : 6;
+
+      if (!userPrompt) {
+        showToast("Cô hãy nhập chủ đề hoặc yêu cầu soạn đề cho AI trước nhé!");
+        document.getElementById("ai-prompt-input").focus();
+        return;
+      }
+
+      const btn = document.getElementById("btn-run-ai");
+      btn.disabled = true;
+      btn.textContent = "AI đang soạn đề...";
+
+      const formatRule = isArrangement
+        ? "Tạo chính xác 4 câu hỏi sắp xếp (2 câu hội thoại 3-4 lượt lời, 1 câu thư ngắn 4-5 câu, 1 câu đoạn văn ngắn 4 câu) mức độ Nhận biết và Thông hiểu (mục tiêu 5.0 - 7.0+ điểm), KHÔNG ra câu vận dụng cao."
+        : "Tạo đoạn văn/thông báo/tờ rơi độ dài chuẩn đề thi TN THPT (140-200 từ) và chính xác 6 câu hỏi trắc nghiệm mức độ Nhận biết và Thông hiểu (mục tiêu 5.0 - 7.0+ điểm).";
+
+      const fullPrompt = `Bạn là giáo viên Tiếng Anh THPT luyện thi Tốt nghiệp THPT Việt Nam. Hãy soạn 1 gói bài tập thuộc chuyên đề "${topic}" theo yêu cầu sau của giáo viên: "${userPrompt}". Yêu cầu bắt buộc: ${formatRule} Trả về JSON thuần theo đúng cấu trúc: {"title": "Tiêu đề ngắn gọn", "passage": "Đoạn văn/thông báo hoàn chỉnh (đánh số (1)...(6) nếu là bài điền từ)", "questions": [{"q": "Question 1: ...", "options": ["Phương án A", "Phương án B", "Phương án C", "Phương án D"], "answer": 0, "explain": "Giải thích ngắn gọn bằng tiếng Việt"}]}`;
+
+      try {
+        if (!customApiKey) throw new Error("NO_KEY");
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${customApiKey}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: fullPrompt }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        const data = await res.json();
+        const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+
+        editingDrillId = "drill-" + Date.now();
+        document.getElementById("edit-drill-title").value = parsed.title || userPrompt.slice(0, 50);
+        document.getElementById("edit-drill-topic").value = topic;
+        document.getElementById("edit-drill-mode").value = assignMode;
+        document.getElementById("edit-drill-passage").value = parsed.passage || "";
+        editingQuestions = parsed.questions || [];
+        renderEditorQuestions();
+        document.getElementById("editor-card").scrollIntoView({ behavior: "smooth" });
+        showToast(`AI đã soạn xong ${editingQuestions.length} câu! Cô kiểm tra và bấm "Lưu đề".`);
+      } catch (err) {
+        editingDrillId = "drill-" + Date.now();
+        const shortTitle = userPrompt.length > 55 ? userPrompt.slice(0, 52) + "..." : userPrompt;
+        document.getElementById("edit-drill-title").value = shortTitle;
+        document.getElementById("edit-drill-topic").value = topic;
+        document.getElementById("edit-drill-mode").value = assignMode;
+
+        if (isArrangement) {
+          document.getElementById("edit-drill-passage").value = "Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions.";
+          editingQuestions = [
+            { q: "Question 1:\na. Lan: Sure! Let's meet at the school library at 3 PM.\nb. Minh: Hi Lan, could you help me review the grammar exercises for tomorrow's test?\nc. Minh: Thank you so much for your help.", options: ["b - a - c", "a - b - c", "b - c - a", "c - b - a"], answer: 0, explain: "Minh nhờ Lan giúp ôn bài (b) -> Lan đồng ý và hẹn giờ (a) -> Minh cảm ơn (c)." },
+            { q: "Question 2:\na. Hoa: I'm planning to study English Pedagogy at university.\nb. Tuan: What major are you interested in, Hoa?\nc. Tuan: That suits you well because you are very patient and good at English.\nd. Hoa: Thanks for encouraging me, Tuan.", options: ["b - a - c - d", "a - b - c - d", "b - c - a - d", "c - b - a - d"], answer: 0, explain: "Tuan hỏi ngành học (b) -> Hoa trả lời ngành Sư phạm Tiếng Anh (a) -> Tuan khen ngợi (c) -> Hoa cảm ơn (d)." },
+            { q: "Question 3:\na. Best regards, Lan.\nb. Dear Minh, I hope you are doing well with your exam preparation.\nc. First, remember to read the questions carefully before looking at the passage.\nd. Second, manage your time wisely so you can finish all easy questions first.\ne. Wishing you the best of luck!", options: ["b - d - c - e - a", "b - c - d - e - a", "c - b - d - e - a", "b - c - e - d - a"], answer: 1, explain: "Mở thư (b) -> Lời khuyên 1 'First' (c) -> Lời khuyên 2 'Second' (d) -> Lời chúc (e) -> Ký tên (a)." },
+            { q: "Question 4:\na. Finally, volunteering helps young people build strong teamwork skills.\nb. Doing volunteer work brings many practical benefits to high school students.\nc. First, it allows them to contribute positively to their local community.\nd. Second, students can gain valuable real-life experience outside the classroom.", options: ["b - a - c - d", "c - b - d - a", "b - c - d - a", "a - c - d - b"], answer: 2, explain: "Câu chủ đề (b) -> Ý 1 'First' (c) -> Ý 2 'Second' (d) -> Ý cuối 'Finally' (a)." }
+          ];
+        } else {
+          document.getElementById("edit-drill-passage").value = `ANNOUNCEMENT: ${shortTitle.toUpperCase()}\n\nAll Grade 12 students (1) ______ to attend this special activity at Trường THPT Nguyễn Huệ. During the program, participants will share (2) ______ useful ideas and practice communication skills.\n\nStudents will also have a chance (3) ______ directly with teachers and guest speakers. Moreover, free study materials (4) ______ to everyone who registers early.\n\nPlease sign up before Friday (5) ______ we can arrange enough seats. Don't miss this (6) ______ opportunity!`;
+          editingQuestions = [
+            { q: "Question 1: Choose the correct verb form for blank (1):", options: ["invite", "are invited", "inviting", "invited"], answer: 1, explain: "Câu bị động thì hiện tại đơn với chủ ngữ số nhiều." },
+            { q: "Question 2: Choose the correct quantifier for blank (2):", options: ["many", "much", "little", "every"], answer: 0, explain: "'ideas' là danh từ đếm được số nhiều nên dùng 'many'." },
+            { q: "Question 3: Choose the correct verb form for blank (3):", options: ["interact", "interacting", "to interact", "interacted"], answer: 2, explain: "Cấu trúc 'have a chance + to V': có cơ hội làm gì." },
+            { q: "Question 4: Choose the correct passive form for blank (4):", options: ["will give", "will be given", "giving", "gave"], answer: 1, explain: "Chủ ngữ chỉ vật 'free study materials' -> dùng bị động tương lai đơn 'will be given'." },
+            { q: "Question 5: Choose the correct conjunction for blank (5):", options: ["because of", "despite", "so that", "however"], answer: 2, explain: "'so that + mệnh đề' chỉ mục đích." },
+            { q: "Question 6: Choose the correct word form for blank (6):", options: ["wonder", "wonderful", "wonderfully", "wondered"], answer: 1, explain: "Trước danh từ 'opportunity' cần tính từ 'wonderful'." }
+          ];
+        }
+        renderEditorQuestions();
+        document.getElementById("editor-card").scrollIntoView({ behavior: "smooth" });
+        if (!customApiKey) {
+          showToast("Chưa gắn Khóa AI (nút 'Khóa AI' góc trên) — Đã nạp khung đề chuẩn để cô dùng thử!");
+          openApiKeyModal();
+        } else {
+          showToast("Không kết nối được AI, đã nạp khung đề chuẩn để cô chỉnh sửa.");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "AI Tạo Đề Ngay";
+      }
+    }
+
+    // ==================== 2. BỘ TÁCH ĐỀ DÁN SẴN (BẮT ĐƯỢC MỌI BIẾN THỂ WORD) ====================
     function fillSamplePasteFormat() {
       document.getElementById("ai-raw-paste").value = `ANNOUNCEMENT: SCHOOL ENGLISH SPEAKING CONTEST 2026
 
@@ -1019,14 +1149,25 @@ A. wonder
 C. wonderfully
 D. wondered
 Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderful").`;
-      showToast("Đã nạp ví dụ định dạng chuẩn! Cô bấm 'Chuyển thành bài Online' để xem thử.");
+      showToast("Đã nạp ví dụ định dạng chuẩn! Cô bấm 'Chuyển thành bài Online' để kiểm tra.");
     }
 
-    function parseRawExamLocally(rawText) {
-      const lines = rawText.replace(/\r\n/g, "\n").split("\n");
-      const qHeaderRegex = /^(?:Question|Câu|Q)\s*(\d+)\s*[:.)\-]?\s*(.*)/i;
-      const optRegex = /^(\*)?\s*([A-D])\s*[.):\-]\s*(.+)$/i;
-      const inlineOptRegex = /(\*)?([A-D])\.\s*([^\t]+?)(?=(?:\s+\*?[A-D]\.|$))/g;
+    function parseRawExamSmart(rawText) {
+      // Chuẩn hóa ký tự từ Word (khoảng trắng không ngắt, dấu chấm fullwidth, dấu sao...)
+      const normalized = rawText
+        .replace(/\r\n/g, "\n")
+        .replace(/\u00A0/g, " ")
+        .replace(/＊/g, "*");
+
+      const lines = normalized.split("\n");
+
+      // Nhận diện tiêu đề câu hỏi: "Question 1:", "Câu 1.", "Q1:", hoặc "1." / "1)" (khi phía dưới có A. B. C. D.)
+      const explicitQRegex = /^(?:Question|Câu|Q)\s*(\d+)\s*[:.)\-]?\s*(.*)$/i;
+      const numericQRegex = /^(\d+)\s*[.):]\s*(.*)$/;
+      // Nhận diện phương án đầu dòng: "*A. text", "A. text", "*A) text", "(A) text"
+      const singleOptRegex = /^(\*)?\s*\(?([A-D])\)?\s*[.):\-]\s*(.+)$/i;
+      // Nhận diện nhiều phương án trên cùng 1 dòng (cách nhau bởi tab hoặc >= 2 dấu cách, hoặc có dấu *)
+      const multiOptSplitter = /(?:^|\s{2,}|\t+)(?=\*?\(?[A-D]\)?\s*[.):\-])/i;
       const ansKeyRegex = /^(?:Đáp án|Answer|Key|ĐA)\s*[:\-]?\s*([A-D])\b/i;
       const explainRegex = /^(?:Giải thích|Explanation|HD|Hướng dẫn)\s*[:\-]\s*(.+)/i;
 
@@ -1035,15 +1176,27 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       let currentQ = null;
       let answerKeyMap = {};
 
+      // Hàm kiểm tra xem vài dòng kế tiếp có phương án A., B. không (để phân biệt "1. Nội dung câu hỏi" với số thứ tự trong bài đọc)
+      function hasUpcomingOptions(startIndex) {
+        for (let j = startIndex + 1; j < Math.min(startIndex + 8, lines.length); j++) {
+          const nxt = lines[j].trim();
+          if (!nxt) continue;
+          if (/^(\*)?\s*\(?A\)?\s*[.):\-]/i.test(nxt)) return true;
+          if (explicitQRegex.test(nxt)) return false;
+        }
+        return false;
+      }
+
       for (let i = 0; i < lines.length; i++) {
         const rawLine = lines[i];
         const line = rawLine.trim();
+
         if (!line) {
           if (!currentQ && passageLines.length > 0) passageLines.push("");
           continue;
         }
 
-        // Bảng đáp án tổng hợp cuối đề (VD: 1.A 2.B 3.C hoặc Đáp án: 1A 2B...)
+        // Bảng đáp án tổng hợp cuối đề
         if (/^(?:BẢNG ĐÁP ÁN|ĐÁP ÁN CHI TIẾT|ANSWER KEY)/i.test(line)) {
           const rest = lines.slice(i).join(" ");
           const pairMatches = [...rest.matchAll(/(\d+)\s*[.:\-)]?\s*([A-D])\b/gi)];
@@ -1053,15 +1206,18 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           break;
         }
 
-        const qMatch = line.match(qHeaderRegex);
-        if (qMatch) {
+        // 1. Kiểm tra dòng bắt đầu câu hỏi
+        const expQ = line.match(explicitQRegex);
+        const numQ = !expQ ? line.match(numericQRegex) : null;
+
+        if (expQ || (numQ && hasUpcomingOptions(i))) {
           if (currentQ) questions.push(currentQ);
-          const qNum = parseInt(qMatch[1], 10);
-          const qTitle = qMatch[2] ? `Question ${qNum}: ${qMatch[2]}` : `Question ${qNum}:`;
+          const qNum = parseInt((expQ ? expQ[1] : numQ[1]), 10);
+          const restText = (expQ ? expQ[2] : numQ[2]).trim();
           currentQ = {
             num: qNum,
-            q: qTitle,
-            options: [],
+            q: restText ? `Question ${qNum}: ${restText}` : `Question ${qNum}:`,
+            options: ["", "", "", ""],
             answer: 0,
             hasExplicitAnswer: false,
             explain: ""
@@ -1069,19 +1225,20 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           continue;
         }
 
+        // Nếu chưa gặp câu hỏi nào thì thuộc phần Bài đọc
         if (!currentQ) {
           passageLines.push(rawLine);
           continue;
         }
 
-        // Kiểm tra dòng giải thích
+        // 2. Dòng giải thích
         const expMatch = line.match(explainRegex);
         if (expMatch) {
           currentQ.explain = expMatch[1].trim();
           continue;
         }
 
-        // Kiểm tra dòng đáp án riêng (VD: Đáp án: B)
+        // 3. Dòng đáp án riêng
         const ansMatch = line.match(ansKeyRegex);
         if (ansMatch) {
           currentQ.answer = "ABCD".indexOf(ansMatch[1].toUpperCase());
@@ -1089,10 +1246,11 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           continue;
         }
 
-        // Kiểm tra 4 đáp án trên cùng 1 hàng ngang (VD: A. about   *B. with   C. at   D. for)
-        const inlineMatches = [...line.matchAll(inlineOptRegex)];
-        if (inlineMatches.length >= 2) {
-          inlineMatches.forEach(m => {
+        // 4. Tách các phương án trên cùng 1 dòng (nếu có nhiều hơn 1 phương án trên 1 hàng)
+        const parts = line.split(multiOptSplitter).map(p => p.trim()).filter(Boolean);
+        if (parts.length >= 2 && parts.every(p => singleOptRegex.test(p))) {
+          parts.forEach(p => {
+            const m = p.match(singleOptRegex);
             const idx = "ABCD".indexOf(m[2].toUpperCase());
             if (idx >= 0) {
               currentQ.options[idx] = m[3].trim();
@@ -1105,13 +1263,13 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           continue;
         }
 
-        // Kiểm tra từng đáp án A, B, C, D mỗi dòng
-        const optMatch = line.match(optRegex);
-        if (optMatch) {
-          const idx = "ABCD".indexOf(optMatch[2].toUpperCase());
+        // 5. Phương án đứng riêng trên 1 dòng
+        const singleMatch = line.match(singleOptRegex);
+        if (singleMatch) {
+          const idx = "ABCD".indexOf(singleMatch[2].toUpperCase());
           if (idx >= 0) {
-            currentQ.options[idx] = optMatch[3].trim();
-            if (optMatch[1] === "*") {
+            currentQ.options[idx] = singleMatch[3].trim();
+            if (singleMatch[1] === "*") {
               currentQ.answer = idx;
               currentQ.hasExplicitAnswer = true;
             }
@@ -1119,8 +1277,8 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           continue;
         }
 
-        // Nếu chưa có options thì đây là các dòng tiếp theo của câu hỏi (ví dụ câu sắp xếp a, b, c, d)
-        if (currentQ.options.length === 0) {
+        // 6. Dòng phụ của câu hỏi (ví dụ các câu a., b., c., d. trong bài sắp xếp)
+        if (!currentQ.options[0] && !currentQ.options[1]) {
           currentQ.q += "\n" + line;
         } else if (currentQ.explain) {
           currentQ.explain += " " + line;
@@ -1129,8 +1287,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
 
       if (currentQ) questions.push(currentQ);
 
-      // Áp dụng bảng đáp án cuối đề (nếu có) và chuẩn hóa 4 phương án
-      questions.forEach((qObj, idx) => {
+      questions.forEach(qObj => {
         if (!qObj.hasExplicitAnswer && answerKeyMap[qObj.num] !== undefined) {
           qObj.answer = answerKeyMap[qObj.num];
         }
@@ -1140,130 +1297,50 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       });
 
       const cleanPassage = passageLines.join("\n").trim();
-      const firstNonEmpty = cleanPassage.split("\n").map(s => s.trim()).find(s => s.length > 0) || "Bài luyện tập mới";
-      const suggestedTitle = firstNonEmpty.length > 65 ? firstNonEmpty.slice(0, 62) + "..." : firstNonEmpty;
+      const firstLine = cleanPassage.split("\n").map(s => s.trim()).find(s => s.length > 0) || "Bài luyện tập mới";
+      const title = firstLine.length > 65 ? firstLine.slice(0, 62) + "..." : firstLine;
 
       return {
-        title: suggestedTitle,
+        title,
         passage: cleanPassage || "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
         questions
       };
     }
 
-    async function parseAndConvertTeacherExam() {
+    function convertPastedExam() {
       const topic = document.getElementById("ai-topic-select").value;
       const assignMode = document.getElementById("ai-assign-type").value;
       const rawPaste = document.getElementById("ai-raw-paste").value.trim();
 
       if (!rawPaste) {
-        showToast("Cô hãy dán nội dung đề của cô vào khung trước nhé!");
+        showToast("Cô hãy dán nội dung đề vào khung trước nhé!");
         return;
       }
 
-      const btn = document.getElementById("btn-generate-ai");
-      const status = document.getElementById("ai-status-msg");
-      btn.disabled = true;
-      btn.innerHTML = `<span>Đang xử lý đề...</span>`;
+      const parsed = parseRawExamSmart(rawPaste);
 
-      // Bước 1: Bóc tách trực tiếp chính xác 100% nội dung bài đọc và câu hỏi của cô
-      const parsedLocal = parseRawExamLocally(rawPaste);
-
-      if (parsedLocal.questions.length > 0) {
-        editingDrillId = "drill-" + Date.now();
-        document.getElementById("edit-drill-title").value = parsedLocal.title;
-        document.getElementById("edit-drill-topic").value = topic;
-        document.getElementById("edit-drill-mode").value = assignMode;
-        document.getElementById("edit-drill-passage").value = parsedLocal.passage;
-        editingQuestions = parsedLocal.questions.map(q => ({
-          q: q.q,
-          options: q.options,
-          answer: q.answer,
-          explain: q.explain
-        }));
-        renderEditorQuestions();
-
-        // Bước 2: Nếu cô có gắn Khóa AI và có câu chưa có lời giải thích, AI sẽ bổ sung lời giải thích tiếng Việt
-        if (customApiKey && editingQuestions.some(q => !q.explain)) {
-          status.textContent = `Đã bóc tách ${editingQuestions.length} câu của cô! Đang nhờ AI viết thêm giải thích tiếng Việt...`;
-          try {
-            const promptText = `Giữ nguyên hoàn toàn nội dung câu hỏi và đáp án của giáo viên dưới đây, chỉ viết thêm trường "explain" (giải thích ngắn gọn bằng tiếng Việt tại sao đáp án đó đúng) cho từng câu. Trả về JSON mảng chuỗi giải thích: ["Giải thích câu 1", "Giải thích câu 2", ...].\nBài đọc:\n${parsedLocal.passage}\nDanh sách câu hỏi:\n${JSON.stringify(editingQuestions)}`;
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${customApiKey}`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: promptText }] }],
-                generationConfig: { responseMimeType: "application/json" }
-              })
-            });
-            const data = await res.json();
-            const explains = JSON.parse(data.candidates[0].content.parts[0].text);
-            if (Array.isArray(explains)) {
-              editingQuestions.forEach((q, idx) => {
-                if (!q.explain && explains[idx]) q.explain = explains[idx];
-              });
-              renderEditorQuestions();
-            }
-            status.textContent = `Đã chuyển thành công ${editingQuestions.length} câu của cô kèm giải thích AI! Cô kiểm tra lại đáp án rồi bấm "Lưu đề".`;
-          } catch (e) {
-            status.textContent = `Đã giữ nguyên ${editingQuestions.length} câu hỏi của cô! Cô kiểm tra lại đáp án đúng bên dưới rồi bấm "Lưu đề".`;
-          }
-        } else {
-          status.textContent = `Đã giữ nguyên ${editingQuestions.length} câu hỏi của cô! Cô kiểm tra lại dấu chấm tròn đáp án đúng bên dưới rồi bấm "Lưu đề".`;
-        }
-        showToast(`Đã chuyển xong ${editingQuestions.length} câu hỏi của cô!`);
-      } else if (customApiKey) {
-        // Trường hợp cô chỉ dán mỗi đoạn văn bản chưa có câu hỏi -> nhờ AI tạo 6 câu bám sát đúng đoạn văn đó
-        status.textContent = "Cô mới dán đoạn văn bản (chưa có câu hỏi) — AI đang tạo 6 câu bám sát đoạn văn này...";
-        try {
-          const isArrangement = topic.includes("Mục 2");
-          const promptText = `Bạn là giáo viên Tiếng Anh THPT luyện thi Tốt nghiệp THPT Việt Nam. Dựa CHÍNH XÁC vào đoạn văn bản sau của giáo viên, hãy tạo ${isArrangement ? 4 : 6} câu hỏi trắc nghiệm mức độ Nhận biết và Thông hiểu (mục tiêu 5.0 - 7.0+ điểm) thuộc chuyên đề "${topic}". Không được tự ý đổi sang chủ đề khác.\nĐoạn văn của giáo viên:\n"""${rawPaste}"""\nTrả về JSON thuần: {"title": "Tiêu đề ngắn gọn", "passage": "Giữ nguyên đoạn văn của giáo viên (thêm số chỗ trống (1)...(6) nếu là bài điền từ)", "questions": [{"q": "Question 1: ...", "options": ["A", "B", "C", "D"], "answer": 0, "explain": "Giải thích tiếng Việt"}]}`;
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${customApiKey}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: promptText }] }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
-          });
-          const data = await res.json();
-          const parsedAI = JSON.parse(data.candidates[0].content.parts[0].text);
-          editingDrillId = "drill-" + Date.now();
-          document.getElementById("edit-drill-title").value = parsedAI.title || parsedLocal.title;
-          document.getElementById("edit-drill-topic").value = topic;
-          document.getElementById("edit-drill-mode").value = assignMode;
-          document.getElementById("edit-drill-passage").value = parsedAI.passage || rawPaste;
-          editingQuestions = parsedAI.questions || [];
-          renderEditorQuestions();
-          status.textContent = `AI đã tạo ${editingQuestions.length} câu bám sát đoạn văn của cô!`;
-          showToast("Đã tạo câu hỏi bám sát nội dung của cô!");
-        } catch (err) {
-          showToast("Không kết nối được AI. Cô hãy dán kèm các câu hỏi (Question 1... A. B. C. D.) để web tự tách nhé!");
-          status.textContent = "Chưa nhận diện được cấu trúc Question 1... A. B. C. D. Cô bấm 'Xem định dạng mẫu' ở góc trên để xem cách dán chuẩn.";
-        }
-      } else {
-        // Không có API Key và chưa đúng định dạng Question 1 / A. B. C. D. -> Nạp nguyên bài đọc của cô + 6 khung câu trống
-        editingDrillId = "drill-" + Date.now();
-        const qCount = topic.includes("Mục 2") ? 4 : 6;
-        document.getElementById("edit-drill-title").value = parsedLocal.title;
-        document.getElementById("edit-drill-topic").value = topic;
-        document.getElementById("edit-drill-mode").value = assignMode;
-        document.getElementById("edit-drill-passage").value = rawPaste;
-        editingQuestions = [];
-        for (let i = 1; i <= qCount; i++) {
-          editingQuestions.push({
-            q: `Question ${i}: `,
-            options: ["Option A", "Option B", "Option C", "Option D"],
-            answer: 0,
-            explain: ""
-          });
-        }
-        renderEditorQuestions();
-        status.textContent = "Đã giữ nguyên bài đọc của cô! Để web tự tách câu hỏi, cô hãy ghi rõ Question 1:, A., B., C., D. (bấm 'Xem định dạng mẫu' ở góc trên).";
-        showToast("Đã nạp bài đọc của cô! Cô kiểm tra định dạng câu hỏi nhé.");
+      if (parsed.questions.length === 0) {
+        showToast("Chưa tìm thấy câu hỏi! Cô hãy ghi rõ 'Question 1:' (hoặc '1.') và các đáp án 'A.', 'B.', 'C.', 'D.' nhé.");
+        document.getElementById("paste-status-msg").textContent = "Lưu ý: Mỗi câu hỏi cần bắt đầu bằng 'Question 1:' (hoặc '1.') và phía dưới có A., B., C., D.";
+        return;
       }
 
-      btn.disabled = false;
-      btn.innerHTML = `<span>Chuyển thành bài Online</span>`;
+      editingDrillId = "drill-" + Date.now();
+      document.getElementById("edit-drill-title").value = parsed.title;
+      document.getElementById("edit-drill-topic").value = topic;
+      document.getElementById("edit-drill-mode").value = assignMode;
+      document.getElementById("edit-drill-passage").value = parsed.passage;
+      editingQuestions = parsed.questions.map(q => ({
+        q: q.q,
+        options: q.options,
+        answer: q.answer,
+        explain: q.explain
+      }));
+
+      renderEditorQuestions();
+      document.getElementById("editor-card").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("paste-status-msg").textContent = `Đã tách thành công Bài đọc và ${editingQuestions.length} câu hỏi! Cô kiểm tra lại bên dưới rồi bấm "Lưu đề".`;
+      showToast(`Đã chuyển thành công ${editingQuestions.length} câu hỏi và phương án!`);
     }
 
     function createBlankDrill() {
@@ -1278,7 +1355,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       document.getElementById("edit-drill-mode").value = assignMode;
       document.getElementById("edit-drill-passage").value = isArrangement
         ? "Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions."
-        : "Nhập hoặc dán đoạn văn bản / thông báo / tờ rơi chuẩn độ dài đề thi Tốt nghiệp THPT vào đây...";
+        : "Nhập đoạn văn bản / thông báo / tờ rơi vào đây...";
 
       editingQuestions = [];
       for (let i = 1; i <= qCount; i++) {
@@ -1290,10 +1367,11 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         });
       }
       renderEditorQuestions();
-      showToast(`Đã tạo khung đề mới (${qCount} câu). Cô nhập nội dung và bấm Lưu đề nhé!`);
+      document.getElementById("editor-card").scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã tạo khung đề trống (${qCount} câu).`);
     }
 
-    // ==================== BIÊN TẬP & LƯU ĐỀ ====================
+    // ==================== BIÊN TẬP, CHỈNH SỬA & XÓA ĐỀ ====================
     function switchTeacherTab(tab) {
       ["create", "tv", "homework", "progress", "results"].forEach(t => {
         document.getElementById(`teacher-sec-${t}`).classList.add("hidden");
@@ -1311,7 +1389,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
 
     function renderAllTeacherViews() {
       if (!editingDrillId && drills.length > 0) {
-        loadDrillIntoEditor(drills[0].id);
+        loadDrillIntoEditor(drills[0].id, false);
       }
       renderSavedDrillsList();
       renderTvDashboard();
@@ -1320,7 +1398,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       renderResultsTable();
     }
 
-    function loadDrillIntoEditor(drillId) {
+    function loadDrillIntoEditor(drillId, shouldScroll = true) {
       const d = drills.find(x => x.id === drillId);
       if (!d) return;
       editingDrillId = d.id;
@@ -1330,6 +1408,10 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       document.getElementById("edit-drill-passage").value = d.passage;
       editingQuestions = JSON.parse(JSON.stringify(d.questions));
       renderEditorQuestions();
+      if (shouldScroll) {
+        document.getElementById("editor-card").scrollIntoView({ behavior: "smooth" });
+        showToast(`Đang mở chỉnh sửa: ${d.title}`);
+      }
     }
 
     function renderEditorQuestions() {
@@ -1340,7 +1422,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-teal-700 uppercase">Câu hỏi ${idx + 1}</span>
-            <button onclick="removeEditorQuestion(${idx})" class="text-xs text-rose-600 font-semibold hover:underline">Xóa câu</button>
+            <button onclick="removeEditorQuestion(${idx})" class="px-2.5 py-1 rounded bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100">Xóa câu</button>
           </div>
           <textarea rows="2" onchange="editingQuestions[${idx}].q = this.value" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold bg-white">${qItem.q}</textarea>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1419,7 +1501,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           </div>
           <div class="flex gap-1.5 shrink-0">
             <button onclick="copyShareLink('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold hover:bg-teal-700">Copy link</button>
-            <button onclick="loadDrillIntoEditor('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">Sửa</button>
+            <button onclick="loadDrillIntoEditor('${d.id}', true)" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">Chỉnh sửa</button>
             <button onclick="deleteDrill('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100">Xóa</button>
           </div>
         </div>
@@ -1432,9 +1514,12 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         return;
       }
       drills = drills.filter(d => d.id !== id);
+      if (editingDrillId === id && drills.length > 0) {
+        loadDrillIntoEditor(drills[0].id, false);
+      }
       saveState();
       renderSavedDrillsList();
-      showToast("Đã xóa gói bài tập.");
+      showToast("Đã xóa bài tập khỏi kho.");
     }
 
     // ==================== TAB CHIẾU TV & QR ====================
@@ -1518,7 +1603,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       const shareUrl = buildShareUrlWithDrills(specificDrillId);
       window.history.replaceState(null, "", shareUrl);
       navigator.clipboard.writeText(shareUrl).then(() => {
-        showToast("Đã sao chép đường link kèm sẵn đề mới! Cô dán gửi Zalo cho học sinh nhé.");
+        showToast("Đã sao chép đường link kèm sẵn đề! Cô dán gửi Zalo cho học sinh nhé.");
       }).catch(() => {
         showToast("Đã cập nhật link trên thanh địa chỉ — Cô copy trên thanh địa chỉ trình duyệt để gửi HS nhé!");
       });
@@ -1544,7 +1629,11 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
               <h4 class="font-bold text-sm text-slate-900">${d.title}</h4>
               <p class="text-xs text-slate-500">${d.topic} • Hạn nộp: ${d.deadline || "Không giới hạn"} • Đã nộp: <strong class="text-teal-700">${subCount} lượt</strong></p>
             </div>
-            <button onclick="copyShareLink('${d.id}')" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold hover:bg-teal-700">Copy link bài này</button>
+            <div class="flex gap-1.5">
+              <button onclick="copyShareLink('${d.id}')" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold hover:bg-teal-700">Copy link</button>
+              <button onclick="switchTeacherTab('create'); loadDrillIntoEditor('${d.id}', true)" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">Chỉnh sửa</button>
+              <button onclick="deleteDrill('${d.id}'); renderHomeworkTab()" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100">Xóa</button>
+            </div>
           </div>
         `;
       }).join("");
