@@ -314,7 +314,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-5">
           <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col items-center justify-center text-center">
             <span class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">Quét mã QR để vào đúng bài này</span>
-            <div id="tv-qrcode" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm min-w-[184px] min-h-[184px] flex items-center justify-center"></div>
+            <div id="tv-qrcode" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm min-w-[200px] min-h-[200px] flex items-center justify-center"></div>
             <p class="text-xs text-slate-500 mt-3">Học sinh mở camera điện thoại quét mã để vào thẳng bài đang chiếu trên Tivi.</p>
           </div>
 
@@ -488,7 +488,7 @@
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl fade-in">
       <h3 class="text-lg font-bold text-slate-900">Đồng bộ Đám mây (Firebase miễn phí)</h3>
       <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-        Dán đường link <strong>Realtime Database URL</strong> từ Firebase (ví dụ: <code class="bg-slate-100 px-1 rounded">https://micro-drills-12-default-rtdb.firebaseio.com</code>) để mọi bài cô tạo được lưu vĩnh viễn trên mây, học sinh mở link GitHub ngắn gọn là thấy ngay và điểm thi của các em tự đổ về máy cô.
+        Dán đường link <strong>Realtime Database URL</strong> từ Firebase (ví dụ: <code class="bg-slate-100 px-1 rounded">https://micro-drills-12-default-rtdb.firebaseio.com</code>) để mọi bài cô tạo được lưu vĩnh viễn trên mây, học sinh mở link GitHub ngắn gọn hay quét QR đều thấy ngay và điểm thi tự đổ về máy cô.
       </p>
       <input type="text" id="firebase-url-input" placeholder="https://ten-project-default-rtdb.firebaseio.com" class="w-full mt-3 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
       <div class="mt-5 flex justify-end gap-2">
@@ -766,12 +766,10 @@
 
     function buildShareUrlWithDrills(specificDrillId = null) {
       const baseUrl = window.location.origin + window.location.pathname;
-      // Nếu đã nối Firebase thì link GitHub ngắn gọn tuyệt đối: https://...github.io/.../?id=drill-xxx
       if (firebaseUrl) {
         return specificDrillId ? `${baseUrl}?id=${encodeURIComponent(specificDrillId)}` : baseUrl;
       }
 
-      // Nếu chưa nối Firebase, đóng gói đề vào tham số ?b=... (Zalo giữ nguyên vẹn 100%, không cắt như dấu #)
       const defaultIds = DEFAULT_DRILLS.map(d => d.id);
       let drillsToPack = [];
 
@@ -1758,23 +1756,28 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
 
     function drawQrSafely(container, textUrl) {
       container.innerHTML = "";
-      try {
-        new QRCode(container, {
-          text: textUrl,
-          width: 176,
-          height: 176,
-          colorDark: "#0f172a",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.L
-        });
-      } catch (err) {
-        const img = document.createElement("img");
-        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=${encodeURIComponent(textUrl)}`;
-        img.alt = "QR Code";
-        img.className = "w-44 h-44 mx-auto";
+      // Dùng công cụ tạo ảnh QR chuẩn quốc tế (không bao giờ lỗi tràn ký tự như canvas cục bộ)
+      const img = document.createElement("img");
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=${encodeURIComponent(textUrl)}`;
+      img.alt = "Mã QR làm bài";
+      img.className = "w-48 h-48 mx-auto rounded-lg";
+      img.onerror = function() {
+        // Nếu mất mạng thì chuyển sang thư viện QRCodeJS cục bộ với link rút gọn
         container.innerHTML = "";
-        container.appendChild(img);
-      }
+        try {
+          new QRCode(container, {
+            text: textUrl.slice(0, 1200),
+            width: 184,
+            height: 184,
+            colorDark: "#0f172a",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.L
+          });
+        } catch (e) {
+          container.innerHTML = `<p class="text-xs text-rose-600 p-2">Không tạo được QR ngoại tuyến, cô bấm nút "Sao chép link bài này" phía trên để gửi cho học sinh nhé!</p>`;
+        }
+      };
+      container.appendChild(img);
     }
 
     function renderTvCardContent(drillId) {
