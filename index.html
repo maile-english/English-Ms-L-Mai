@@ -185,22 +185,23 @@
           </div>
 
           <div class="space-y-4">
-            <!-- Chọn Mục luyện tập (4 Mục theo cấu trúc đề thi mới) -->
+            <!-- Chọn Mục luyện tập (5 Mục bám sát PPCT 2025-2026) -->
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Chuyên đề luyện tập</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Chuyên đề theo PPCT Ôn thi</label>
               <select id="ai-section" onchange="onAiSectionChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
-                <option value="sec1">Mục 1: Thông báo / Tờ rơi (Announcement & Ad)</option>
-                <option value="sec2">Mục 2: Sắp xếp Hội thoại / Thư / Đoạn văn</option>
-                <option value="sec3">Mục 3: Đọc điền Mệnh đề / Cụm từ ngữ cảnh</option>
-                <option value="sec4">Mục 4: Đọc hiểu Tìm thông tin & Ý chính (NB-TH)</option>
+                <option value="sec1">Mục 1: Thông báo / Tờ rơi (Tuần 1–3: Ngữ pháp & Từ vựng)</option>
+                <option value="sec2">Mục 2: Sắp xếp Hội thoại / Thư / Đoạn văn (Tuần 5)</option>
+                <option value="sec3">Mục 3: Đọc điền Cụm từ / Câu vào đoạn văn (Tuần 6)</option>
+                <option value="sec4">Mục 4: Đọc hiểu (Tuần 8–10: Chi tiết, T/F, Quy chiếu, Ý chính)</option>
+                <option value="sec5">Mục 5: Luyện tổng hợp các dạng câu hỏi (Tuần 4, 7, 11–15)</option>
               </select>
             </div>
 
             <!-- Trọng tâm kiến thức -->
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Trọng tâm Nhận biết – Thông hiểu</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nội dung kiến thức cụ thể (PPCT)</label>
               <select id="ai-focus" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
-                <option value="Mạo từ (a/an/the), Giới từ cơ bản, Từ loại (Word form), Mệnh đề quan hệ rút gọn mức Nhận biết">Mạo từ, Giới từ, Từ loại & MĐQH rút gọn</option>
+                <option value="Tổng hợp ngữ pháp Thông báo/Tờ rơi (Thì chủ động/bị động, Hòa hợp S-V, Từ loại, Mệnh đề quan hệ, Lượng từ, Liên từ, Giới từ, Collocation)">Tổng hợp tất cả điểm ngữ pháp Mục 1 (Tuần 1–3)</option>
               </select>
             </div>
 
@@ -253,6 +254,7 @@
             <button type="button" onclick="filterBankSection('sec2')" class="bank-sec-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600" data-sec="sec2">Mục 2</button>
             <button type="button" onclick="filterBankSection('sec3')" class="bank-sec-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600" data-sec="sec3">Mục 3</button>
             <button type="button" onclick="filterBankSection('sec4')" class="bank-sec-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600" data-sec="sec4">Mục 4</button>
+            <button type="button" onclick="filterBankSection('sec5')" class="bank-sec-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600" data-sec="sec5">Tổng hợp</button>
           </div>
           <div id="saved-drills-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
             <!-- Populated dynamically -->
@@ -292,8 +294,9 @@
                 <select id="edit-section" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none">
                   <option value="sec1">Mục 1: Thông báo/Tờ rơi</option>
                   <option value="sec2">Mục 2: Sắp xếp câu</option>
-                  <option value="sec3">Mục 3: Điền mệnh đề</option>
+                  <option value="sec3">Mục 3: Điền cụm/câu</option>
                   <option value="sec4">Mục 4: Đọc hiểu NB-TH</option>
+                  <option value="sec5">Mục 5: Luyện tổng hợp</option>
                 </select>
               </div>
             </div>
@@ -567,11 +570,12 @@
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
             <select id="export-section-filter" onchange="renderAnalyticsTable()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800">
-              <option value="ALL">Tất cả 4 mục</option>
+              <option value="ALL">Tất cả 5 mục</option>
               <option value="sec1">Mục 1: Thông báo/Tờ rơi</option>
               <option value="sec2">Mục 2: Sắp xếp câu</option>
-              <option value="sec3">Mục 3: Điền mệnh đề</option>
+              <option value="sec3">Mục 3: Điền cụm/câu</option>
               <option value="sec4">Mục 4: Đọc hiểu NB-TH</option>
+              <option value="sec5">Mục 5: Luyện tổng hợp</option>
             </select>
             <select id="export-mode-filter" onchange="renderAnalyticsTable()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800">
               <option value="ALL">Tất cả hình thức</option>
@@ -581,8 +585,8 @@
             <select id="export-drill-filter" onchange="renderAnalyticsTable()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 max-w-[200px]">
               <option value="ALL">Tất cả gói đề</option>
             </select>
-            <button onclick="exportResultsToCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
-              <i class="fa-solid fa-file-excel text-base"></i>
+            <button onclick="exportResultsToCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-file-excel"></i>
               <span>Xuất Excel</span>
             </button>
           </div>
@@ -628,14 +632,7 @@
         <p class="text-xs text-slate-500 mt-1">Trường THPT Nguyễn Huệ, Quảng Ngãi • GV: Lê Thị Mai</p>
       </div>
 
-      <div class="space-y-4">
-        <!-- 1. Họ và tên (Only required identity field, no class selection) -->
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">1. Họ và tên của em</label>
-          <input type="text" id="student-name-input" placeholder="Nhập đầy đủ Họ và tên (VD: Nguyễn Thị Lan)" class="w-full rounded-xl border-2 border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none" />
-        </div>
-
-        <!-- 2. Chọn 1 trong 4 Mục luyện tập -->
+        <!-- 2. Chọn 1 trong 5 Mục luyện tập -->
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">2. Chọn chuyên đề luyện tập (Nhận biết – Thông hiểu)</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="student-section-cards">
@@ -658,7 +655,7 @@
                 <span class="text-xs font-extrabold text-slate-500">MỤC 3</span>
                 <i class="fa-solid fa-puzzle-piece text-slate-400 text-xs"></i>
               </div>
-              <p class="font-bold text-slate-800 text-xs sm:text-sm mt-0.5">Đọc điền Mệnh đề / Cụm</p>
+              <p class="font-bold text-slate-800 text-xs sm:text-sm mt-0.5">Đọc điền Cụm từ / Câu</p>
             </button>
             <button type="button" onclick="selectStudentSection('sec4')" id="stu-sec-sec4" class="stu-sec-btn text-left p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">
               <div class="flex items-center justify-between">
@@ -666,6 +663,13 @@
                 <i class="fa-solid fa-book-open-reader text-slate-400 text-xs"></i>
               </div>
               <p class="font-bold text-slate-800 text-xs sm:text-sm mt-0.5">Đọc hiểu (Mức NB – TH)</p>
+            </button>
+            <button type="button" onclick="selectStudentSection('sec5')" id="stu-sec-sec5" class="stu-sec-btn sm:col-span-2 text-left p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-500">MỤC 5 • LUYỆN TỔNG HỢP</span>
+                <i class="fa-solid fa-layer-group text-slate-400 text-xs"></i>
+              </div>
+              <p class="font-bold text-slate-800 text-xs sm:text-sm mt-0.5">Luyện tổng hợp các dạng câu hỏi ôn thi TN THPT</p>
             </button>
           </div>
         </div>
@@ -843,619 +847,6 @@
   <!-- ===================================================================== -->
   <!-- MODAL 3: XEM ĐỀ & CHỮA BÀI TRÊN TV LỚP HỌC (TV REVIEW MODAL)          -->
   <!-- ===================================================================== -->
-  <main id="teacher-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    
-    <!-- Teacher Sub-Navigation Tabs -->
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-      <div class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm w-full sm:w-auto">
-        <button onclick="switchTeacherTab('create')" id="tab-btn-create" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-sm">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span>Tạo đề AI</span>
-        </button>
-        <button onclick="switchTeacherTab('live')" id="tab-btn-live" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100">
-          <i class="fa-solid fa-tv"></i>
-          <span>Chiếu TV</span>
-        </button>
-        <button onclick="switchTeacherTab('homework')" id="tab-btn-homework" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100">
-          <i class="fa-solid fa-house-laptop"></i>
-          <span>Bài về nhà</span>
-        </button>
-        <button onclick="switchTeacherTab('analytics')" id="tab-btn-analytics" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100">
-          <i class="fa-solid fa-table-list"></i>
-          <span>Kết quả</span>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-2 text-xs text-slate-500 bg-white px-3 py-2 rounded-xl border border-slate-200">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span>Kho đề: <strong id="total-drills-count" class="text-slate-800">0</strong> gói</span>
-      </div>
-    </div>
-
-    <!-- ------------------------------------------------------------------- -->
-    <!-- TAB 1: TRẠM TẠO ĐỀ AI & KIỂM DUYỆT (AI GENERATOR & EDITOR)          -->
-    <!-- ------------------------------------------------------------------- -->
-    <section id="teacher-tab-create" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      
-      <!-- Left Column: AI Generator Controls & Saved Drills List -->
-      <div class="lg:col-span-5 flex flex-col gap-6">
-        
-        <!-- AI Prompt Builder Card -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-          <div class="flex items-center gap-2.5 mb-4">
-            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-              <i class="fa-solid fa-robot text-lg"></i>
-            </div>
-            <div>
-              <h2 class="font-bold text-slate-900 text-base">Trạm Tạo Đề AI (Gemini)</h2>
-              <p class="text-xs text-slate-500">Sinh ngữ liệu chuẩn cấu trúc đề thi mới trong 5 giây</p>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <!-- Dạng văn bản -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Dạng văn bản</label>
-              <select id="ai-type" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
-                <option value="School Announcement (Thông báo trường học)">Thông báo (Announcement)</option>
-                <option value="Event / Tourism Advertisement (Quảng cáo du lịch / sự kiện)">Quảng cáo (Advertisement)</option>
-                <option value="Volunteer / Job Recruitment Leaflet (Tờ rơi tình nguyện / tuyển dụng)">Tờ rơi (Leaflet)</option>
-              </select>
-            </div>
-
-            <!-- Trọng tâm ngữ pháp -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Trọng tâm ngữ pháp</label>
-              <select id="ai-focus" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
-                <option value="Tổng hợp chuẩn đề TN THPT (Mạo từ, Giới từ, Từ loại, Mệnh đề quan hệ rút gọn, Từ vựng ngữ cảnh)">Tổng hợp (Chuẩn đề TN THPT)</option>
-                <option value="Mạo từ (Articles: a/an/the/zero article) và Giới từ (Prepositions)">Mạo từ & Giới từ</option>
-                <option value="Từ loại (Word Forms) và Từ vựng ngữ cảnh B1-B2">Từ loại & Từ vựng</option>
-                <option value="Mệnh đề quan hệ rút gọn (Reduced Relative Clauses) & Câu bị động">Mệnh đề quan hệ rút gọn</option>
-              </select>
-            </div>
-
-            <!-- Chủ đề bài đọc (Free-text input only, no preset chips) -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Chủ đề bài đọc</label>
-              <input type="text" id="ai-topic" value="" placeholder="Nhập chủ đề bất kỳ: VD: Tình nguyện mùa hè Quảng Ngãi, Bảo vệ môi trường biển Lý Sơn, Hướng nghiệp 12..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none" />
-            </div>
-
-            <!-- Số lượng câu hỏi & Thời gian -->
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Số câu hỏi</label>
-                <select id="ai-qcount" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:outline-none">
-                  <option value="6" selected>6 câu (Chuẩn Bộ)</option>
-                  <option value="5">5 câu (Nhanh)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Thời gian</label>
-                <select id="ai-duration" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:outline-none">
-                  <option value="7" selected>7 phút</option>
-                  <option value="5">5 phút</option>
-                  <option value="10">10 phút</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Generate Button -->
-            <button id="btn-generate-ai" onclick="generateDrillWithAI()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
-              <i class="fa-solid fa-sparkles"></i>
-              <span>Tạo đề AI</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Existing Drills Bank -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-              <i class="fa-solid fa-folder-open text-emerald-600"></i>
-              <span>Ngân hàng Micro-Drills đã lưu</span>
-            </h3>
-            <button onclick="createNewBlankDraft()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">+ Soạn thủ công</button>
-          </div>
-          <div id="saved-drills-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: Human-in-the-loop Review & Edit Editor -->
-      <div class="lg:col-span-7">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <i class="fa-solid fa-pen-to-square text-lg"></i>
-              </div>
-              <div>
-                <h2 class="font-bold text-slate-900 text-base">Kiểm Duyệt & Chỉnh Sửa Đề Trước Khi Giao</h2>
-                <p class="text-xs text-slate-500">Giáo viên rà soát từ vựng, đáp án và lời giải thích tiếng Việt</p>
-              </div>
-            </div>
-            <span id="editor-status-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-              Bản nháp đang chỉnh sửa
-            </span>
-          </div>
-
-          <input type="hidden" id="edit-drill-id" value="" />
-          <input type="hidden" id="edit-room-code" value="" />
-
-          <div class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tiêu đề gói bài tập</label>
-                <input type="text" id="edit-title" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold text-slate-900 focus:border-indigo-500 focus:outline-none" placeholder="VD: Micro-Drill 01: Quảng Ngãi Youth Camp" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Loại văn bản</label>
-                <input type="text" id="edit-category" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none" placeholder="Announcement" />
-              </div>
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="block text-xs font-bold uppercase text-slate-600">Nội dung Thông báo / Tờ rơi (Tiếng Anh)</label>
-                <span class="text-[11px] text-slate-400">Giữ nguyên định dạng (1) ______ ... (6) ______</span>
-              </div>
-              <textarea id="edit-passage" rows="7" class="w-full rounded-xl border border-slate-300 p-3.5 font-en text-sm leading-relaxed text-slate-800 focus:border-indigo-500 focus:outline-none" placeholder="Nhập hoặc chỉnh sửa nội dung bài đọc..."></textarea>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-2">Hệ thống câu hỏi trắc nghiệm & Giải thích</label>
-              <div id="edit-questions-container" class="space-y-3">
-                <!-- Question blocks rendered dynamically -->
-              </div>
-            </div>
-
-            <!-- Publish Actions (Concise Labels) -->
-            <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2.5">
-              <button type="button" onclick="saveAndPublishDrill('save')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
-                <i class="fa-solid fa-floppy-disk"></i>
-                <span>Lưu đề</span>
-              </button>
-              <button type="button" onclick="saveAndPublishDrill('tv')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
-                <i class="fa-solid fa-tv"></i>
-                <span>Chiếu TV</span>
-              </button>
-              <button type="button" onclick="saveAndPublishDrill('homework')" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
-                <i class="fa-solid fa-house-laptop"></i>
-                <span>Giao về nhà</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ------------------------------------------------------------------- -->
-    <!-- TAB 2: TRÌNH CHIẾU LỚP HỌC & MÃ QR (CLASSROOM TV & LIVE MONITOR)    -->
-    <!-- ------------------------------------------------------------------- -->
-    <section id="teacher-tab-live" class="hidden space-y-6">
-      
-      <!-- Control Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[260px]">
-          <div class="flex-1 min-w-[220px]">
-            <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Gói bài đang chiếu</label>
-            <select id="live-drill-select" onchange="onLiveDrillChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-slate-900 focus:border-indigo-500 focus:outline-none">
-              <!-- Populated dynamically -->
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Lớp</label>
-            <select id="live-class-filter" onchange="renderLiveDashboard()" class="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none">
-              <option value="ALL">Tất cả</option>
-              <option value="12A1">12A1</option>
-              <option value="12C1">12C1</option>
-              <option value="Khác">Khác</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openTvReviewModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
-            <i class="fa-solid fa-chalkboard"></i>
-            <span>Chữa bài</span>
-          </button>
-          <button onclick="launchStudentPreviewForCurrentDrill()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
-            <i class="fa-solid fa-mobile-screen-button"></i>
-            <span>Thử giao diện HS</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Main TV Grid: Left QR Card + Right Live Analytics -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- QR & Room Code Card (4 cols) -->
-        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col items-center text-center">
-          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-3">
-            QUÉT MÃ QR LÀM TRÊN LỚP
-          </span>
-          <h3 id="live-qr-title" class="font-bold text-slate-900 text-base mb-4 line-clamp-2">Đang tải bài tập...</h3>
-          
-          <!-- QR Container -->
-          <div class="p-4 bg-white rounded-2xl border-2 border-dashed border-indigo-300 shadow-inner mb-4 flex items-center justify-center">
-            <div id="qrcode-canvas" class="w-48 h-48 flex items-center justify-center"></div>
-          </div>
-
-          <!-- Room Code Display -->
-          <div class="w-full bg-slate-900 text-white rounded-2xl p-3.5 mb-3">
-            <p class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold">Mã phòng</p>
-            <p id="live-room-code" class="text-3xl font-extrabold tracking-[0.25em] text-emerald-400 mt-0.5 font-mono">----</p>
-          </div>
-
-          <!-- Copy Link Helper -->
-          <button onclick="copyStudentLink()" class="w-full py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 flex items-center justify-center gap-1.5 transition">
-            <i class="fa-regular fa-copy"></i>
-            <span>Sao chép link</span>
-          </button>
-        </div>
-
-        <!-- Live Stats & Error Bottleneck Chart (8 cols) -->
-        <div class="lg:col-span-8 flex flex-col gap-6">
-          
-          <!-- Top KPI Cards -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-4">
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-              <p class="text-xs font-semibold text-slate-500">Đã nộp bài</p>
-              <div class="flex items-baseline gap-2 mt-1">
-                <span id="live-stat-count" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">0</span>
-                <span class="text-xs text-slate-400">HS / Nhóm</span>
-              </div>
-            </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-              <p class="text-xs font-semibold text-slate-500">Điểm trung bình</p>
-              <div class="flex items-baseline gap-2 mt-1">
-                <span id="live-stat-avg" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0.0</span>
-                <span class="text-xs text-slate-400">/ 10 điểm</span>
-              </div>
-            </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-              <p class="text-xs font-semibold text-slate-500">Câu sai nhiều nhất</p>
-              <div class="flex items-baseline gap-2 mt-1">
-                <span id="live-stat-hardest" class="text-2xl sm:text-3xl font-extrabold text-rose-600">--</span>
-                <span id="live-stat-hardest-pct" class="text-xs text-rose-500 font-semibold"></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Question-by-Question Error Analytics Bar Chart -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                  <i class="fa-solid fa-chart-column text-rose-500"></i>
-                  <span>Phân Tích Tỷ Lệ Đúng / Sai Từng Câu (Bắt Lỗi Tại Lớp)</span>
-                </h3>
-                <p class="text-xs text-slate-500">Cột báo đỏ giúp giáo viên nhận diện ngay "điểm nghẽn" kiến thức của cả lớp</p>
-              </div>
-              <div class="flex items-center gap-3 text-xs font-semibold">
-                <span class="flex items-center gap-1 text-emerald-700"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Làm đúng</span>
-                <span class="flex items-center gap-1 text-rose-600"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Làm sai</span>
-              </div>
-            </div>
-            
-            <div id="live-question-bars" class="space-y-3">
-              <!-- Bars rendered dynamically -->
-            </div>
-          </div>
-
-          <!-- Live Student Submissions Feed -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <h3 class="font-bold text-slate-900 text-sm mb-3 flex items-center justify-between">
-              <span><i class="fa-solid fa-users-viewfinder text-indigo-600 mr-1.5"></i> Bảng cập nhật kết quả trực tiếp (Real-time)</span>
-              <span class="text-xs font-normal text-slate-400">Tự động cập nhật khi HS bấm Nộp bài</span>
-            </h3>
-            <div id="live-submissions-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-h-64 overflow-y-auto pr-1">
-              <!-- Live student cards rendered dynamically -->
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ------------------------------------------------------------------- -->
-    <!-- TAB 3: GIAO BÀI VỀ NHÀ (HOMEWORK ASSIGNMENT MANAGER)                -->
-    <!-- ------------------------------------------------------------------- -->
-    <section id="teacher-tab-homework" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-      
-      <!-- Left: Create Homework Form (5 cols) -->
-      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 h-fit">
-        <div class="flex items-center gap-2.5 mb-4">
-          <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <i class="fa-solid fa-house-laptop text-lg"></i>
-          </div>
-          <div>
-            <h2 class="font-bold text-slate-900 text-base">Giao Bài Về Nhà</h2>
-            <p class="text-xs text-slate-500">Giao gói luyện tập cho học sinh tự ôn tại nhà</p>
-          </div>
-        </div>
-
-        <div class="space-y-4">
-          <!-- Chọn gói đề -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Chọn gói bài tập</label>
-            <select id="hw-drill-select" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
-              <!-- Populated dynamically -->
-            </select>
-          </div>
-
-          <!-- Chọn lớp giao -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Giao cho lớp</label>
-            <div class="grid grid-cols-3 gap-2">
-              <label class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-300 bg-slate-50 cursor-pointer text-sm font-bold text-slate-700 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 has-[:checked]:text-indigo-700">
-                <input type="radio" name="hw-target-class" value="12A1" class="hidden" checked />
-                <span>12A1</span>
-              </label>
-              <label class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-300 bg-slate-50 cursor-pointer text-sm font-bold text-slate-700 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 has-[:checked]:text-indigo-700">
-                <input type="radio" name="hw-target-class" value="12C1" class="hidden" />
-                <span>12C1</span>
-              </label>
-              <label class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-300 bg-slate-50 cursor-pointer text-sm font-bold text-slate-700 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 has-[:checked]:text-indigo-700">
-                <input type="radio" name="hw-target-class" value="ALL" class="hidden" />
-                <span>Tất cả</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Hạn nộp -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Hạn nộp bài</label>
-            <input type="datetime-local" id="hw-deadline-input" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none" />
-          </div>
-
-          <!-- Chế độ hiện đáp án -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Hiển thị đáp án & giải thích</label>
-            <select id="hw-reveal-mode" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:outline-none">
-              <option value="immediate" selected>Hiện ngay sau khi HS nộp bài</option>
-              <option value="after_deadline">Chỉ hiện sau khi hết hạn nộp</option>
-            </select>
-          </div>
-
-          <!-- Dặn dò ngắn -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Lời dặn dò (Tùy chọn)</label>
-            <input type="text" id="hw-note-input" placeholder="VD: Các em chú ý ôn kỹ cụm từ cố định và giới từ..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none" />
-          </div>
-
-          <button type="button" onclick="createHomeworkAssignment()" class="w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-paper-plane"></i>
-            <span>Giao về nhà</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Right: Active & Past Homework List (7 cols) -->
-      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
-          <div>
-            <h2 class="font-bold text-slate-900 text-base">Danh Sách Bài Tập Về Nhà Đã Giao</h2>
-            <p class="text-xs text-slate-500">Theo dõi tiến độ hoàn thành theo từng lớp và sao chép link gửi Zalo</p>
-          </div>
-          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700" id="hw-total-badge">0 bài</span>
-        </div>
-
-        <div id="homework-list-container" class="space-y-3.5">
-          <!-- Rendered dynamically -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ------------------------------------------------------------------- -->
-    <!-- TAB 4: SỔ THEO DÕI & XUẤT DỮ LIỆU SKKN (ANALYTICS & CSV EXPORT)     -->
-    <!-- ------------------------------------------------------------------- -->
-    <section id="teacher-tab-analytics" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-100">
-          <div>
-            <h2 class="font-bold text-slate-900 text-lg">Kết Quả Luyện Tập & Minh Chứng SKKN</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Tổng hợp kết quả làm bài trên lớp và về nhà của học sinh 12A1, 12C1</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <select id="export-mode-filter" onchange="renderAnalyticsTable()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800">
-              <option value="ALL">Tất cả hình thức</option>
-              <option value="CLASS">Trên lớp</option>
-              <option value="HOMEWORK">Về nhà</option>
-            </select>
-            <select id="export-class-filter" onchange="renderAnalyticsTable()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800">
-              <option value="ALL">Tất cả lớp</option>
-              <option value="12A1">12A1</option>
-              <option value="12C1">12C1</option>
-              <option value="Khác">Khác</option>
-            </select>
-            <select id="export-drill-filter" onchange="renderAnalyticsTable()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 max-w-[200px]">
-              <option value="ALL">Tất cả gói đề</option>
-            </select>
-            <button onclick="exportResultsToCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
-              <i class="fa-solid fa-file-excel text-base"></i>
-              <span>Xuất Excel</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Responsive Table -->
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-600">
-                <th class="py-3 px-4">Thời gian nộp</th>
-                <th class="py-3 px-4">Hình thức</th>
-                <th class="py-3 px-4">Lớp</th>
-                <th class="py-3 px-4">Họ tên / Nhóm</th>
-                <th class="py-3 px-4">Gói bài tập</th>
-                <th class="py-3 px-4 text-center">Đúng</th>
-                <th class="py-3 px-4 text-center">Điểm</th>
-                <th class="py-3 px-4">Câu sai</th>
-              </tr>
-            </thead>
-            <tbody id="analytics-table-body" class="divide-y divide-slate-100">
-              <!-- Rows rendered dynamically -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- PHÂN HỆ 2: HỌC SINH (STUDENT MOBILE-FIRST INTERFACE)                  -->
-  <!-- ===================================================================== -->
-  <main id="student-view" class="hidden flex-1 max-w-3xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
-    
-    <!-- STEP 1: STUDENT ENTRY / CHECK-IN SCREEN -->
-    <div id="student-entry-screen" class="bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8 max-w-md mx-auto mt-2">
-      <div class="text-center mb-5">
-        <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner">
-          <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-        <h1 class="text-xl font-extrabold text-slate-900">Luyện Tập Micro-Drills 12</h1>
-        <p class="text-xs text-slate-500 mt-1">Trường THPT Nguyễn Huệ • Quảng Ngãi</p>
-      </div>
-
-      <!-- Mode Toggle: Trên lớp vs Về nhà -->
-      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200 mb-5">
-        <button type="button" id="stu-tab-class" onclick="switchStudentEntryMode('class')" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigo-700 shadow-sm flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-qrcode"></i>
-          <span>Làm trên lớp</span>
-        </button>
-        <button type="button" id="stu-tab-homework" onclick="switchStudentEntryMode('homework')" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-house-laptop"></i>
-          <span>Bài về nhà</span>
-        </button>
-      </div>
-
-      <div class="space-y-4">
-        <!-- Class Selection (Always visible first so Homework list can filter by class) -->
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">1. Chọn lớp của em</label>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="selectStudentClass('12A1')" id="cls-btn-12A1" class="cls-btn py-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold text-sm transition">12A1</button>
-            <button type="button" onclick="selectStudentClass('12C1')" id="cls-btn-12C1" class="cls-btn py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-50 transition">12C1</button>
-            <button type="button" onclick="selectStudentClass('Khác')" id="cls-btn-Khác" class="cls-btn py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-50 transition">Khác</button>
-          </div>
-          <input type="hidden" id="student-class-value" value="12A1" />
-        </div>
-
-        <!-- SUB-PANEL A: LÀM TRÊN LỚP (ROOM CODE / DRILL) -->
-        <div id="student-class-panel">
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">2. Nhập mã phòng hoặc chọn bài</label>
-          <div class="flex gap-2 mb-2">
-            <input type="text" id="student-room-input" maxlength="4" placeholder="Mã 4 ký tự" class="w-1/3 rounded-xl border border-slate-300 px-3 py-2.5 text-center font-mono font-extrabold uppercase text-base tracking-widest text-indigo-700 focus:border-indigo-500 focus:outline-none" oninput="handleRoomCodeTyping(this.value)" />
-            <select id="student-drill-select" onchange="handleStudentDrillDropdown(this.value)" class="w-2/3 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none">
-              <!-- Populated dynamically -->
-            </select>
-          </div>
-          <p id="student-selected-drill-badge" class="text-xs text-emerald-700 font-medium bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
-            <i class="fa-solid fa-circle-check mr-1"></i> Sẵn sàng làm bài
-          </p>
-        </div>
-
-        <!-- SUB-PANEL B: BÀI TẬP VỀ NHÀ (HOMEWORK LIST FOR SELECTED CLASS) -->
-        <div id="student-homework-panel" class="hidden">
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">2. Chọn bài tập về nhà được giao</label>
-          <div id="student-hw-cards" class="space-y-2 max-h-52 overflow-y-auto pr-1">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <!-- Student Name / Group Name -->
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">3. Họ và tên (hoặc Tên nhóm)</label>
-          <input type="text" id="student-name-input" placeholder="VD: Nguyễn Văn An (hoặc Nhóm 2)" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium text-slate-900 focus:border-indigo-500 focus:outline-none" />
-        </div>
-
-        <button onclick="startStudentDrill()" class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2 mt-2">
-          <span>Bắt đầu</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- STEP 2: SMART SPLIT-VIEW WORKSPACE (FLYER ON TOP + QUESTIONS BELOW) -->
-    <div id="student-quiz-screen" class="hidden flex flex-col gap-4">
-      
-      <!-- Top Status Bar (Student Info + Mode Tag + Timer) -->
-      <div class="bg-white rounded-2xl border border-slate-200 px-4 py-2.5 shadow-sm flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="quiz-student-class-badge" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-bold text-xs shrink-0">12A1</span>
-          <span id="quiz-mode-pill" class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-[11px] shrink-0">Trên lớp</span>
-          <span id="quiz-student-name-label" class="font-bold text-slate-800 text-sm truncate">Học sinh</span>
-        </div>
-        <div class="flex items-center gap-2 bg-rose-50 text-rose-700 px-3 py-1 rounded-xl border border-rose-200 shrink-0">
-          <i class="fa-regular fa-clock text-xs"></i>
-          <span id="quiz-timer-display" class="font-mono font-extrabold text-sm">07:00</span>
-        </div>
-      </div>
-
-      <!-- Post-Submission Result Banner (Hidden until submitted) -->
-      <div id="student-result-banner" class="hidden bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-3xl p-5 sm:p-6 shadow-lg">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-1">Đã ghi nhận kết quả</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold">Hoàn thành bài luyện tập!</h2>
-            <p id="result-feedback-sub" class="text-emerald-100 text-xs sm:text-sm mt-1">Xem chi tiết đáp án và giải thích của cô Mai bên dưới.</p>
-          </div>
-          <div class="bg-white text-slate-900 rounded-2xl px-5 py-3 text-center shadow-md">
-            <p class="text-[11px] font-bold uppercase text-slate-400">Điểm số</p>
-            <p id="result-score-10" class="text-3xl font-extrabold text-emerald-600 leading-tight">10.0</p>
-            <p id="result-score-raw" class="text-xs font-bold text-slate-600">Đúng 6/6 câu</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- STICKY TOP HALF: Authentic Flyer / Announcement Card -->
-      <div class="sticky top-16 z-30 bg-amber-50/95 backdrop-blur-md rounded-2xl border-2 border-amber-300/80 shadow-md overflow-hidden">
-        <div class="bg-amber-100/90 px-4 py-2 border-b border-amber-200 flex items-center justify-between">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
-            <i class="fa-solid fa-bullhorn text-amber-600"></i>
-            <span id="quiz-flyer-category">ANNOUNCEMENT</span>
-          </span>
-          <button type="button" onclick="toggleFlyerHeight()" id="btn-toggle-flyer" class="text-[11px] font-bold text-amber-800 bg-white/80 px-2.5 py-0.5 rounded-lg border border-amber-300">
-            Thu gọn
-          </button>
-        </div>
-        <div id="quiz-flyer-body" class="p-4 max-h-48 sm:max-h-60 overflow-y-auto flyer-scroll transition-all">
-          <h3 id="quiz-flyer-title" class="font-en font-extrabold text-slate-900 text-base sm:text-lg mb-2 text-center">Title</h3>
-          <div id="quiz-flyer-text" class="font-en text-sm sm:text-[15px] leading-relaxed text-slate-800 whitespace-pre-line">
-            <!-- Passage with styled (1)..(6) badges -->
-          </div>
-        </div>
-      </div>
-
-      <!-- BOTTOM HALF: Touch-Friendly Questions List -->
-      <div id="student-questions-list" class="space-y-4 pb-8">
-        <!-- Questions rendered dynamically -->
-      </div>
-
-      <!-- Submit Button -->
-      <div id="student-submit-footer" class="sticky bottom-3 z-30">
-        <button onclick="submitStudentAnswers()" class="w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-xl shadow-emerald-900/20 transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-paper-plane"></i>
-          <span>Nộp bài</span>
-        </button>
-      </div>
-
-      <!-- Retry / Back Button after submission -->
-      <div id="student-post-actions" class="hidden pb-8 flex justify-center">
-        <button onclick="resetStudentToEntry()" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold text-sm hover:bg-slate-900 transition">
-          <i class="fa-solid fa-rotate-left mr-1.5"></i> Làm lại
-        </button>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL: XEM ĐỀ & CHỮA BÀI TRÊN TV LỚP HỌC (TV REVIEW MODAL)            -->
-  <!-- ===================================================================== -->
   <div id="tv-review-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6">
     <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -1497,20 +888,26 @@
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, addDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // --- 1. FIREBASE INITIALIZATION ---
+    // --- 1. FIREBASE & LOCAL PERSISTENCE INITIALIZATION ---
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'micro-drills-12-quangngai';
     const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    const LOCAL_KEYS = {
+      drills: `${appId}_drills_v2`,
+      homeworks: `${appId}_homeworks_v2`,
+      submissions: `${appId}_submissions_v2`,
+      pin: `${appId}_teacher_pin_v2`
+    };
 
     let app, auth, db;
     let currentUser = null;
     let isTeacherAuthenticated = false;
-    let teacherPinCode = 'GV123';
+    let teacherPinCode = localStorage.getItem(LOCAL_KEYS.pin) || 'GV123';
 
     let drillsMap = new Map();          // drillId -> drill object
     let homeworksMap = new Map();       // hwId -> homework object
     let submissionsList = [];           // array of submission objects
     let activeLiveDrillId = null;       // currently selected drill in Tab 2
-    let activeStudentSection = 'sec1';  // 'sec1' | 'sec2' | 'sec3' | 'sec4'
+    let activeStudentSection = 'sec1';  // 'sec1' | 'sec2' | 'sec3' | 'sec4' | 'sec5'
     let activeStudentDrillId = null;    // currently selected drill in Student Mode
     let activeStudentHomeworkId = null; // non-null if student is doing homework
     let studentEntryMode = 'class';     // 'class' | 'homework'
@@ -1521,43 +918,44 @@
     let selectedStudentRosterName = null;
 
     const SECTION_META = {
-      sec1: { short: 'Mục 1', name: 'Mục 1: Thông báo / Tờ rơi', focusDefault: 'Mạo từ (a/an/the), Giới từ cơ bản, Từ loại (Word form), Mệnh đề quan hệ rút gọn mức Nhận biết' },
-      sec2: { short: 'Mục 2', name: 'Mục 2: Sắp xếp Hội thoại / Thư', focusDefault: 'Sắp xếp hội thoại 3-5 lượt lời giao tiếp và thư ngắn có từ nối rõ ràng (mức Nhận biết – Thông hiểu)' },
-      sec3: { short: 'Mục 3', name: 'Mục 3: Đọc điền Mệnh đề / Cụm', focusDefault: 'Cấu trúc bị động, Mệnh đề quan hệ cơ bản và Liên từ logic liền kề (mức Nhận biết – Thông hiểu)' },
-      sec4: { short: 'Mục 4', name: 'Mục 4: Đọc hiểu (Mức NB – TH)', focusDefault: 'Câu hỏi Tìm thông tin chi tiết (According to...), Từ thay thế (refers to), Từ đồng nghĩa/trái nghĩa cơ bản & Ý chính' }
+      sec1: { short: 'Mục 1', name: 'Mục 1: Thông báo / Tờ rơi (Tuần 1–3)' },
+      sec2: { short: 'Mục 2', name: 'Mục 2: Sắp xếp Hội thoại / Thư / Đoạn văn (Tuần 5)' },
+      sec3: { short: 'Mục 3', name: 'Mục 3: Đọc điền Cụm từ / Câu vào đoạn văn (Tuần 6)' },
+      sec4: { short: 'Mục 4', name: 'Mục 4: Đọc hiểu (Tuần 8–10)' },
+      sec5: { short: 'Mục 5', name: 'Mục 5: Luyện tổng hợp các dạng câu hỏi (Tuần 4, 7, 11–15)' }
     };
 
-    // Pre-loaded Sample Drills covering all 4 Sections (Nhận biết - Thông hiểu for 5-7+ target)
+    // Pre-loaded Sample Drills covering all 5 Sections (aligned with PL1-PPCT 2025-2026)
     const SAMPLE_DRILLS = [
       {
         id: 'sample-sec1-quangngai',
         section: 'sec1',
         roomCode: 'QN01',
-        title: 'Mục 1 - Bài 01: Quảng Ngãi Youth Heritage & Green Camp',
+        title: 'Mục 1 - Bài 01: Thông báo Trại hè Thanh niên Quảng Ngãi (Ngữ pháp tổng hợp)',
         category: 'Announcement',
         durationMinutes: 7,
-        passage: `ANNOUNCEMENT: QUẢNG NGÃI YOUTH HERITAGE & GREEN CAMP 2026\n\nAre you eager to explore nature and contribute to (1) ______ meaningful community project this summer? Nguyen Hue High School Youth Union is delighted to announce our annual Heritage & Eco-Tourism Camp connecting Lý Sơn Island and Măng Đen Highlands in Quảng Ngãi Province!\n\n• Activities: Cleaning up coastal beaches on Lý Sơn, planting pine trees in Măng Đen, and (2) ______ Sa Huỳnh cultural values with international visitors.\n• Requirements: Open to all Grade 12 students (3) ______ strong teamwork spirit and basic English communication skills.\n• Benefits: Participants will receive official certificates and gain practical experience in (4) ______ protection.\n\nAll transport and accommodation expenses are fully sponsored (5) ______ the provincial Youth Union. Please sign up at Room 204 before May 25th so that our team can (6) ______ necessary arrangements.`,
+        passage: `ANNOUNCEMENT: QUẢNG NGÃI YOUTH HERITAGE & GREEN CAMP 2026\n\nNguyen Hue High School Youth Union is delighted to announce that our annual Heritage & Eco-Tourism Camp (1) ______ on Lý Sơn Island and Măng Đen Highlands next month! This meaningful program aims to attract Grade 12 students (2) ______ are eager to protect nature and promote local culture.\n\n• Activities: Cleaning up coastal beaches, planting pine trees, and joining cultural workshops. Both transport and accommodation (3) ______ by the provincial Youth Union.\n• Requirements: Participants should have (4) ______ basic English communication skills and a strong sense of teamwork. Please register early (5) ______ the number of places is limited.\n• Benefits: Every volunteer will receive an official certificate and gain (6) ______ experience for future career paths. Sign up at Room 204 before May 25th!`,
         questions: [
-          { prompt: '', options: ['a', 'an', 'the', 'Ø (no article)'], correctIndex: 0, explanation: 'Danh từ đếm được số ít "meaningful community project" nhắc lần đầu, bắt đầu bằng phụ âm /m/ nên dùng "a".' },
-          { prompt: '', options: ['promoting', 'promote', 'promoted', 'promotion'], correctIndex: 0, explanation: 'Cấu trúc song song (Parallelism): "Cleaning up..., planting..., and promoting...".' },
-          { prompt: '', options: ['with', 'for', 'about', 'from'], correctIndex: 0, explanation: 'Giới từ "with" diễn tả đặc điểm/phẩm chất đi kèm ("students with strong teamwork spirit").' },
-          { prompt: '', options: ['environment', 'environmental', 'environmentally', 'environmentalist'], correctIndex: 1, explanation: 'Trước danh từ "protection" cần tính từ bổ nghĩa -> "environmental protection".' },
-          { prompt: '', options: ['by', 'on', 'at', 'with'], correctIndex: 0, explanation: 'Câu bị động ("are fully sponsored") đi với giới từ "by" chỉ tác nhân.' },
-          { prompt: '', options: ['make', 'do', 'take', 'give'], correctIndex: 0, explanation: 'Cụm từ cố định (Collocation): "make arrangements" = thu xếp, chuẩn bị.' }
+          { prompt: '', options: ['will be held', 'held', 'was holding', 'has held'], correctIndex: 0, explanation: 'Chia thì & Thể bị động (Tuần 1): Có dấu hiệu tương lai "next month" và chủ ngữ là sự kiện nên dùng thì tương lai đơn bị động "will be held".' },
+          { prompt: '', options: ['who', 'which', 'whose', 'where'], correctIndex: 0, explanation: 'Mệnh đề quan hệ (Tuần 2): Danh từ đứng trước chỉ người "Grade 12 students" và làm chủ ngữ nên dùng đại từ quan hệ "who".' },
+          { prompt: '', options: ['are sponsored', 'is sponsored', 'sponsors', 'sponsoring'], correctIndex: 0, explanation: 'Sự hòa hợp chủ ngữ - động từ (Tuần 1): Cấu trúc "Both A and B" chia động từ số nhiều và mang nghĩa bị động -> "are sponsored".' },
+          { prompt: '', options: ['some', 'much', 'every', 'another'], correctIndex: 0, explanation: 'Từ hạn định / Lượng từ (Tuần 3): Danh từ đếm được số nhiều "basic English communication skills" trong câu khẳng định dùng "some".' },
+          { prompt: '', options: ['because', 'although', 'however', 'despite'], correctIndex: 0, explanation: 'Liên từ (Tuần 3): Mệnh đề sau nêu lý do "số lượng chỗ có hạn" nên dùng liên từ chỉ nguyên nhân "because".' },
+          { prompt: '', options: ['valuable', 'value', 'valuably', 'valuation'], correctIndex: 0, explanation: 'Từ loại / Collocation (Tuần 1 & 3): Trước danh từ "experience" cần tính từ bổ nghĩa -> "valuable experience" (kinh nghiệm quý báu).' }
         ],
-        createdAtMs: Date.now() - 400000
+        createdAtMs: Date.now() - 500000
       },
       {
         id: 'sample-sec2-arrangement',
         section: 'sec2',
         roomCode: 'QN02',
-        title: 'Mục 2 - Bài 01: Sắp xếp Hội thoại & Thư mời (NB – TH)',
+        title: 'Mục 2 - Bài 01: Sắp xếp Hội thoại, Lá thư & Đoạn văn (Tuần 5)',
         category: 'Arrangement',
         durationMinutes: 6,
         passage: '',
         questions: [
           {
-            prompt: 'Question 1: Mark the letter A, B, C, or D to indicate the best arrangement of utterances:\na. Nam: Good morning, Lan! Have you revised the English vocabulary for our graduation exam?\nb. Lan: Morning, Nam! Yes, I reviewed the announcement section last night.\nc. Nam: That is great! Let us practice some short exercises together before class.',
+            prompt: 'Question 1: Mark the letter A, B, C, or D to indicate the best arrangement of utterances:\na. Nam: Good morning, Lan! Have you revised the English grammar for our graduation exam?\nb. Lan: Morning, Nam! Yes, I reviewed verb tenses and subject-verb agreement last night.\nc. Nam: That is great! Let us practice some short exercises together before class.',
             options: ['a - b - c', 'b - a - c', 'a - c - b', 'c - a - b'],
             correctIndex: 0,
             explanation: 'Trình tự hội thoại tự nhiên: Nam chào hỏi và đặt câu hỏi (a) -> Lan chào lại và trả lời (b) -> Nam khen ngợi và rủ cùng luyện tập (c).'
@@ -1572,13 +970,13 @@
             prompt: 'Question 3: Mark the letter A, B, C, or D to indicate the best arrangement of sentences in a short letter:\nDear Hùng,\na. First, we will visit Lý Sơn Island by high-speed boat on Saturday morning.\nb. I am writing to tell you about our class trip next weekend.\nc. Please let me know by Thursday if you can join us.\nd. After that, we will enjoy fresh seafood and visit the Garlic Museum.\nBest wishes,\nTuan',
             options: ['b - a - d - c', 'a - b - d - c', 'b - d - a - c', 'c - b - a - d'],
             correctIndex: 0,
-            explanation: 'Mở đầu thư nêu lý do viết thư (b) -> Trình bày hoạt động đầu tiên "First" (a) -> Hoạt động tiếp theo "After that" (d) -> Câu kết đề nghị phản hồi (c).'
+            explanation: 'Mẹo nhìn đầu - đuôi thư (Tuần 5): Mở đầu nêu lý do viết thư (b) -> Hoạt động đầu tiên "First" (a) -> Tiếp theo "After that" (d) -> Câu kết đề nghị phản hồi (c).'
           },
           {
             prompt: 'Question 4: Mark the letter A, B, C, or D to indicate the best arrangement of sentences:\na. Secondly, planting more trees helps reduce air pollution in our town.\nb. Protecting the local environment brings many benefits to students.\nc. Firstly, keeping the schoolyard clean creates a healthy learning space.\nd. In short, small daily actions can make our community greener.',
             options: ['b - c - a - d', 'c - a - b - d', 'b - a - c - d', 'd - b - c - a'],
             correctIndex: 0,
-            explanation: 'Câu chủ đề nêu lợi ích chung (b) -> Luận điểm 1 "Firstly" (c) -> Luận điểm 2 "Secondly" (a) -> Câu kết luận "In short" (d).'
+            explanation: 'Mạch văn logic: Câu chủ đề (b) -> Luận điểm 1 "Firstly" (c) -> Luận điểm 2 "Secondly" (a) -> Câu kết luận "In short" (d).'
           },
           {
             prompt: 'Question 5: Mark the letter A, B, C, or D to indicate the best arrangement of utterances:\na. Teacher: Very good! Remember to read the title of the passage carefully first.\nb. Student: Excuse me, Ms. Mai. How can I improve my reading comprehension score?\nc. Teacher: You should practice identifying key words in each question.',
@@ -1587,39 +985,57 @@
             explanation: 'Học sinh đặt câu hỏi xin lời khuyên (b) -> Giáo viên đưa ra phương pháp (c) -> Giáo viên dặn dò thêm (a).'
           }
         ],
-        createdAtMs: Date.now() - 300000
+        createdAtMs: Date.now() - 400000
       },
       {
         id: 'sample-sec3-cloze',
         section: 'sec3',
         roomCode: 'QN03',
-        title: 'Mục 3 - Bài 01: Đọc điền Mệnh đề / Cụm từ (NB – TH)',
-        category: 'Contextual Cloze',
+        title: 'Mục 3 - Bài 01: Đọc điền Cụm từ / Câu vào đoạn văn (Tuần 6)',
+        category: 'Filling Missing Information',
         durationMinutes: 7,
         passage: `USING SMARTPHONES EFFECTIVELY FOR EXAM REVISION\n\nNowadays, smartphones have become useful learning tools for high school students. When used properly, (1) ______. Many Grade 12 students in Quảng Ngãi use educational websites to practice short English quizzes every day.\n\nFirst, online exercises save a lot of time and paper. Instead of carrying heavy books everywhere, (2) ______. Second, instant feedback helps learners recognize their grammar mistakes immediately, (3) ______.\n\nHowever, students should avoid spending too much time on social media during study hours. A clear study schedule (4) ______ is necessary for achieving good results in the upcoming graduation exam. In conclusion, smartphones bring great benefits (5) ______.`,
         questions: [
           { prompt: 'Chỗ trống (1):', options: ['they can help students review lessons quickly', 'they were invented many years ago', 'students rarely bring them to school', 'smartphones are too expensive to buy'], correctIndex: 0, explanation: 'Cần mệnh đề nêu lợi ích học tập tương ứng với vế trước "When used properly" (Khi được sử dụng đúng cách).' },
           { prompt: 'Chỗ trống (2):', options: ['students can do practice tests right on their phones', 'teachers must print hundreds of worksheets', 'libraries are always closed on weekends', 'paper books are no longer printed'], correctIndex: 0, explanation: 'Tương phản với "Instead of carrying heavy books" (Thay vì mang sách nặng), học sinh có thể làm bài ngay trên điện thoại.' },
           { prompt: 'Chỗ trống (3):', options: ['which makes their revision much more effective', 'who are preparing for the sports festival', 'where tourists often take beautiful photos', 'when the summer holiday officially ends'], correctIndex: 0, explanation: 'Mệnh đề quan hệ nối tiếp dùng "which" thay thế cho cả mệnh đề phía trước.' },
-          { prompt: 'Chỗ trống (4):', options: ['that balances online practice and rest', 'which is located near the central market', 'who teaches English at our high school', 'whose parents live in another province'], correctIndex: 0, explanation: 'Mệnh đề quan hệ bổ nghĩa cho danh từ chỉ vật "A clear study schedule" (một lịch học cân bằng giữa luyện trực tuyến và nghỉ ngơi).' },
-          { prompt: 'Chỗ trống (5):', options: ['if students use them with self-discipline', 'although nobody likes using the internet', 'because exams are completely cancelled', 'unless teachers forbid all homework'], correctIndex: 0, explanation: 'Mệnh đề điều kiện "if..." nêu điều kiện để điện thoại mang lại lợi ích lớn (nếu học sinh sử dụng có tính tự giác).' }
+          { prompt: 'Chỗ trống (4):', options: ['that balances online practice and rest', 'which is located near the central market', 'who teaches English at our high school', 'whose parents live in another province'], correctIndex: 0, explanation: 'Mệnh đề quan hệ bổ nghĩa cho danh từ chỉ vật "A clear study schedule".' },
+          { prompt: 'Chỗ trống (5):', options: ['if students use them with self-discipline', 'although nobody likes using the internet', 'because exams are completely cancelled', 'unless teachers forbid all homework'], correctIndex: 0, explanation: 'Mệnh đề điều kiện "if..." nêu điều kiện để điện thoại mang lại lợi ích lớn.' }
         ],
-        createdAtMs: Date.now() - 200000
+        createdAtMs: Date.now() - 300000
       },
       {
         id: 'sample-sec4-reading',
         section: 'sec4',
         roomCode: 'QN04',
-        title: 'Mục 4 - Bài 01: Đọc hiểu Tìm thông tin & Ý chính (NB – TH)',
+        title: 'Mục 4 - Bài 01: Đọc hiểu Chi tiết, T/F, Quy chiếu & Ý chính (Tuần 8–10)',
         category: 'Reading Comprehension',
         durationMinutes: 8,
         passage: `COMMUNITY VOLUNTEERING FOR HIGH SCHOOL STUDENTS\n\nVolunteering is becoming increasingly popular among high school students across Vietnam. Joining community projects allows young people to help others while developing essential life skills.\n\nDuring summer vacations, many students participate in green campaigns such as cleaning local parks, planting trees, and collecting recyclable waste. These activities not only protect the environment but also raise public awareness about keeping neighborhoods clean. Furthermore, some students choose to tutor younger children in English or basic computer skills at community centers.\n\nThrough volunteering, teenagers learn how to work in teams and communicate politely with different people. They also become more confident and responsible citizens. Many universities appreciate applicants who have active volunteering experience because it shows a strong sense of social responsibility.`,
         questions: [
-          { prompt: 'Question 1: What is the main idea of the passage?', options: ['The benefits of community volunteering for high school students', 'How to apply for scholarships at foreign universities', 'Ways to recycle plastic waste at local factories', 'Summer vacation schedules of Vietnamese teachers'], correctIndex: 0, explanation: 'Câu hỏi ý chính: Toàn bài nói về lợi ích của hoạt động tình nguyện cộng đồng đối với học sinh THPT.' },
-          { prompt: 'Question 2: According to paragraph 2, which activity is mentioned as part of green campaigns?', options: ['Planting trees', 'Building new bridges', 'Painting school classrooms', 'Organizing music concerts'], correctIndex: 0, explanation: 'Câu hỏi tìm thông tin chi tiết: Đoạn 2 nêu rõ "...cleaning local parks, planting trees, and collecting recyclable waste".' },
-          { prompt: 'Question 3: The word "essential" in paragraph 1 is closest in meaning to ______.', options: ['important', 'dangerous', 'expensive', 'boring'], correctIndex: 0, explanation: 'Câu hỏi từ vựng mức Thông hiểu: "essential" = thiết yếu, quan trọng = "important".' },
-          { prompt: 'Question 4: The word "They" in paragraph 3 refers to ______.', options: ['teenagers', 'parks', 'universities', 'skills'], correctIndex: 0, explanation: 'Câu hỏi đại từ thay thế: "They" ở câu 2 đoạn 3 thay cho chủ ngữ "teenagers" ở câu liền trước.' },
+          { prompt: 'Question 1: What is the main idea of the passage?', options: ['The benefits of community volunteering for high school students', 'How to apply for scholarships at foreign universities', 'Ways to recycle plastic waste at local factories', 'Summer vacation schedules of Vietnamese teachers'], correctIndex: 0, explanation: 'Câu hỏi ý chính (Main Idea): Toàn bài nói về lợi ích của hoạt động tình nguyện cộng đồng đối với học sinh THPT.' },
+          { prompt: 'Question 2: According to paragraph 2, which activity is NOT mentioned as part of green campaigns?', options: ['Building new bridges', 'Cleaning local parks', 'Planting trees', 'Collecting recyclable waste'], correctIndex: 0, explanation: 'Câu hỏi thông tin chi tiết / NOT TRUE (Tuần 8): Đoạn 2 chỉ nhắc tới dọn công viên, trồng cây và thu gom rác tái chế.' },
+          { prompt: 'Question 3: The word "essential" in paragraph 1 is closest in meaning to ______.', options: ['important', 'dangerous', 'expensive', 'boring'], correctIndex: 0, explanation: 'Câu hỏi từ đồng nghĩa (Tuần 8): "essential" = thiết yếu, quan trọng = "important".' },
+          { prompt: 'Question 4: The word "They" in paragraph 3 refers to ______.', options: ['teenagers', 'parks', 'universities', 'skills'], correctIndex: 0, explanation: 'Câu hỏi từ quy chiếu (Tuần 9): "They" ở câu 2 đoạn 3 thay cho chủ ngữ "teenagers" ở câu liền trước.' },
           { prompt: 'Question 5: According to the passage, why do many universities appreciate students with volunteering experience?', options: ['Because it shows a strong sense of social responsibility', 'Because volunteering replaces all entrance exams', 'Because students earn a lot of money from it', 'Because it reduces the number of school subjects'], correctIndex: 0, explanation: 'Thông tin ở câu cuối đoạn 3: "...because it shows a strong sense of social responsibility".' }
+        ],
+        createdAtMs: Date.now() - 200000
+      },
+      {
+        id: 'sample-sec5-mixed',
+        section: 'sec5',
+        roomCode: 'QN05',
+        title: 'Mục 5 - Đề tổng hợp 01: Kết hợp Điền khuyết, Sắp xếp & Đọc hiểu (Tuần 7)',
+        category: 'Mixed Practice',
+        durationMinutes: 10,
+        passage: `LIFELONG LEARNING IN THE DIGITAL AGE\n\nIn today's fast-changing world, learning does not stop after high school graduation. Lifelong learning (1) ______ an essential habit for anyone who wants to adapt to new technologies and career opportunities.\n\nThanks to the internet, learners can easily access online courses, digital libraries, and educational videos from home. (2) ______, self-study requires clear goals and strong determination. Many young workers spend thirty minutes every evening (3) ______ their English or computer skills.\n\nBy continuously updating their knowledge, individuals become more confident and competitive in the modern job market.`,
+        questions: [
+          { prompt: 'Question 1 (Chia thì & Hòa hợp S-V - Chỗ trống 1):', options: ['has become', 'have become', 'were becoming', 'are become'], correctIndex: 0, explanation: 'Chủ ngữ không đếm được "Lifelong learning" chia số ít -> "has become".' },
+          { prompt: 'Question 2 (Liên từ / Từ nối - Chỗ trống 2):', options: ['However', 'Therefore', 'Because', 'Although'], correctIndex: 0, explanation: 'Đứng đầu câu, trước dấu phẩy và mang nghĩa tương phản (Tuy nhiên, việc tự học đòi hỏi mục tiêu rõ ràng) -> "However".' },
+          { prompt: 'Question 3 (Cấu tạo động từ - Chỗ trống 3):', options: ['improving', 'to improve', 'improved', 'improve'], correctIndex: 0, explanation: 'Cấu trúc: "spend + thời gian + V-ing" (dành thời gian làm gì) -> "improving".' },
+          { prompt: 'Question 4 (Sắp xếp hội thoại): Mark the letter A, B, C, or D to indicate the best arrangement:\na. Hoa: I am taking an online English course to prepare for university.\nb. Phong: What do you usually do in your free time, Hoa?\nc. Phong: That is a smart way to practice lifelong learning!', options: ['b - a - c', 'a - b - c', 'b - c - a', 'c - a - b'], correctIndex: 0, explanation: 'Phong hỏi hoạt động lúc rảnh (b) -> Hoa trả lời học tiếng Anh trực tuyến (a) -> Phong khen ngợi (c).' },
+          { prompt: 'Question 5 (Đọc hiểu chi tiết): According to the passage, how do many young workers improve their skills?', options: ['By spending thirty minutes every evening studying', 'By quitting their jobs to go back to high school', 'By avoiding all digital libraries and websites', 'By traveling abroad every weekend'], correctIndex: 0, explanation: 'Thông tin ở câu cuối đoạn 2: "Many young workers spend thirty minutes every evening improving their English or computer skills."' },
+          { prompt: 'Question 6 (Từ quy chiếu): The word "their" in the last paragraph refers to ______.', options: ['individuals', 'courses', 'libraries', 'goals'], correctIndex: 0, explanation: '"their" sở hữu cho chủ ngữ ngay phía sau là "individuals".' }
         ],
         createdAtMs: Date.now() - 100000
       }
@@ -1633,16 +1049,68 @@
       drillTitle: SAMPLE_DRILLS[0].title,
       deadlineIso: new Date(Date.now() + 3 * 24 * 3600 * 1000).toISOString().slice(0, 16),
       revealMode: 'immediate',
-      note: 'Các em hoàn thành bài Mục 1 về Quảng Ngãi để ôn lại mạo từ, giới từ và collocation nhé!',
+      note: 'Các em hoàn thành bài Mục 1 (Thì, Hòa hợp S-V, Mệnh đề quan hệ, Lượng từ, Liên từ) nhé!',
       createdAtMs: Date.now() - 50000
     };
 
     // --- 2. AUTHENTICATION & FIRESTORE LISTENERS ---
+    function loadFromLocalStorage() {
+      try {
+        const savedDrills = JSON.parse(localStorage.getItem(LOCAL_KEYS.drills) || '[]');
+        SAMPLE_DRILLS.forEach(d => drillsMap.set(d.id, d));
+        savedDrills.forEach(d => { if (d && d.id) drillsMap.set(d.id, d); });
+
+        const savedHws = JSON.parse(localStorage.getItem(LOCAL_KEYS.homeworks) || '[]');
+        homeworksMap.set(SAMPLE_HW_ID, SAMPLE_HW_DATA);
+        savedHws.forEach(h => { if (h && h.id) homeworksMap.set(h.id, h); });
+
+        const savedSubs = JSON.parse(localStorage.getItem(LOCAL_KEYS.submissions) || '[]');
+        submissionsList = Array.isArray(savedSubs) ? savedSubs : [];
+        submissionsList.sort((a, b) => (b.submittedAtMs || 0) - (a.submittedAtMs || 0));
+      } catch (e) {
+        console.warn('Local cache read error:', e);
+      }
+    }
+
+    function syncDrillsToLocalStorage() {
+      try {
+        localStorage.setItem(LOCAL_KEYS.drills, JSON.stringify(Array.from(drillsMap.values())));
+      } catch (e) {}
+    }
+
+    function syncHomeworksToLocalStorage() {
+      try {
+        localStorage.setItem(LOCAL_KEYS.homeworks, JSON.stringify(Array.from(homeworksMap.values())));
+      } catch (e) {}
+    }
+
+    function syncSubmissionsToLocalStorage() {
+      try {
+        localStorage.setItem(LOCAL_KEYS.submissions, JSON.stringify(submissionsList));
+      } catch (e) {}
+    }
+
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === LOCAL_KEYS.submissions || ev.key === LOCAL_KEYS.drills || ev.key === LOCAL_KEYS.homeworks) {
+        loadFromLocalStorage();
+        renderAllTeacherViews();
+        renderLiveDashboard();
+        renderHomeworkList();
+        renderStudentProgressView();
+        renderAnalyticsTable();
+        populateStudentDrillSelect();
+        renderStudentHomeworkList();
+      }
+    });
+
     async function initApp() {
       const tomorrow = new Date(Date.now() + 24 * 3600 * 1000);
       tomorrow.setHours(21, 0, 0, 0);
       const tzOffset = tomorrow.getTimezoneOffset() * 60000;
       document.getElementById('hw-deadline-input').value = new Date(tomorrow - tzOffset).toISOString().slice(0, 16);
+
+      // Load local cache immediately so no data is ever lost across tabs/reloads
+      loadFromLocalStorage();
 
       try {
         if (firebaseConfig) {
@@ -1665,9 +1133,10 @@
             document.getElementById('app-init-loader').classList.add('hidden');
           });
         } else {
-          SAMPLE_DRILLS.forEach(d => drillsMap.set(d.id, d));
-          homeworksMap.set(SAMPLE_HW_ID, SAMPLE_HW_DATA);
           renderAllTeacherViews();
+          renderLiveDashboard();
+          renderStudentProgressView();
+          renderAnalyticsTable();
           populateStudentDrillSelect();
           renderStudentHomeworkList();
           handleInitialUrlRouting();
@@ -1675,9 +1144,10 @@
         }
       } catch (err) {
         console.error('Init error:', err);
-        SAMPLE_DRILLS.forEach(d => drillsMap.set(d.id, d));
-        homeworksMap.set(SAMPLE_HW_ID, SAMPLE_HW_DATA);
         renderAllTeacherViews();
+        renderLiveDashboard();
+        renderStudentProgressView();
+        renderAnalyticsTable();
         populateStudentDrillSelect();
         renderStudentHomeworkList();
         handleInitialUrlRouting();
@@ -1713,13 +1183,13 @@
       // Drills
       const drillsCol = collection(db, 'artifacts', appId, 'public', 'data', 'micro_drills');
       onSnapshot(drillsCol, (snapshot) => {
-        drillsMap.clear();
         snapshot.forEach((docSnap) => {
           drillsMap.set(docSnap.id, { id: docSnap.id, ...docSnap.data() });
         });
         SAMPLE_DRILLS.forEach(d => {
           if (!drillsMap.has(d.id)) drillsMap.set(d.id, d);
         });
+        syncDrillsToLocalStorage();
         renderAllTeacherViews();
         populateStudentDrillSelect();
       }, (error) => console.error('Drills snapshot error:', error));
@@ -1727,10 +1197,10 @@
       // Homeworks
       const hwCol = collection(db, 'artifacts', appId, 'public', 'data', 'micro_homeworks');
       onSnapshot(hwCol, (snapshot) => {
-        homeworksMap.clear();
         snapshot.forEach((docSnap) => {
           homeworksMap.set(docSnap.id, { id: docSnap.id, ...docSnap.data() });
         });
+        syncHomeworksToLocalStorage();
         renderHomeworkList();
         renderStudentHomeworkList();
       }, (error) => console.error('Homeworks snapshot error:', error));
@@ -1738,12 +1208,20 @@
       // Submissions
       const subsCol = collection(db, 'artifacts', appId, 'public', 'data', 'micro_submissions');
       onSnapshot(subsCol, (snapshot) => {
-        const list = [];
-        snapshot.forEach((docSnap) => {
-          list.push({ id: docSnap.id, ...docSnap.data() });
+        const mergedMap = new Map();
+        submissionsList.forEach(item => {
+          const k = item.id || `${item.studentName}_${item.drillId}_${item.submittedAtMs}`;
+          mergedMap.set(k, item);
         });
+        snapshot.forEach((docSnap) => {
+          const data = { id: docSnap.id, ...docSnap.data() };
+          const k = data.clientSubId || docSnap.id;
+          mergedMap.set(k, data);
+        });
+        const list = Array.from(mergedMap.values());
         list.sort((a, b) => (b.submittedAtMs || 0) - (a.submittedAtMs || 0));
         submissionsList = list;
+        syncSubmissionsToLocalStorage();
         renderLiveDashboard();
         renderHomeworkList();
         renderStudentProgressView();
@@ -1797,6 +1275,7 @@
       const newPin = document.getElementById('new-teacher-pin-input').value.trim();
       if (newPin.length < 4) return;
       teacherPinCode = newPin;
+      localStorage.setItem(LOCAL_KEYS.pin, newPin);
       try {
         if (db && currentUser) {
           const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'micro_settings', 'teacher_auth');
@@ -1830,33 +1309,38 @@
         const d = drillsMap.get(drillParam);
         selectStudentSection(d.section || 'sec1');
         switchStudentEntryMode('class');
-        setTimeout(() => {
-          document.getElementById('student-drill-select').value = drillParam;
-          handleStudentDrillDropdown(drillParam);
-        }, 250);
+        document.getElementById('student-drill-select').value = drillParam;
+        handleStudentDrillDropdown(drillParam);
       }
     }
 
-    // --- 5. GEMINI AI DRILL GENERATION (4 SECTIONS - NHẬN BIẾT & THÔNG HIỂU) ---
+    // --- 5. GEMINI AI DRILL GENERATION (5 SECTIONS - ALIGNED WITH PPCT 2025-2026) ---
     window.onAiSectionChange = function() {
       const sec = document.getElementById('ai-section').value;
       const focusSelect = document.getElementById('ai-focus');
       const optionsBySec = {
         sec1: [
-          'Mạo từ (a/an/the), Giới từ cơ bản, Từ loại (Word form), Mệnh đề quan hệ rút gọn mức Nhận biết',
-          'Từ vựng cùng trường nghĩa & Cụm từ cố định (Collocations) thông dụng mức Thông hiểu'
+          'Tổng hợp ngữ pháp Thông báo/Tờ rơi (Thì chủ động/bị động, Hòa hợp S-V, Từ loại, Mệnh đề quan hệ, Lượng từ, Liên từ, Giới từ, Collocation)',
+          'Tuần 1: Thì (chủ động - bị động), Sự hòa hợp chủ ngữ - động từ, Từ loại & Trật tự từ',
+          'Tuần 2: Mệnh đề quan hệ (Who/Which/That/Rút gọn), Cấu tạo động từ (V-ing/To-V) & Giới từ / Cụm động từ',
+          'Tuần 3: Từ hạn định / Lượng từ (few/a few, much/many, some/every), Liên từ / Từ nối & Collocation'
         ],
         sec2: [
-          'Sắp xếp hội thoại 3-5 lượt lời giao tiếp & Thư ngắn có từ nối rõ ràng (mức Nhận biết – Thông hiểu)',
-          'Sắp xếp đoạn văn ngắn 4-5 câu theo trình tự thời gian / nguyên nhân - kết quả rõ ràng'
+          'Tuần 5: Sắp xếp hội thoại giao tiếp (3-5 lượt lời) & Lá thư ngắn (Mẹo nhìn đầu - đuôi, từ nối)',
+          'Tuần 5: Sắp xếp đoạn văn ngắn (4-5 câu) theo trình tự logic (Mở bài -> Thân bài -> Kết luận)'
         ],
         sec3: [
-          'Cấu trúc bị động, Mệnh đề quan hệ cơ bản và Liên từ logic liền kề (mức Nhận biết – Thông hiểu)',
-          'Điền cụm từ / mệnh đề trạng ngữ chỉ mục đích, nguyên nhân, điều kiện cơ bản'
+          'Tuần 6: Đọc điền cụm từ, câu đơn vào đoạn văn (Phương pháp loại trừ & khớp chủ ngữ)',
+          'Tuần 6: Đọc điền câu ghép, mệnh đề quan hệ & liên kết logic (Coherence) vào đoạn văn'
         ],
         sec4: [
-          'Câu hỏi Tìm thông tin chi tiết (According to...), Từ thay thế (refers to), Từ đồng nghĩa cơ bản & Ý chính',
-          'Đọc hiểu đoạn văn ngắn 160-200 từ chủ đề đời sống / học đường mức Nhận biết – Thông hiểu'
+          'Tuần 8–10: Đọc hiểu tổng hợp (Thông tin chi tiết, True/Not true, Từ đồng nghĩa/trái nghĩa, Từ quy chiếu & Ý chính)',
+          'Tuần 8: Câu hỏi Thông tin chi tiết (Scanning) & Câu hỏi True / Not true',
+          'Tuần 9–10: Câu hỏi Từ quy chiếu (Pronoun reference), Từ đồng nghĩa & Ý chính đoạn văn (Main Idea)'
+        ],
+        sec5: [
+          'Tuần 4, 7, 11–15: Luyện đề tổng hợp kết hợp cả 4 dạng (Điền khuyết thông báo, Sắp xếp câu, Điền mệnh đề & Đọc hiểu NB-TH)',
+          'Kiểm tra củng cố kiến thức trọng tâm mức Nhận biết – Thông hiểu (Mục tiêu 5.0 – 7.0+ điểm)'
         ]
       };
       focusSelect.innerHTML = (optionsBySec[sec] || optionsBySec.sec1)
@@ -1868,7 +1352,7 @@
       const btn = document.getElementById('btn-generate-ai');
       const sec = document.getElementById('ai-section').value;
       const focus = document.getElementById('ai-focus').value;
-      const topic = document.getElementById('ai-topic').value.trim() || 'Đời sống học đường và tuổi trẻ Quảng Ngãi';
+      const topic = document.getElementById('ai-topic').value.trim() || 'Đời sống học đường, môi trường xanh và hướng nghiệp Quảng Ngãi';
       const qCount = parseInt(document.getElementById('ai-qcount').value, 10) || 6;
       const duration = parseInt(document.getElementById('ai-duration').value, 10) || 7;
 
@@ -1877,19 +1361,21 @@
 
       let sectionInstruction = '';
       if (sec === 'sec1') {
-        sectionInstruction = `Create an English Announcement / Advertisement / Leaflet (120-150 words) with ${qCount} numbered blanks (1) ______, (2) ______, ..., (${qCount}) ______. Focus strictly on Recognition & Comprehension (Nhận biết – Thông hiểu) level for Grade 12 students aiming for 5.0-7.0+ points. Leave question "prompt" empty string "".`;
+        sectionInstruction = `Create an authentic English Announcement / Advertisement / Leaflet (130-160 words) with ${qCount} numbered blanks (1) ______, (2) ______, ..., (${qCount}) ______. Do NOT restrict questions to only articles/prepositions—cover diverse Grade 12 graduation exam grammar and vocabulary points specified in the focus (verb tenses active/passive, subject-verb agreement, word forms, word order, relative clauses/reduced relative clauses, verb patterns V-ing/To-V, prepositions/phrasal verbs, determiners/quantifiers, conjunctions/connectors, and collocations) at Recognition & Comprehension (Nhận biết – Thông hiểu) level. Leave question "prompt" empty string "".`;
       } else if (sec === 'sec2') {
-        sectionInstruction = `Create ${qCount} standalone Sentence/Utterance Arrangement questions (Sắp xếp hội thoại 3-4 lượt lời hoặc thư/đoạn văn ngắn 4 câu có từ nối rõ ràng ở mức Nhận biết – Thông hiểu, KHÔNG ra đoạn văn học thuật khó). Leave "passage" empty string "". Put the full question stem with lines a., b., c. (and d.) inside each question's "prompt" field, and put the 4 order choices (e.g. "a - b - c") in "options".`;
+        sectionInstruction = `Create ${qCount} standalone Sentence/Utterance Arrangement questions (Sắp xếp hội thoại 3-5 lượt lời, lá thư ngắn có lời chào/kết thư, hoặc đoạn văn 4-5 câu có từ nối rõ ràng ở mức Nhận biết – Thông hiểu). Leave "passage" empty string "". Put the full question stem with lines a., b., c. (and d., e.) inside each question's "prompt" field, and put the 4 order choices (e.g. "a - b - c") in "options".`;
       } else if (sec === 'sec3') {
-        sectionInstruction = `Create an English informational passage (130-160 words) with ${qCount} numbered blanks (1) ______, (2) ______, ..., (${qCount}) ______ where each blank requires a clause or phrase (Đọc điền mệnh đề/cụm từ mức Nhận biết – Thông hiểu: mệnh đề quan hệ cơ bản, liên từ logic, cấu trúc bị động). Put "Chỗ trống (1):" etc. in question "prompt".`;
+        sectionInstruction = `Create an English informational passage (140-170 words) with ${qCount} numbered blanks (1) ______, (2) ______, ..., (${qCount}) ______ where each blank requires a phrase, simple clause, or compound clause (Điền cụm từ, câu đơn, câu ghép vào đoạn văn mức Nhận biết – Thông hiểu). Put "Chỗ trống (1):" etc. in question "prompt".`;
+      } else if (sec === 'sec4') {
+        sectionInstruction = `Create an English reading comprehension passage (170-210 words, B1 vocabulary) followed by ${qCount} Recognition & Comprehension (Nhận biết – Thông hiểu) questions covering: detail questions ("According to..."), True/Not true questions, synonym/antonym in context, pronoun reference ("The word X refers to..."), and main idea. Put the question text in "prompt".`;
       } else {
-        sectionInstruction = `Create an English reading comprehension passage (160-200 words, B1 vocabulary) followed by ${qCount} Recognition & Comprehension (Nhận biết – Thông hiểu) questions ONLY: main idea, detail ("According to..."), reference ("The word X refers to..."), and basic synonym/antonym. Strictly AVOID high-application inference questions. Put the question text in "prompt".`;
+        sectionInstruction = `Create a MIXED PRACTICE (Luyện tổng hợp) micro-test with a short informational passage (120-150 words) containing 3 numbered blanks (1) ______, (2) ______, (3) ______ testing grammar/connectors/tenses, followed by ${Math.max(2, qCount - 3)} additional questions testing Sentence/Dialogue Arrangement and Reading Comprehension (detail/reference/main idea) based on the passage. Clearly label each question type in "prompt" (e.g. "Question 1 (Ngữ pháp - Chỗ trống 1):", "Question 4 (Sắp xếp hội thoại):", "Question 5 (Đọc hiểu chi tiết):").`;
       }
 
-      const systemPrompt = `You are an experienced High School English teacher in Quảng Ngãi Province, Vietnam, preparing Grade 12 students (target score 5.0 - 7.0+) for the Vietnamese High School Graduation Exam (GDPT 2018 format).
+      const systemPrompt = `You are Ms. Lê Thị Mai, an experienced High School English teacher at Nguyễn Huệ High School in Quảng Ngãi Province, Vietnam, preparing Grade 12 students (target score 5.0 - 7.0+) for the Vietnamese High School Graduation Exam (GDPT 2018 format).
 ${sectionInstruction}
-Focus: ${focus}.
-Provide 4 options (A, B, C, D), zero-based "correctIndex" (0-3), and a clear, encouraging Vietnamese explanation for each question.`;
+Specific Syllabus Focus: ${focus}.
+Provide 4 options (A, B, C, D), zero-based "correctIndex" (0-3), and a clear, helpful Vietnamese explanation (mentioning exam tips/keywords where helpful) for each question.`;
 
       const userPrompt = `Create a ${qCount}-question Micro-Drill for "${SECTION_META[sec].name}" on the topic: "${topic}".`;
 
@@ -2095,6 +1581,7 @@ Provide 4 options (A, B, C, D), zero-based "correctIndex" (0-3), and a clear, en
           await setDoc(docRef, drillObj);
         }
         drillsMap.set(id, drillObj);
+        syncDrillsToLocalStorage();
         activeLiveDrillId = id;
         renderAllTeacherViews();
         populateStudentDrillSelect();
@@ -2373,6 +1860,7 @@ Provide 4 options (A, B, C, D), zero-based "correctIndex" (0-3), and a clear, en
           await setDoc(hwRef, hwObj);
         }
         homeworksMap.set(hwId, hwObj);
+        syncHomeworksToLocalStorage();
         renderHomeworkList();
         renderStudentHomeworkList();
         document.getElementById('hw-note-input').value = '';
@@ -2444,6 +1932,7 @@ Provide 4 options (A, B, C, D), zero-based "correctIndex" (0-3), and a clear, en
           await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'micro_homeworks', hwId));
         }
         homeworksMap.delete(hwId);
+        syncHomeworksToLocalStorage();
         renderHomeworkList();
         renderStudentHomeworkList();
         showToast('Đã xóa bài tập về nhà.', 'info');
@@ -2529,8 +2018,8 @@ Provide 4 options (A, B, C, D), zero-based "correctIndex" (0-3), and a clear, en
     };
 
     function renderSingleStudentDetail(st, container) {
-      // Calculate average per 4 sections
-      const secStats = { sec1: [], sec2: [], sec3: [], sec4: [] };
+      // Calculate average per 5 sections
+      const secStats = { sec1: [], sec2: [], sec3: [], sec4: [], sec5: [] };
       st.attempts.forEach(a => {
         const sec = a.section || 'sec1';
         if (secStats[sec]) secStats[sec].push(Number(a.score10 || 0));
@@ -2558,15 +2047,15 @@ Provide 4 options (A, B, C, D), zero-based "correctIndex" (0-3), and a clear, en
           </div>
         </div>
 
-        <!-- 4-Section Mastery Mini Cards -->
+        <!-- 5-Section Mastery Mini Cards -->
         <div class="mb-6">
-          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2.5">Năng lực theo 4 chuyên đề mục tiêu 5–7+</h4>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            ${['sec1', 'sec2', 'sec3', 'sec4'].map(secKey => {
+          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2.5">Năng lực theo 5 chuyên đề ôn thi</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            ${['sec1', 'sec2', 'sec3', 'sec4', 'sec5'].map(secKey => {
               const arr = secStats[secKey];
               const avg = arr.length > 0 ? (arr.reduce((x, y) => x + y, 0) / arr.length).toFixed(1) : '--';
               return `
-                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+                <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70">
                   <p class="text-[11px] font-extrabold text-indigo-700">${SECTION_META[secKey].short}</p>
                   <p class="text-lg font-extrabold text-slate-900 mt-0.5">${avg}</p>
                   <p class="text-[10px] text-slate-500">${arr.length} lượt làm</p>
@@ -2788,19 +2277,19 @@ Provide 4 options (A, B, C, D), zero-based "correctIndex" (0-3), and a clear, en
     window.closeTvReviewModal = function() {
       document.getElementById('tv-review-modal').classList.add('hidden');
     };
-
-    // --- 12. STUDENT MOBILE WORKFLOW (NO LOGIN, NO CLASS, 4 SECTIONS) ---
+    // --- 12. STUDENT MOBILE WORKFLOW (NO LOGIN, NO CLASS, 5 SECTIONS) ---
     window.selectStudentSection = function(sec) {
       activeStudentSection = sec;
-      ['sec1', 'sec2', 'sec3', 'sec4'].forEach(k => {
+      ['sec1', 'sec2', 'sec3', 'sec4', 'sec5'].forEach(k => {
         const btn = document.getElementById(`stu-sec-${k}`);
         if (!btn) return;
+        const isWide = k === 'sec5' ? 'sm:col-span-2 ' : '';
         if (k === sec) {
-          btn.className = 'stu-sec-btn text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 transition';
+          btn.className = `stu-sec-btn ${isWide}text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 transition`;
           btn.querySelector('span').className = 'text-xs font-extrabold text-indigo-700';
           btn.querySelector('i').classList.replace('text-slate-400', 'text-indigo-600');
         } else {
-          btn.className = 'stu-sec-btn text-left p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition';
+          btn.className = `stu-sec-btn ${isWide}text-left p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition`;
           btn.querySelector('span').className = 'text-xs font-extrabold text-slate-500';
           btn.querySelector('i').classList.replace('text-indigo-600', 'text-slate-400');
         }
@@ -3106,8 +2595,12 @@ Provide 4 options (A, B, C, D), zero-based "correctIndex" (0-3), and a clear, en
       const score10 = totalQuestions > 0 ? Number(((correctCount / totalQuestions) * 10).toFixed(1)) : 0;
       const studentName = document.getElementById('student-name-input').value.trim();
       const isHomework = studentEntryMode === 'homework' && activeStudentHomeworkId;
+      const nowMs = Date.now();
+      const clientSubId = `sub_${nowMs}_${Math.random().toString(36).slice(2, 7)}`;
 
       const submissionPayload = {
+        id: clientSubId,
+        clientSubId,
         section: drill.section || 'sec1',
         drillId: drill.id,
         drillTitle: drill.title,
@@ -3119,22 +2612,24 @@ Provide 4 options (A, B, C, D), zero-based "correctIndex" (0-3), and a clear, en
         totalQuestions,
         score10,
         wrongQuestions,
-        submittedAtMs: Date.now()
+        submittedAtMs: nowMs
       };
+
+      // Always save locally first so results appear immediately in Teacher Dashboard
+      submissionsList.unshift(submissionPayload);
+      syncSubmissionsToLocalStorage();
+      renderLiveDashboard();
+      renderHomeworkList();
+      renderStudentProgressView();
+      renderAnalyticsTable();
 
       try {
         if (db && currentUser) {
           const subsCol = collection(db, 'artifacts', appId, 'public', 'data', 'micro_submissions');
           await addDoc(subsCol, submissionPayload);
-        } else {
-          submissionsList.unshift(submissionPayload);
-          renderLiveDashboard();
-          renderHomeworkList();
-          renderStudentProgressView();
-          renderAnalyticsTable();
         }
       } catch (err) {
-        console.error('Submission error:', err);
+        console.error('Submission cloud sync note:', err);
       }
 
       let canRevealAnswers = true;
