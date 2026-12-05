@@ -76,7 +76,14 @@
       </div>
     </div>
 
+    <!-- MÀN HÌNH LÀM BÀI TRỰC TIẾP -->
     <div id="student-quiz-card" class="hidden fade-in">
+      <!-- Banner nhập tên nhanh khi mở trực tiếp từ link bài giao -->
+      <div id="direct-name-banner" class="hidden mb-4 bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 shadow-sm fade-in">
+        <label class="block text-xs font-bold uppercase text-amber-800 mb-1">Em đang mở bài giao trực tiếp — Nhập Họ và tên trước khi nộp bài nhé:</label>
+        <input type="text" id="direct-student-name-input" oninput="syncDirectStudentName(this.value)" placeholder="Nhập họ và tên của em (Ví dụ: Nguyễn Văn An)..." class="w-full px-3.5 py-2 rounded-xl border border-amber-400 bg-white text-sm font-semibold outline-none focus:ring-2 focus:ring-teal-500" />
+      </div>
+
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-2">
           <div class="min-w-0">
@@ -305,8 +312,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-5">
           <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col items-center justify-center text-center">
             <span class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">Quét mã QR để vào đúng bài này</span>
-            <div id="tv-qrcode" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm"></div>
-            <p class="text-xs text-slate-500 mt-3">Học sinh mở camera điện thoại quét mã để vào đúng bài đang chiếu trên Tivi.</p>
+            <div id="tv-qrcode" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm min-w-[184px] min-h-[184px] flex items-center justify-center"></div>
+            <p class="text-xs text-slate-500 mt-3">Học sinh mở camera điện thoại quét mã để vào thẳng bài đang chiếu trên Tivi.</p>
           </div>
 
           <div class="lg:col-span-2 flex flex-col justify-between">
@@ -365,7 +372,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: KẾT QUẢ -->
+    <!-- TAB 5: KẾT QUẢ & XEM CHI TIẾT TỪNG HỌC SINH -->
     <section id="teacher-sec-results" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
@@ -450,7 +457,7 @@
     </div>
   </div>
 
-  <!-- Modal Đổi mật khẩu (BẮT BUỘC NHẬP ĐÚNG MẬT KHẨU CŨ TRƯỚC KHI HIỆN Ô MẬT KHẨU MỚI) -->
+  <!-- Modal Đổi mật khẩu -->
   <div id="modal-change-pass" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
       <h3 class="text-lg font-bold text-slate-900">Đổi mật khẩu Giáo viên</h3>
@@ -605,10 +612,10 @@
     ];
 
     const STORAGE_KEYS = {
-      DRILLS: "md12_drills_v10",
-      RESULTS: "md12_results_v10",
-      PASS: "md12_teacher_pass_v10",
-      API_KEY: "md12_gemini_key_v10"
+      DRILLS: "md12_drills_v11",
+      RESULTS: "md12_results_v11",
+      PASS: "md12_teacher_pass_v11",
+      API_KEY: "md12_gemini_key_v11"
     };
 
     let drills = JSON.parse(localStorage.getItem(STORAGE_KEYS.DRILLS)) || DEFAULT_DRILLS;
@@ -625,8 +632,9 @@
     let editingDrillId = null;
     let editingQuestions = [];
     let activeTvDrillId = null;
+    let pendingDirectDrillId = null;
 
-    // ==================== ĐỒNG BỘ ĐỀ QUA LINK CHIA SẺ ====================
+    // ==================== ĐỒNG BỘ ĐỀ & MỞ THẲNG BÀI GIAO TỪ LINK ====================
     function importSharedPayloadFromUrl() {
       try {
         const hash = window.location.hash;
@@ -653,10 +661,11 @@
           const badge = document.getElementById("student-sync-badge");
           if (badge) {
             badge.textContent = addedCount > 0
-              ? `Đã nhận ${addedCount} bài mới từ giáo viên`
-              : `Đã đồng bộ bài từ giáo viên`;
+              ? `Đã nhận ${addedCount} bài mới từ Teacher Lê Mai`
+              : `Đã đồng bộ bài từ Teacher Lê Mai`;
           }
           if (payload.focusId) {
+            pendingDirectDrillId = payload.focusId;
             const target = drills.find(d => d.id === payload.focusId);
             if (target) {
               selectedStudentTopic = target.topic;
@@ -920,10 +929,17 @@
       }).join("");
     }
 
-    function startStudentDrill(drillId) {
+    function syncDirectStudentName(val) {
+      document.getElementById("student-name-input").value = val;
+      const trimmed = val.trim();
+      document.getElementById("quiz-student-label").textContent = trimmed ? `Học sinh: ${trimmed}` : "Bài giao trực tiếp";
+    }
+
+    function startStudentDrill(drillId, isDirectFromLink = false) {
       const nameInput = document.getElementById("student-name-input");
-      const studentName = nameInput.value.trim();
-      if (!studentName) {
+      let studentName = nameInput.value.trim();
+
+      if (!isDirectFromLink && !studentName) {
         showToast("Em hãy nhập Họ và tên trước khi làm bài nhé!");
         nameInput.focus();
         return;
@@ -939,8 +955,17 @@
       document.getElementById("student-result-banner").classList.add("hidden");
       document.getElementById("student-quiz-card").classList.remove("hidden");
 
+      const directBanner = document.getElementById("direct-name-banner");
+      if (isDirectFromLink && !studentName) {
+        directBanner.classList.remove("hidden");
+        document.getElementById("direct-student-name-input").value = "";
+        setTimeout(() => document.getElementById("direct-student-name-input").focus(), 120);
+      } else {
+        directBanner.classList.add("hidden");
+      }
+
       document.getElementById("quiz-badge-mode").textContent = drill.mode === "home" ? "Bài về nhà" : "Bài tập";
-      document.getElementById("quiz-student-label").textContent = `Học sinh: ${studentName}`;
+      document.getElementById("quiz-student-label").textContent = studentName ? `Học sinh: ${studentName}` : "Bài giao trực tiếp";
       document.getElementById("quiz-title").textContent = drill.title;
       document.getElementById("quiz-topic-tag").textContent = drill.topic;
       document.getElementById("quiz-passage").textContent = drill.passage;
@@ -1017,7 +1042,7 @@
         updateTimerDisplay();
         if (quizSecondsLeft <= 0) {
           clearInterval(quizTimerInterval);
-          submitStudentQuiz();
+          submitStudentQuiz(true);
         }
       }, 1000);
     }
@@ -1028,9 +1053,21 @@
       document.getElementById("quiz-timer").textContent = `${m}:${s}`;
     }
 
-    function submitStudentQuiz() {
+    function submitStudentQuiz(isAutoTimeout = false) {
+      const mainNameInput = document.getElementById("student-name-input");
+      const directNameInput = document.getElementById("direct-student-name-input");
+      const studentName = (mainNameInput.value.trim() || (directNameInput ? directNameInput.value.trim() : ""));
+
+      if (!studentName && !isAutoTimeout) {
+        showToast("Em hãy nhập Họ và tên ở ô phía trên trước khi nộp bài nhé!");
+        if (!document.getElementById("direct-name-banner").classList.contains("hidden")) {
+          directNameInput.focus();
+        }
+        return;
+      }
+
       clearInterval(quizTimerInterval);
-      const studentName = document.getElementById("student-name-input").value.trim() || "Học sinh";
+      const finalName = studentName || "Học sinh";
       const total = activeQuizDrill.questions.length;
       let correctCount = 0;
 
@@ -1042,7 +1079,7 @@
 
       const record = {
         id: "res-" + Date.now(),
-        studentName: studentName,
+        studentName: finalName,
         drillId: activeQuizDrill.id,
         drillTitle: activeQuizDrill.title,
         topic: activeQuizDrill.topic,
@@ -1057,6 +1094,7 @@
       results.unshift(record);
       saveState();
 
+      document.getElementById("direct-name-banner").classList.add("hidden");
       renderQuizQuestions(true);
       const btnSubmit = document.getElementById("btn-submit-quiz");
       btnSubmit.disabled = true;
@@ -1067,8 +1105,8 @@
       document.getElementById("result-score-text").textContent = `Điểm: ${score10}/10 (Đúng ${correctCount}/${total} câu)`;
       document.getElementById("result-feedback-text").textContent =
         score10 >= 7
-          ? `Rất tốt ${studentName}! Em đã nắm vững kiến thức phần này.`
-          : `Cố gắng lên ${studentName}! Em hãy xem kỹ phần giải thích màu vàng ở từng câu sai để rút kinh nghiệm nhé.`;
+          ? `Rất tốt ${finalName}! Em đã nắm vững kiến thức phần này.`
+          : `Cố gắng lên ${finalName}! Em hãy xem kỹ phần giải thích màu vàng ở từng câu sai để rút kinh nghiệm nhé.`;
 
       banner.scrollIntoView({ behavior: "smooth" });
       showToast("Đã nộp bài và lưu kết quả!");
@@ -1579,7 +1617,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       showToast("Đã lưu đề vào cả mục Giáo viên và mục Học sinh!");
     }
 
-    // ==================== TAB BÀI TẬP (CHỈNH SỬA, XÓA, CHIẾU TV) ====================
+    // ==================== TAB BÀI TẬP (CHỈNH SỬA, XÓA, CHIẾU TV + MÃ QR) ====================
     function renderExercisesTab() {
       document.getElementById("exercises-total-count").textContent = drills.length;
       const listEl = document.getElementById("teacher-exercises-list");
@@ -1624,6 +1662,65 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       card.scrollIntoView({ behavior: "smooth" });
     }
 
+    function drawQrSafely(container, textUrl) {
+      container.innerHTML = "";
+      // Cố gắng tạo QR với kích thước chuẩn; nếu bài quá dài vượt dung lượng QRCodeJS thì tự rút gọn giải thích trong QR hoặc dùng API dự phòng
+      try {
+        new QRCode(container, {
+          text: textUrl,
+          width: 176,
+          height: 176,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.L
+        });
+      } catch (err) {
+        // Nếu chuỗi nén quá dài cho thư viện QR cục bộ, rút gọn trường explain trong payload QR để QR luôn hiển thị sắc nét
+        try {
+          const baseUrl = window.location.href.split("#")[0];
+          const drill = drills.find(d => d.id === activeTvDrillId);
+          if (drill) {
+            const compactDrill = {
+              id: drill.id,
+              title: drill.title,
+              topic: drill.topic,
+              mode: drill.mode,
+              passage: drill.passage,
+              questions: drill.questions.map(q => ({
+                q: q.q,
+                options: q.options,
+                answer: q.answer,
+                explain: ""
+              }))
+            };
+            const compactPayload = LZString.compressToEncodedURIComponent(JSON.stringify({
+              focusId: drill.id,
+              drills: [compactDrill]
+            }));
+            const shorterUrl = `${baseUrl}#data=${compactPayload}`;
+            container.innerHTML = "";
+            new QRCode(container, {
+              text: shorterUrl,
+              width: 176,
+              height: 176,
+              colorDark: "#0f172a",
+              colorLight: "#ffffff",
+              correctLevel: QRCode.CorrectLevel.L
+            });
+            return;
+          }
+        } catch (e2) {
+          // Dự phòng cuối cùng bằng trình tạo ảnh QR trực tuyến
+          const img = document.createElement("img");
+          img.src = `https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=${encodeURIComponent(textUrl)}`;
+          img.alt = "QR Code";
+          img.className = "w-44 h-44 mx-auto";
+          container.innerHTML = "";
+          container.appendChild(img);
+        }
+      }
+    }
+
     function renderTvCardContent(drillId) {
       const drill = drills.find(d => d.id === drillId);
       if (!drill) return;
@@ -1631,16 +1728,8 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       document.getElementById("tv-active-title").textContent = drill.title;
 
       const qrBox = document.getElementById("tv-qrcode");
-      qrBox.innerHTML = "";
       const shareUrl = buildShareUrlWithDrills(drill.id);
-      new QRCode(qrBox, {
-        text: shareUrl,
-        width: 160,
-        height: 160,
-        colorDark: "#0f172a",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.L
-      });
+      drawQrSafely(qrBox, shareUrl);
 
       const drillResults = results.filter(r => r.drillId === drill.id);
       document.getElementById("tv-submission-count").textContent = `${drillResults.length} lượt nộp`;
@@ -1721,7 +1810,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       const shareUrl = buildShareUrlWithDrills(specificDrillId);
       window.history.replaceState(null, "", shareUrl);
       navigator.clipboard.writeText(shareUrl).then(() => {
-        showToast("Đã sao chép đường link kèm sẵn đề! Cô dán gửi Zalo cho học sinh nhé.");
+        showToast("Đã sao chép link bài giao trực tiếp! Học sinh bấm vào sẽ mở thẳng bài làm.");
       }).catch(() => {
         showToast("Đã cập nhật link trên thanh địa chỉ — Cô copy trên thanh địa chỉ trình duyệt để gửi HS nhé!");
       });
@@ -1940,8 +2029,14 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       showToast("Đã tải file Excel (.CSV) minh chứng!");
     }
 
+    // ==================== KHỞI CHẠY ỨNG DỤNG ====================
     importSharedPayloadFromUrl();
     renderStudentHome();
+
+    // Nếu học sinh bấm vào link bài giao trực tiếp -> mở thẳng giao diện làm bài đó ngay
+    if (pendingDirectDrillId && drills.some(d => d.id === pendingDirectDrillId)) {
+      startStudentDrill(pendingDirectDrillId, true);
+    }
   </script>
 </body>
 </html>
