@@ -55,7 +55,7 @@
 
       <div class="mt-4">
         <label class="block text-sm font-semibold text-slate-700 mb-1.5">Họ và tên học sinh <span class="text-rose-500">*</span></label>
-        <input type="text" id="student-name-input" placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm font-medium" />
+        <input type="text" id="student-name-input" oninput="renderStudentDrillList()" placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm font-medium" />
       </div>
 
       <div class="mt-5">
@@ -135,7 +135,7 @@
     <div class="bg-white rounded-2xl border border-slate-200 p-2 mb-5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div class="flex flex-wrap gap-1.5">
         <button onclick="switchTeacherTab('create')" id="t-tab-create" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold tab-active transition">Tạo & Chuyển đề</button>
-        <button onclick="switchTeacherTab('tv')" id="t-tab-tv" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Chiếu TV</button>
+        <button onclick="switchTeacherTab('exercises')" id="t-tab-exercises" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Bài tập</button>
         <button onclick="switchTeacherTab('homework')" id="t-tab-homework" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Bài về nhà</button>
         <button onclick="switchTeacherTab('progress')" id="t-tab-progress" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Tiến bộ HS</button>
         <button onclick="switchTeacherTab('results')" id="t-tab-results" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Kết quả</button>
@@ -159,7 +159,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Trạm Soạn Bài AI & Chuyển Đề Trực Tuyến</h2>
-            <p class="text-xs text-slate-500">Hỗ trợ cả 2 chế độ: AI tự tạo đề mới theo yêu cầu của cô hoặc chuyển đề Word có sẵn thành trắc nghiệm Online.</p>
+            <p class="text-xs text-slate-500">Hỗ trợ cả 2 chế độ: AI tự tạo đề mới theo yêu cầu hoặc chuyển đề Word có sẵn thành trắc nghiệm Online.</p>
           </div>
           <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-bold shrink-0">
             <button onclick="setCreateMode('ai')" id="mode-btn-ai" class="px-3 py-1.5 rounded-lg bg-white text-teal-700 shadow-sm">Soạn bài bằng AI</button>
@@ -167,7 +167,6 @@
           </div>
         </div>
 
-        <!-- Chọn Chuyên đề & Hình thức chung (Không ghi chú thích số câu) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Chuyên đề ôn tập</label>
@@ -192,7 +191,7 @@
         <!-- CHẾ ĐỘ A: SOẠN BÀI BẰNG AI -->
         <div id="panel-mode-ai" class="mt-4 space-y-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nhập chủ đề & yêu cầu soạn đề cho AI (cô có thể ghi rõ số câu mong muốn)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nhập chủ đề & yêu cầu soạn đề cho AI</label>
             <textarea id="ai-prompt-input" rows="3" placeholder="Ví dụ: Viết thông báo về Ngày hội Sách tại Trường THPT Nguyễn Huệ Quảng Ngãi, gồm 6 câu hỏi trắc nghiệm mức độ Nhận biết - Thông hiểu kiểm tra giới từ, từ loại, thì bị động và liên từ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -273,36 +272,41 @@
 
         <div id="edit-questions-list" class="mt-4 space-y-4"></div>
       </div>
-
-      <!-- Kho đề đã lưu -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="font-bold text-slate-900">Kho gói bài tập đã lưu (<span id="saved-drills-count">0</span>)</h3>
-          <button onclick="copyShareLink()" class="px-3.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold">Sao chép link toàn bộ kho bài gửi HS</button>
-        </div>
-        <div id="saved-drills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-      </div>
     </section>
 
-    <!-- TAB 2: CHIẾU TV & MÃ QR -->
-    <section id="teacher-sec-tv" class="hidden space-y-5">
+    <!-- TAB 2: BÀI TẬP (CÓ NÚT CHỈNH SỬA, XÓA, CHIẾU TV CHO TỪNG BÀI) -->
+    <section id="teacher-sec-exercises" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Danh sách Bài tập (<span id="exercises-total-count">0</span>)</h2>
+            <p class="text-xs text-slate-500">Mỗi bài cô soạn đều tự động đồng bộ sang mục Học sinh. Bấm <strong>Chiếu TV</strong> để mở mã QR và thống kê câu sai trực tiếp trên lớp.</p>
+          </div>
+          <button onclick="copyShareLink()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm">Sao chép link toàn bộ kho bài</button>
+        </div>
+
+        <div id="teacher-exercises-list" class="mt-4 space-y-3"></div>
+      </div>
+
+      <!-- Khung Chiếu TV & Mã QR (Hiển thị khi bấm nút "Chiếu TV" ở một bài tập) -->
+      <div id="tv-projection-card" class="hidden bg-white rounded-2xl border-2 border-teal-600 p-5 shadow-md fade-in">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-          <div class="flex-1">
-            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Chọn gói bài tập trình chiếu</label>
-            <select id="tv-drill-select" onchange="renderTvDashboard()" class="w-full md:max-w-md px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white"></select>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Chế độ trình chiếu lớp học</span>
+            <h3 id="tv-active-title" class="text-lg font-extrabold text-slate-900 mt-0.5"></h3>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="copyShareLink(document.getElementById('tv-drill-select').value)" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm">Sao chép link bài này gửi HS</button>
-            <button onclick="toggleTvAnswerReview()" id="btn-tv-review" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Chữa bài trên TV</button>
+            <button onclick="copyShareLink(activeTvDrillId)" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm">Sao chép link bài này</button>
+            <button onclick="toggleTvAnswerReview()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Chữa bài trên TV</button>
+            <button onclick="document.getElementById('tv-projection-card').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Đóng TV</button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-5">
           <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col items-center justify-center text-center">
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">Quét mã QR để vào đúng bài này</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">Quét mã QR để vào làm bài</span>
             <div id="tv-qrcode" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm"></div>
-            <p class="text-xs text-slate-500 mt-3">Mã QR & đường link đã đóng gói sẵn nội dung đề của cô để học sinh mở trên mọi điện thoại.</p>
+            <p class="text-xs text-slate-500 mt-3">Học sinh mở camera điện thoại quét mã để vào đúng bài đang chiếu trên Tivi.</p>
           </div>
 
           <div class="lg:col-span-2 flex flex-col justify-between">
@@ -328,31 +332,20 @@
       </div>
     </section>
 
-    <!-- TAB 3: BÀI VỀ NHÀ -->
+    <!-- TAB 3: BÀI VỀ NHÀ (ĐÃ BỎ THỜI HẠN LÀM BÀI) -->
     <section id="teacher-sec-homework" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <h2 class="text-lg font-bold text-slate-900 mb-1">Giao bài luyện tập ở nhà</h2>
-        <p class="text-xs text-slate-500 mb-4">Chọn gói bài tập để giao và tạo đường link kèm sẵn đề gửi qua Zalo nhóm lớp.</p>
+        <p class="text-xs text-slate-500 mb-4">Chọn gói bài tập để chuyển sang mục Bài ở nhà và sao chép link gửi qua Zalo nhóm lớp.</p>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="md:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Chọn gói bài tập</label>
-            <select id="hw-drill-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Hạn hoàn thành</label>
-            <input type="date" id="hw-deadline-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          </div>
-        </div>
-
-        <div class="mt-4 flex flex-wrap gap-2">
-          <button onclick="assignHomework()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm">Giao về nhà & Copy link</button>
-          <button onclick="copyShareLink(document.getElementById('hw-drill-select').value)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">Sao chép link bài này</button>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <select id="hw-drill-select" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white"></select>
+          <button onclick="assignHomework()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm shrink-0">Giao về nhà & Copy link</button>
         </div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <h3 class="font-bold text-slate-900 mb-3">Danh sách bài tập ở nhà đang mở</h3>
+        <h3 class="font-bold text-slate-900 mb-3">Danh sách bài tập ở nhà</h3>
         <div id="hw-assigned-list" class="space-y-3"></div>
       </div>
     </section>
@@ -363,7 +356,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Theo dõi tiến bộ từng học sinh</h2>
-            <p class="text-xs text-slate-500">Tổng hợp lịch sử làm bài và biểu đồ điểm số cá nhân (Dữ liệu minh chứng SKKN)</p>
+            <p class="text-xs text-slate-500">Tổng hợp lịch sử làm bài và biểu đồ điểm số cá nhân</p>
           </div>
           <select id="progress-student-select" onchange="renderStudentProgressDetail()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white min-w-[220px]"></select>
         </div>
@@ -372,13 +365,13 @@
       </div>
     </section>
 
-    <!-- TAB 5: KẾT QUẢ & XUẤT EXCEL -->
+    <!-- TAB 5: KẾT QUẢ (KÍCH VÀO TÊN HỌC SINH ĐỂ XEM CHI TIẾT TỪNG BÀI & THỐNG KÊ) -->
     <section id="teacher-sec-results" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Bảng tổng hợp kết quả làm bài</h2>
-            <p class="text-xs text-slate-500">Tự động lưu trữ kết quả bài làm trên lớp và ở nhà của học sinh</p>
+            <p class="text-xs text-slate-500">Kích vào <strong>Họ và tên</strong> của học sinh để xem chi tiết từng bài đã làm và thống kê kết quả của em đó.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <select id="results-filter-mode" onchange="renderResultsTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
@@ -406,10 +399,44 @@
           </table>
         </div>
       </div>
+
+      <!-- Khung Thống kê & Chi tiết bài làm của học sinh được chọn -->
+      <div id="student-detail-report-card" class="hidden bg-white rounded-2xl border-2 border-teal-600 p-5 shadow-md fade-in">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase text-teal-700">Hồ sơ học tập cá nhân</span>
+            <h3 id="detail-report-student-name" class="text-lg font-extrabold text-slate-900"></h3>
+          </div>
+          <button onclick="document.getElementById('student-detail-report-card').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Đóng</button>
+        </div>
+
+        <div id="detail-report-stats" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-4"></div>
+
+        <div class="mt-5">
+          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2.5">Chi tiết từng bài đã thực hiện</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                  <th class="py-2.5 px-3">Lần</th>
+                  <th class="py-2.5 px-3">Bài tập</th>
+                  <th class="py-2.5 px-3">Chuyên đề</th>
+                  <th class="py-2.5 px-3">Hình thức</th>
+                  <th class="py-2.5 px-3">Số câu đúng</th>
+                  <th class="py-2.5 px-3">Điểm số</th>
+                  <th class="py-2.5 px-3">Thời gian</th>
+                </tr>
+              </thead>
+              <tbody id="detail-report-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <!-- ==================== MODALS ==================== -->
+  <!-- Modal Đăng nhập Giáo viên -->
   <div id="modal-teacher-login" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
       <h3 class="text-lg font-bold text-slate-900">Đăng nhập Giáo viên</h3>
@@ -423,17 +450,31 @@
     </div>
   </div>
 
+  <!-- Modal Đổi mật khẩu (BẮT BUỘC NHẬP ĐÚNG MẬT KHẨU CŨ TRƯỚC KHI HIỆN Ô MẬT KHẨU MỚI) -->
   <div id="modal-change-pass" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
       <h3 class="text-lg font-bold text-slate-900">Đổi mật khẩu Giáo viên</h3>
-      <input type="password" id="new-teacher-pass" placeholder="Nhập mật khẩu mới..." class="w-full mt-4 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+      <p class="text-xs text-slate-500 mt-1">Vui lòng xác nhận mật khẩu hiện tại trước khi thiết lập mật khẩu mới.</p>
+
+      <div class="mt-4">
+        <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu cũ <span class="text-rose-500">*</span></label>
+        <input type="password" id="old-teacher-pass" oninput="checkOldPasswordMatch()" placeholder="Nhập mật khẩu hiện tại..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-teal-500" />
+        <p id="old-pass-status" class="text-[11px] mt-1 font-medium text-slate-400">Nhập đúng mật khẩu cũ để mở ô nhập mật khẩu mới.</p>
+      </div>
+
+      <div id="new-pass-wrapper" class="hidden mt-3 pt-3 border-t border-slate-100 fade-in">
+        <label class="block text-xs font-bold text-teal-700 mb-1">Mật khẩu mới <span class="text-rose-500">*</span></label>
+        <input type="password" id="new-teacher-pass" onkeydown="if(event.key==='Enter') saveNewTeacherPass()" placeholder="Nhập mật khẩu mới (tối thiểu 3 ký tự)..." class="w-full px-3.5 py-2.5 rounded-xl border border-teal-400 text-sm outline-none focus:ring-2 focus:ring-teal-500" />
+      </div>
+
       <div class="mt-5 flex justify-end gap-2">
         <button onclick="closeModal('modal-change-pass')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Hủy</button>
-        <button onclick="saveNewTeacherPass()" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold">Lưu mật khẩu</button>
+        <button id="btn-save-new-pass" onclick="saveNewTeacherPass()" disabled class="px-4 py-2 rounded-xl bg-teal-600 disabled:opacity-40 text-white text-xs font-bold">Lưu mật khẩu</button>
       </div>
     </div>
   </div>
 
+  <!-- Modal Cài đặt API Key -->
   <div id="modal-api-key" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
       <h3 class="text-lg font-bold text-slate-900">Cài đặt Khóa Gemini AI (Miễn phí)</h3>
@@ -463,7 +504,6 @@
         title: "Quảng Ngãi Green Youth Camp – Thông báo tình nguyện",
         topic: "Mục 1: Thông báo / Tờ rơi",
         mode: "class",
-        deadline: "",
         passage: "VOLUNTEERS NEEDED FOR QUẢNG NGÃI GREEN SUMMER CAMP!\n\nAre you passionate (1) ______ protecting our local environment and coastal heritage? Join the annual Green Summer Youth Camp organized by high school students across Quảng Ngãi Province!\n\nActivities include:\n• Planting native trees along Lý Sơn Island and Măng Đen eco-trails.\n• Organizing (2) ______ workshops on plastic waste reduction for local residents.\n• Designing bilingual posters (3) ______ sustainable tourism to international visitors.\n• Collecting (4) ______ recyclable materials from local beaches and rivers.\n\nAll participants (5) ______ with free eco-kits, daily meals, and certificates of participation. No prior experience is required, (6) ______ enthusiasm and teamwork spirit are essential!\n\nRegister before May 20th at www.quangngaigreencamp.vn.",
         questions: [
           { q: "Question 1: Choose the correct preposition for blank (1):", options: ["about", "with", "at", "for"], answer: 0, explain: "Cấu trúc 'passionate about + V-ing/N': đam mê về điều gì." },
@@ -479,7 +519,6 @@
         title: "Sắp xếp hội thoại, thư & đoạn văn ngắn",
         topic: "Mục 2: Sắp xếp hội thoại, thư, đoạn văn",
         mode: "class",
-        deadline: "",
         passage: "Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions.",
         questions: [
           {
@@ -513,7 +552,6 @@
         title: "Lifelong Learning & Digital Skills – Điền cụm từ và mệnh đề",
         topic: "Mục 3: Điền cụm từ, câu vào đoạn văn",
         mode: "home",
-        deadline: "2026-12-20",
         passage: "LIFELONG LEARNING IN THE DIGITAL AGE\n\nIn today's rapidly changing world, learning does not stop after high school graduation. (1) ______, people need to update their knowledge continuously to adapt to new technologies and modern workplaces.\n\nOnline platforms and mobile applications make self-study much easier than before. Students (2) ______ can access thousands of free lessons anytime and anywhere. Moreover, artificial intelligence tools provide instant feedback, (3) ______.\n\n(4) ______, learners can join online study groups to practice English communication with peers from different regions. However, self-discipline plays a key role (5) ______. Without a clear study plan, students may easily get distracted by social media. Therefore, combining modern technology with good learning habits (6) ______.",
         questions: [
           { q: "Question 1: Choose the best clause for blank (1):", options: ["Because modern jobs require new skills", "Despite modern jobs require new skills", "Although modern jobs requiring new skills", "So modern jobs require new skills"], answer: 0, explain: "Cần mệnh đề chỉ nguyên nhân ('Because + S + V') giải thích lý do phải học tập suốt đời." },
@@ -529,7 +567,6 @@
         title: "Đô thị hóa xanh – Đọc hiểu thông tin & Ý chính",
         topic: "Mục 4: Đọc hiểu (Thông tin & Ý chính)",
         mode: "home",
-        deadline: "2026-12-22",
         passage: "GREEN CITIES OF THE FUTURE\n\nAs more people move to urban areas, many big cities face serious challenges such as air pollution, noise, and traffic congestion. To solve these problems, local governments around the world are investing heavily in green urban planning.\n\nGreen cities focus on expanding public parks, planting trees along main streets, and encouraging residents to use electric buses or bicycles instead of private motorbikes. These actions not only improve air quality but also create healthier living spaces for families. In addition, solar panels are being installed on school and office roofs to generate clean electricity and reduce carbon emissions.\n\nFurthermore, community recycling programs teach citizens how to sort household waste effectively. When residents and local authorities work together, modern cities can become both convenient and environmentally friendly.",
         questions: [
           { q: "Question 1: What is the main idea of the passage?", options: ["The history of bicycles in big cities", "Solutions to build greener and healthier cities", "Why people leave rural areas for cities", "How to install solar panels at home"], answer: 1, explain: "Toàn bài trình bày các giải pháp quy hoạch đô thị xanh nhằm giảm ô nhiễm và tạo không gian sống lành mạnh." },
@@ -545,7 +582,6 @@
         title: "Đề luyện tổng hợp số 01",
         topic: "Mục 5: Luyện tổng hợp các dạng câu hỏi",
         mode: "class",
-        deadline: "",
         passage: "SCHOOL CAREER ORIENTATION DAY 2026\n\nAttention Grade 12 students! Our school will host the annual Career Orientation Day next Saturday morning in the main hall.\n\nDuring the event, university representatives will give (1) ______ advice on choosing majors that match your strengths. There will also be a Q&A session (2) ______ students can ask directly about admission scores and scholarships. Students who register early (3) ______ a free career guidebook at the entrance.\n\nDon't miss this (4) ______ opportunity to prepare for your future!",
         questions: [
           { q: "Question 1: Choose the correct word for blank (1):", options: ["many", "few", "valuable", "a few"], answer: 2, explain: "'advice' là danh từ không đếm được nên không dùng many/few/a few; tính từ 'valuable' (quý giá) phù hợp về nghĩa." },
@@ -569,10 +605,10 @@
     ];
 
     const STORAGE_KEYS = {
-      DRILLS: "md12_drills_v7",
-      RESULTS: "md12_results_v7",
-      PASS: "md12_teacher_pass_v7",
-      API_KEY: "md12_gemini_key_v7"
+      DRILLS: "md12_drills_v8",
+      RESULTS: "md12_results_v8",
+      PASS: "md12_teacher_pass_v8",
+      API_KEY: "md12_gemini_key_v8"
     };
 
     let drills = JSON.parse(localStorage.getItem(STORAGE_KEYS.DRILLS)) || DEFAULT_DRILLS;
@@ -588,6 +624,7 @@
     let quizSecondsLeft = 600;
     let editingDrillId = null;
     let editingQuestions = [];
+    let activeTvDrillId = null;
 
     // ==================== ĐỒNG BỘ ĐỀ QUA LINK CHIA SẺ ====================
     function importSharedPayloadFromUrl() {
@@ -668,6 +705,7 @@
       setTimeout(() => box.classList.add("hidden"), 3500);
     }
 
+    // ==================== BẢO MẬT ĐĂNG NHẬP & ĐỔI MẬT KHẨU ====================
     function switchAppMode(mode) {
       const stView = document.getElementById("student-view");
       const tcView = document.getElementById("teacher-view");
@@ -723,14 +761,54 @@
     }
 
     function openChangePassModal() {
+      if (sessionStorage.getItem("md12_logged_in") !== "true") {
+        openTeacherLoginModal();
+        return;
+      }
+      document.getElementById("old-teacher-pass").value = "";
       document.getElementById("new-teacher-pass").value = "";
+      document.getElementById("new-pass-wrapper").classList.add("hidden");
+      document.getElementById("btn-save-new-pass").disabled = true;
+      const statusEl = document.getElementById("old-pass-status");
+      statusEl.textContent = "Nhập đúng mật khẩu cũ để mở ô nhập mật khẩu mới.";
+      statusEl.className = "text-[11px] mt-1 font-medium text-slate-400";
       document.getElementById("modal-change-pass").classList.remove("hidden");
+      setTimeout(() => document.getElementById("old-teacher-pass").focus(), 100);
+    }
+
+    function checkOldPasswordMatch() {
+      const oldVal = document.getElementById("old-teacher-pass").value.trim();
+      const newWrapper = document.getElementById("new-pass-wrapper");
+      const saveBtn = document.getElementById("btn-save-new-pass");
+      const statusEl = document.getElementById("old-pass-status");
+
+      if (oldVal === teacherPass) {
+        newWrapper.classList.remove("hidden");
+        saveBtn.disabled = false;
+        statusEl.textContent = "Mật khẩu cũ chính xác! Mời cô nhập mật khẩu mới bên dưới.";
+        statusEl.className = "text-[11px] mt-1 font-semibold text-emerald-600";
+      } else {
+        newWrapper.classList.add("hidden");
+        saveBtn.disabled = true;
+        if (oldVal.length > 0) {
+          statusEl.textContent = "Mật khẩu cũ chưa khớp...";
+          statusEl.className = "text-[11px] mt-1 font-medium text-rose-500";
+        } else {
+          statusEl.textContent = "Nhập đúng mật khẩu cũ để mở ô nhập mật khẩu mới.";
+          statusEl.className = "text-[11px] mt-1 font-medium text-slate-400";
+        }
+      }
     }
 
     function saveNewTeacherPass() {
+      const oldVal = document.getElementById("old-teacher-pass").value.trim();
+      if (oldVal !== teacherPass) {
+        showToast("Mật khẩu cũ không chính xác!");
+        return;
+      }
       const np = document.getElementById("new-teacher-pass").value.trim();
       if (np.length < 3) {
-        showToast("Mật khẩu cần ít nhất 3 ký tự!");
+        showToast("Mật khẩu mới cần ít nhất 3 ký tự!");
         return;
       }
       teacherPass = np;
@@ -792,6 +870,9 @@
 
     function renderStudentDrillList() {
       const listEl = document.getElementById("student-drill-list");
+      const currentName = document.getElementById("student-name-input").value.trim().toLowerCase();
+      const displayName = document.getElementById("student-name-input").value.trim();
+
       const filtered = drills.filter(d => {
         const matchTopic = selectedStudentTopic === "ALL" || d.topic === selectedStudentTopic;
         const matchMode = selectedStudentModeFilter === "all" || d.mode === selectedStudentModeFilter;
@@ -806,14 +887,28 @@
       listEl.innerHTML = filtered.map(d => {
         const isHome = d.mode === "home";
         const badge = isHome
-          ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">Ở nhà${d.deadline ? ' • Hạn: ' + d.deadline : ''}</span>`
+          ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">Ở nhà</span>`
           : `<span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">Trên lớp</span>`;
+
+        // Đếm số lần học sinh (theo tên đang nhập) đã làm bài này
+        let attemptBadge = "";
+        if (currentName) {
+          const attempts = results.filter(r => r.drillId === d.id && r.studentName.trim().toLowerCase() === currentName).length;
+          attemptBadge = attempts > 0
+            ? `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[11px] font-semibold">Em (${displayName}) đã làm ${attempts} lần</span>`
+            : `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">Em (${displayName}) chưa làm</span>`;
+        } else {
+          const totalAttempts = results.filter(r => r.drillId === d.id).length;
+          attemptBadge = `<span class="text-[11px] text-slate-500">Đã làm: ${totalAttempts} lần</span>`;
+        }
+
         return `
           <div class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-400 bg-white flex items-center justify-between gap-3 transition">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5 mb-1">
                 ${badge}
                 <span class="text-[11px] text-slate-500 font-medium">${d.topic}</span>
+                ${attemptBadge}
               </div>
               <h4 class="font-bold text-sm text-slate-900 truncate">${d.title}</h4>
               <p class="text-xs text-slate-500 mt-0.5">${d.questions.length} câu hỏi trắc nghiệm</p>
@@ -1097,7 +1192,7 @@
       }
     }
 
-    // ==================== 2. BỘ TÁCH ĐỀ DÁN SẴN (TÁCH CÂU HỎI, ĐÁP ÁN & GIẢI THÍCH) ====================
+    // ==================== 2. BỘ TÁCH ĐỀ DÁN SẴN ====================
     function fillSamplePasteFormat() {
       document.getElementById("ai-raw-paste").value = `ANNOUNCEMENT: SCHOOL ENGLISH SPEAKING CONTEST 2026
 
@@ -1191,7 +1286,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           continue;
         }
 
-        // Bảng đáp án tổng hợp cuối đề
         if (/^(?:BẢNG ĐÁP ÁN|ĐÁP ÁN CHI TIẾT|ANSWER KEY)/i.test(line)) {
           const rest = lines.slice(i).join(" ");
           const pairMatches = [...rest.matchAll(/(\d+)\s*[.:\-)]?\s*([A-D])\b/gi)];
@@ -1201,7 +1295,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           break;
         }
 
-        // 1. Kiểm tra dòng bắt đầu câu hỏi
         const expQ = line.match(explicitQRegex);
         const numQ = !expQ ? line.match(numericQRegex) : null;
 
@@ -1221,13 +1314,11 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           continue;
         }
 
-        // Nếu chưa gặp câu hỏi nào thì thuộc phần Bài đọc
         if (!currentQ) {
           passageLines.push(rawLine);
           continue;
         }
 
-        // 2. Dòng giải thích (hỗ trợ cả Giải thích:, GT:, HD:, Lời giải:)
         const expMatch = line.match(explainRegex);
         if (expMatch) {
           currentQ.explain = expMatch[1].trim();
@@ -1235,7 +1326,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           continue;
         }
 
-        // 3. Dòng đáp án riêng
         const ansMatch = line.match(ansKeyRegex);
         if (ansMatch) {
           currentQ.answer = "ABCD".indexOf(ansMatch[1].toUpperCase());
@@ -1244,7 +1334,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           continue;
         }
 
-        // 4. Tách nhiều phương án trên cùng 1 dòng
         const parts = line.split(multiOptSplitter).map(p => p.trim()).filter(Boolean);
         if (parts.length >= 2 && parts.every(p => singleOptRegex.test(p))) {
           parts.forEach(p => {
@@ -1262,7 +1351,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           continue;
         }
 
-        // 5. Phương án đứng riêng trên 1 dòng
         const singleMatch = line.match(singleOptRegex);
         if (singleMatch) {
           const idx = "ABCD".indexOf(singleMatch[2].toUpperCase());
@@ -1277,13 +1365,11 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           continue;
         }
 
-        // 6. Nối tiếp nội dung giải thích nếu lời giải dài nhiều dòng
         if (inExplainMode) {
           currentQ.explain += " " + line;
           continue;
         }
 
-        // 7. Dòng phụ của câu hỏi (ví dụ các câu a., b., c., d., e. trong bài sắp xếp)
         if (!currentQ.options[0] && !currentQ.options[1]) {
           currentQ.q += "\n" + line;
         }
@@ -1376,9 +1462,9 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       showToast(`Đã tạo khung đề trống (${qCount} câu).`);
     }
 
-    // ==================== BIÊN TẬP, CHỈNH SỬA & XÓA ĐỀ ====================
+    // ==================== BIÊN TẬP, TAB BÀI TẬP & CHIẾU TV ====================
     function switchTeacherTab(tab) {
-      ["create", "tv", "homework", "progress", "results"].forEach(t => {
+      ["create", "exercises", "homework", "progress", "results"].forEach(t => {
         document.getElementById(`teacher-sec-${t}`).classList.add("hidden");
         const btn = document.getElementById(`t-tab-${t}`);
         btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition";
@@ -1386,7 +1472,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       document.getElementById(`teacher-sec-${tab}`).classList.remove("hidden");
       document.getElementById(`t-tab-${tab}`).className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold tab-active transition";
 
-      if (tab === "tv") renderTvDashboard();
+      if (tab === "exercises") renderExercisesTab();
       if (tab === "homework") renderHomeworkTab();
       if (tab === "progress") renderProgressTab();
       if (tab === "results") renderResultsTable();
@@ -1396,8 +1482,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       if (!editingDrillId && drills.length > 0) {
         loadDrillIntoEditor(drills[0].id, false);
       }
-      renderSavedDrillsList();
-      renderTvDashboard();
+      renderExercisesTab();
       renderHomeworkTab();
       renderProgressTab();
       renderResultsTable();
@@ -1476,7 +1561,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         title,
         topic,
         mode,
-        deadline: existingIdx >= 0 ? drills[existingIdx].deadline : "",
         passage,
         questions: editingQuestions
       };
@@ -1489,53 +1573,62 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       }
 
       saveState();
-      renderSavedDrillsList();
+      renderExercisesTab();
       const updatedUrl = buildShareUrlWithDrills(drillObj.id);
       window.history.replaceState(null, "", updatedUrl);
-      showToast("Đã lưu đề! Cô bấm 'Lấy link gửi HS' để gửi cho học sinh nhé.");
+      showToast("Đã lưu đề vào mục Bài tập và đồng bộ sang mục Học sinh!");
     }
 
-    function renderSavedDrillsList() {
-      document.getElementById("saved-drills-count").textContent = drills.length;
-      const grid = document.getElementById("saved-drills-grid");
-      grid.innerHTML = drills.map(d => `
-        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <span class="text-[11px] font-bold ${d.mode === 'home' ? 'text-amber-700' : 'text-teal-700'}">${d.mode === 'home' ? 'Ở nhà' : 'Trên lớp'} • ${d.questions.length} câu • ${d.topic}</span>
-            <h4 class="font-bold text-sm text-slate-900 truncate">${d.title}</h4>
+    // ==================== TAB BÀI TẬP (CHỈNH SỬA, XÓA, CHIẾU TV) ====================
+    function renderExercisesTab() {
+      document.getElementById("exercises-total-count").textContent = drills.length;
+      const listEl = document.getElementById("teacher-exercises-list");
+
+      listEl.innerHTML = drills.map(d => {
+        const subCount = results.filter(r => r.drillId === d.id).length;
+        const modeBadge = d.mode === "home"
+          ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">Ở nhà</span>`
+          : `<span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">Trên lớp</span>`;
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                ${modeBadge}
+                <span class="text-xs font-medium text-slate-600">${d.topic}</span>
+                <span class="text-xs text-slate-400">• ${d.questions.length} câu • Đã làm: ${subCount} lần</span>
+              </div>
+              <h4 class="font-bold text-sm sm:text-base text-slate-900 truncate">${d.title}</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <button onclick="openTvForDrill('${d.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Chiếu TV</button>
+              <button onclick="copyShareLink('${d.id}')" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Copy link</button>
+              <button onclick="switchTeacherTab('create'); loadDrillIntoEditor('${d.id}', true)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">Chỉnh sửa</button>
+              <button onclick="deleteDrill('${d.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100">Xóa</button>
+            </div>
           </div>
-          <div class="flex gap-1.5 shrink-0">
-            <button onclick="copyShareLink('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold hover:bg-teal-700">Copy link</button>
-            <button onclick="loadDrillIntoEditor('${d.id}', true)" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">Chỉnh sửa</button>
-            <button onclick="deleteDrill('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100">Xóa</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+
+      if (activeTvDrillId && drills.some(d => d.id === activeTvDrillId)) {
+        renderTvCardContent(activeTvDrillId);
+      }
     }
 
-    function deleteDrill(id) {
-      if (drills.length <= 1) {
-        showToast("Cần giữ lại ít nhất 1 gói bài tập!");
-        return;
-      }
-      drills = drills.filter(d => d.id !== id);
-      if (editingDrillId === id && drills.length > 0) {
-        loadDrillIntoEditor(drills[0].id, false);
-      }
-      saveState();
-      renderSavedDrillsList();
-      showToast("Đã xóa bài tập khỏi kho.");
+    function openTvForDrill(drillId) {
+      activeTvDrillId = drillId;
+      const card = document.getElementById("tv-projection-card");
+      card.classList.remove("hidden");
+      document.getElementById("tv-review-panel").classList.add("hidden");
+      renderTvCardContent(drillId);
+      card.scrollIntoView({ behavior: "smooth" });
     }
 
-    // ==================== TAB CHIẾU TV & QR ====================
-    function renderTvDashboard() {
-      const select = document.getElementById("tv-drill-select");
-      const currentVal = select.value;
-      select.innerHTML = drills.map(d => `<option value="${d.id}">${d.title} (${d.mode === 'home' ? 'Ở nhà' : 'Trên lớp'})</option>`).join("");
-      if (currentVal && drills.some(d => d.id === currentVal)) select.value = currentVal;
-
-      const drill = drills.find(d => d.id === select.value) || drills[0];
+    function renderTvCardContent(drillId) {
+      const drill = drills.find(d => d.id === drillId);
       if (!drill) return;
+
+      document.getElementById("tv-active-title").textContent = drill.title;
 
       const qrBox = document.getElementById("tv-qrcode");
       qrBox.innerHTML = "";
@@ -1604,6 +1697,25 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       document.getElementById("tv-review-panel").classList.toggle("hidden");
     }
 
+    function deleteDrill(id) {
+      if (drills.length <= 1) {
+        showToast("Cần giữ lại ít nhất 1 gói bài tập!");
+        return;
+      }
+      drills = drills.filter(d => d.id !== id);
+      if (editingDrillId === id && drills.length > 0) {
+        loadDrillIntoEditor(drills[0].id, false);
+      }
+      if (activeTvDrillId === id) {
+        document.getElementById("tv-projection-card").classList.add("hidden");
+        activeTvDrillId = null;
+      }
+      saveState();
+      renderExercisesTab();
+      renderHomeworkTab();
+      showToast("Đã xóa bài tập.");
+    }
+
     function copyShareLink(specificDrillId = null) {
       const shareUrl = buildShareUrlWithDrills(specificDrillId);
       window.history.replaceState(null, "", shareUrl);
@@ -1614,7 +1726,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       });
     }
 
-    // ==================== TAB BÀI VỀ NHÀ ====================
+    // ==================== TAB BÀI VỀ NHÀ (KHÔNG THỜI HẠN) ====================
     function renderHomeworkTab() {
       const select = document.getElementById("hw-drill-select");
       select.innerHTML = drills.map(d => `<option value="${d.id}">${d.title} (${d.topic})</option>`).join("");
@@ -1622,7 +1734,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       const homeDrills = drills.filter(d => d.mode === "home");
       const listEl = document.getElementById("hw-assigned-list");
       if (homeDrills.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-slate-400">Chưa có bài tập ở nhà nào đang giao.</p>`;
+        listEl.innerHTML = `<p class="text-xs text-slate-400">Chưa có bài tập ở nhà nào.</p>`;
         return;
       }
 
@@ -1632,12 +1744,12 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           <div class="p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 class="font-bold text-sm text-slate-900">${d.title}</h4>
-              <p class="text-xs text-slate-500">${d.topic} • Hạn nộp: ${d.deadline || "Không giới hạn"} • Đã nộp: <strong class="text-teal-700">${subCount} lượt</strong></p>
+              <p class="text-xs text-slate-500">${d.topic} • Đã làm: <strong class="text-teal-700">${subCount} lần</strong></p>
             </div>
             <div class="flex gap-1.5">
               <button onclick="copyShareLink('${d.id}')" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold hover:bg-teal-700">Copy link</button>
               <button onclick="switchTeacherTab('create'); loadDrillIntoEditor('${d.id}', true)" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">Chỉnh sửa</button>
-              <button onclick="deleteDrill('${d.id}'); renderHomeworkTab()" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100">Xóa</button>
+              <button onclick="deleteDrill('${d.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100">Xóa</button>
             </div>
           </div>
         `;
@@ -1646,14 +1758,13 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
 
     function assignHomework() {
       const id = document.getElementById("hw-drill-select").value;
-      const deadline = document.getElementById("hw-deadline-input").value;
       const drill = drills.find(d => d.id === id);
       if (!drill) return;
 
       drill.mode = "home";
-      drill.deadline = deadline;
       saveState();
       renderHomeworkTab();
+      renderExercisesTab();
       copyShareLink(drill.id);
     }
 
@@ -1719,7 +1830,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       `;
     }
 
-    // ==================== TAB KẾT QUẢ & XUẤT EXCEL ====================
+    // ==================== TAB KẾT QUẢ & XEM CHI TIẾT TỪNG HỌC SINH ====================
     function renderResultsTable() {
       const filter = document.getElementById("results-filter-mode").value;
       const tbody = document.getElementById("results-table-body");
@@ -1730,20 +1841,80 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         return;
       }
 
-      tbody.innerHTML = filtered.map(r => `
+      tbody.innerHTML = filtered.map(r => {
+        const safeName = r.studentName.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-3">
+              <button onclick="openStudentDetailReport('${safeName}')" class="font-bold text-teal-700 hover:text-teal-900 underline decoration-teal-300 underline-offset-2 text-left">
+                ${r.studentName}
+              </button>
+            </td>
+            <td class="py-3 px-3 text-xs text-slate-600">${r.topic}</td>
+            <td class="py-3 px-3 text-xs font-medium text-slate-800">${r.drillTitle}</td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold ${r.mode === 'home' ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
+                ${r.mode === 'home' ? 'Ở nhà' : 'Trên lớp'}
+              </span>
+            </td>
+            <td class="py-3 px-3 font-extrabold ${r.score >= 5 ? 'text-emerald-700' : 'text-rose-600'}">${r.score}/10 (${r.correct}/${r.total})</td>
+            <td class="py-3 px-3 text-xs text-slate-500">${r.timestamp}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openStudentDetailReport(studentName) {
+      const stResults = results.filter(r => r.studentName === studentName).reverse();
+      if (stResults.length === 0) return;
+
+      const card = document.getElementById("student-detail-report-card");
+      card.classList.remove("hidden");
+      document.getElementById("detail-report-student-name").textContent = `Học sinh: ${studentName}`;
+
+      const totalAttempts = stResults.length;
+      const avgScore = (stResults.reduce((sum, r) => sum + r.score, 0) / totalAttempts).toFixed(1);
+      const maxScore = Math.max(...stResults.map(r => r.score)).toFixed(1);
+      const totalCorrect = stResults.reduce((sum, r) => sum + r.correct, 0);
+      const totalQuestions = stResults.reduce((sum, r) => sum + r.total, 0);
+      const accuracyPct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+
+      document.getElementById("detail-report-stats").innerHTML = `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-xs text-slate-500">Tổng số lần làm bài</span>
+          <p class="text-xl font-extrabold text-slate-900 mt-1">${totalAttempts} lần</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200">
+          <span class="text-xs text-teal-700">Điểm trung bình</span>
+          <p class="text-xl font-extrabold text-teal-900 mt-1">${avgScore} / 10</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+          <span class="text-xs text-emerald-700">Điểm cao nhất</span>
+          <p class="text-xl font-extrabold text-emerald-900 mt-1">${maxScore} / 10</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <span class="text-xs text-amber-800">Tỷ lệ trả lời đúng</span>
+          <p class="text-xl font-extrabold text-amber-900 mt-1">${accuracyPct}% (${totalCorrect}/${totalQuestions})</p>
+        </div>
+      `;
+
+      document.getElementById("detail-report-tbody").innerHTML = stResults.map((r, idx) => `
         <tr class="hover:bg-slate-50">
-          <td class="py-3 px-3 font-bold text-slate-900">${r.studentName}</td>
-          <td class="py-3 px-3 text-xs text-slate-600">${r.topic}</td>
-          <td class="py-3 px-3 text-xs font-medium text-slate-800">${r.drillTitle}</td>
-          <td class="py-3 px-3">
+          <td class="py-2.5 px-3 font-bold text-slate-700">Lần ${idx + 1}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-900">${r.drillTitle}</td>
+          <td class="py-2.5 px-3 text-slate-600">${r.topic}</td>
+          <td class="py-2.5 px-3">
             <span class="px-2 py-0.5 rounded text-[11px] font-bold ${r.mode === 'home' ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
               ${r.mode === 'home' ? 'Ở nhà' : 'Trên lớp'}
             </span>
           </td>
-          <td class="py-3 px-3 font-extrabold ${r.score >= 5 ? 'text-emerald-700' : 'text-rose-600'}">${r.score}/10 (${r.correct}/${r.total})</td>
-          <td class="py-3 px-3 text-xs text-slate-500">${r.timestamp}</td>
+          <td class="py-2.5 px-3 font-medium">${r.correct}/${r.total} câu</td>
+          <td class="py-2.5 px-3 font-extrabold ${r.score >= 5 ? 'text-emerald-700' : 'text-rose-600'}">${r.score}/10</td>
+          <td class="py-2.5 px-3 text-slate-500">${r.timestamp}</td>
         </tr>
       `).join("");
+
+      card.scrollIntoView({ behavior: "smooth" });
     }
 
     function exportResultsCSV() {
