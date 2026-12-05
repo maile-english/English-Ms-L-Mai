@@ -167,16 +167,16 @@
           </div>
         </div>
 
-        <!-- Chọn Chuyên đề & Hình thức chung -->
+        <!-- Chọn Chuyên đề & Hình thức chung (Không ghi chú thích số câu) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Chuyên đề ôn tập</label>
             <select id="ai-topic-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white">
-              <option value="Mục 1: Thông báo / Tờ rơi">Mục 1: Thông báo / Tờ rơi (6 câu)</option>
-              <option value="Mục 2: Sắp xếp hội thoại, thư, đoạn văn">Mục 2: Sắp xếp hội thoại, thư, đoạn văn (4 câu)</option>
-              <option value="Mục 3: Điền cụm từ, câu vào đoạn văn">Mục 3: Điền cụm từ, câu vào đoạn văn (6 câu)</option>
-              <option value="Mục 4: Đọc hiểu (Thông tin & Ý chính)">Mục 4: Đọc hiểu (Thông tin & Ý chính) (6 câu)</option>
-              <option value="Mục 5: Luyện tổng hợp các dạng câu hỏi">Mục 5: Luyện tổng hợp các dạng câu hỏi (6 câu)</option>
+              <option value="Mục 1: Thông báo / Tờ rơi">Mục 1: Thông báo / Tờ rơi</option>
+              <option value="Mục 2: Sắp xếp hội thoại, thư, đoạn văn">Mục 2: Sắp xếp hội thoại, thư, đoạn văn</option>
+              <option value="Mục 3: Điền cụm từ, câu vào đoạn văn">Mục 3: Điền cụm từ, câu vào đoạn văn</option>
+              <option value="Mục 4: Đọc hiểu (Thông tin & Ý chính)">Mục 4: Đọc hiểu (Thông tin & Ý chính)</option>
+              <option value="Mục 5: Luyện tổng hợp các dạng câu hỏi">Mục 5: Luyện tổng hợp các dạng câu hỏi</option>
             </select>
           </div>
 
@@ -192,11 +192,11 @@
         <!-- CHẾ ĐỘ A: SOẠN BÀI BẰNG AI -->
         <div id="panel-mode-ai" class="mt-4 space-y-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nhập chủ đề & yêu cầu soạn đề cho AI</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nhập chủ đề & yêu cầu soạn đề cho AI (cô có thể ghi rõ số câu mong muốn)</label>
             <textarea id="ai-prompt-input" rows="3" placeholder="Ví dụ: Viết thông báo về Ngày hội Sách tại Trường THPT Nguyễn Huệ Quảng Ngãi, gồm 6 câu hỏi trắc nghiệm mức độ Nhận biết - Thông hiểu kiểm tra giới từ, từ loại, thì bị động và liên từ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-500">Nếu chưa gắn Khóa AI (nút <strong>Khóa AI</strong> góc trên), hệ thống sẽ tự nạp khung đề chuẩn 6 câu (hoặc 4 câu sắp xếp) theo đúng chủ đề cô nhập.</span>
+            <span class="text-[11px] text-slate-500">Nếu chưa gắn Khóa AI (nút <strong>Khóa AI</strong> góc trên), hệ thống sẽ nạp khung đề chuẩn theo chủ đề cô nhập.</span>
             <button id="btn-run-ai" onclick="generateDrillWithAI()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition shrink-0">
               AI Tạo Đề Ngay
             </button>
@@ -207,18 +207,18 @@
         <div id="panel-mode-paste" class="hidden mt-4 space-y-3">
           <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-slate-700 space-y-1">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-teal-800">Quy định định dạng chuẩn để web tự tách câu hỏi & đáp án 100%:</span>
+              <span class="font-bold text-teal-800">Quy định định dạng chuẩn để web tự tách câu hỏi, đáp án & giải thích 100%:</span>
               <button onclick="fillSamplePasteFormat()" class="px-2.5 py-1 rounded bg-teal-600 text-white font-bold text-[11px] hover:bg-teal-700">Dán thử mẫu chuẩn</button>
             </div>
-            <p>• <strong>Phần 1 (Bài đọc):</strong> Dán ở trên cùng (đánh số chỗ trống <code class="bg-white px-1 rounded">(1)</code>, <code class="bg-white px-1 rounded">(2)</code>... nếu có).</p>
+            <p>• <strong>Phần 1 (Bài đọc):</strong> Dán ở trên cùng (đánh số chỗ trống <code class="bg-white px-1 rounded">(1)</code>, <code class="bg-white px-1 rounded">(2)</code>... nếu có). Với bài sắp xếp không giới hạn số câu.</p>
             <p>• <strong>Phần 2 (Câu hỏi):</strong> Bắt đầu mỗi câu bằng <code class="bg-white px-1 rounded">Question 1:</code> (hoặc <code class="bg-white px-1 rounded">Câu 1:</code> hoặc <code class="bg-white px-1 rounded">1.</code>).</p>
-            <p>• <strong>Phần 3 (4 phương án):</strong> Ghi <code class="bg-white px-1 rounded">A.</code> <code class="bg-white px-1 rounded">B.</code> <code class="bg-white px-1 rounded">C.</code> <code class="bg-white px-1 rounded">D.</code> và thêm dấu <code class="bg-white px-1 rounded font-bold text-rose-600">*</code> ngay trước đáp án đúng (VD: <code class="bg-white px-1 rounded">*B. to announce</code>).</p>
+            <p>• <strong>Phần 3 (Đáp án & Giải thích kèm theo):</strong> Ghi <code class="bg-white px-1 rounded">A.</code> <code class="bg-white px-1 rounded">B.</code> <code class="bg-white px-1 rounded">C.</code> <code class="bg-white px-1 rounded">D.</code>, đặt dấu <code class="bg-white px-1 rounded font-bold text-rose-600">*</code> ngay trước đáp án đúng (VD: <code class="bg-white px-1 rounded">*B. to announce</code>) và viết giải thích ngay dưới dòng <code class="bg-white px-1 rounded font-bold text-teal-800">Giải thích: ...</code> (hoặc <code class="bg-white px-1 rounded">GT: ...</code>).</p>
           </div>
 
-          <textarea id="ai-raw-paste" rows="9" placeholder="Dán toàn bộ bài đọc + câu hỏi + đáp án (có dấu * trước đáp án đúng) vào đây..." class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+          <textarea id="ai-raw-paste" rows="10" placeholder="Dán toàn bộ bài đọc + câu hỏi + đáp án (có dấu * trước đáp án đúng) + Giải thích: ... vào đây..." class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
 
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="paste-status-msg" class="text-xs font-medium text-slate-500">Web sẽ tách riêng Bài đọc sang cột trái và từng Câu hỏi + 4 Phương án sang các ô bên dưới.</span>
+            <span id="paste-status-msg" class="text-xs font-medium text-slate-500">Web tự động nhận diện trọn vẹn Bài đọc, Câu hỏi, 4 Phương án, Đáp án đúng và Lời giải thích của cô.</span>
             <div class="flex gap-2">
               <button onclick="createBlankDrill()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">+ Soạn tay</button>
               <button onclick="convertPastedExam()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
@@ -267,7 +267,7 @@
         </div>
 
         <div class="mt-3">
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung bài đọc / Thông báo / Tờ rơi (Chỉ chứa đoạn đọc, không chứa câu hỏi)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung bài đọc / Thông báo / Tờ rơi</label>
           <textarea id="edit-drill-passage" rows="6" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm leading-relaxed"></textarea>
         </div>
 
@@ -460,7 +460,7 @@
     const DEFAULT_DRILLS = [
       {
         id: "drill-1",
-        title: "Quảng Ngãi Green Youth Camp – Thông báo tình nguyện (6 câu)",
+        title: "Quảng Ngãi Green Youth Camp – Thông báo tình nguyện",
         topic: "Mục 1: Thông báo / Tờ rơi",
         mode: "class",
         deadline: "",
@@ -476,7 +476,7 @@
       },
       {
         id: "drill-2",
-        title: "Sắp xếp hội thoại, thư & đoạn văn ngắn (4 câu chuẩn NB - TH)",
+        title: "Sắp xếp hội thoại, thư & đoạn văn ngắn",
         topic: "Mục 2: Sắp xếp hội thoại, thư, đoạn văn",
         mode: "class",
         deadline: "",
@@ -510,7 +510,7 @@
       },
       {
         id: "drill-3",
-        title: "Lifelong Learning & Digital Skills – Điền cụm từ và mệnh đề (6 câu)",
+        title: "Lifelong Learning & Digital Skills – Điền cụm từ và mệnh đề",
         topic: "Mục 3: Điền cụm từ, câu vào đoạn văn",
         mode: "home",
         deadline: "2026-12-20",
@@ -526,7 +526,7 @@
       },
       {
         id: "drill-4",
-        title: "Đô thị hóa xanh – Đọc hiểu chuẩn 6 câu (NB & TH)",
+        title: "Đô thị hóa xanh – Đọc hiểu thông tin & Ý chính",
         topic: "Mục 4: Đọc hiểu (Thông tin & Ý chính)",
         mode: "home",
         deadline: "2026-12-22",
@@ -542,7 +542,7 @@
       },
       {
         id: "drill-5",
-        title: "Đề luyện tổng hợp số 01 – Chuẩn 6 câu (NB & TH)",
+        title: "Đề luyện tổng hợp số 01",
         topic: "Mục 5: Luyện tổng hợp các dạng câu hỏi",
         mode: "class",
         deadline: "",
@@ -569,10 +569,10 @@
     ];
 
     const STORAGE_KEYS = {
-      DRILLS: "md12_drills_v6",
-      RESULTS: "md12_results_v6",
-      PASS: "md12_teacher_pass_v6",
-      API_KEY: "md12_gemini_key_v6"
+      DRILLS: "md12_drills_v7",
+      RESULTS: "md12_results_v7",
+      PASS: "md12_teacher_pass_v7",
+      API_KEY: "md12_gemini_key_v7"
     };
 
     let drills = JSON.parse(localStorage.getItem(STORAGE_KEYS.DRILLS)) || DEFAULT_DRILLS;
@@ -1017,7 +1017,6 @@
       const assignMode = document.getElementById("ai-assign-type").value;
       const userPrompt = document.getElementById("ai-prompt-input").value.trim();
       const isArrangement = topic.includes("Mục 2");
-      const targetCount = isArrangement ? 4 : 6;
 
       if (!userPrompt) {
         showToast("Cô hãy nhập chủ đề hoặc yêu cầu soạn đề cho AI trước nhé!");
@@ -1030,10 +1029,10 @@
       btn.textContent = "AI đang soạn đề...";
 
       const formatRule = isArrangement
-        ? "Tạo chính xác 4 câu hỏi sắp xếp (2 câu hội thoại 3-4 lượt lời, 1 câu thư ngắn 4-5 câu, 1 câu đoạn văn ngắn 4 câu) mức độ Nhận biết và Thông hiểu (mục tiêu 5.0 - 7.0+ điểm), KHÔNG ra câu vận dụng cao."
-        : "Tạo đoạn văn/thông báo/tờ rơi độ dài chuẩn đề thi TN THPT (140-200 từ) và chính xác 6 câu hỏi trắc nghiệm mức độ Nhận biết và Thông hiểu (mục tiêu 5.0 - 7.0+ điểm).";
+        ? "Tạo các câu hỏi sắp xếp hội thoại, thư, đoạn văn mức độ Nhận biết và Thông hiểu (mục tiêu 5.0 - 7.0+ điểm) theo đúng số lượng câu giáo viên yêu cầu (nếu giáo viên không nêu số câu thì tạo 5 câu)."
+        : "Tạo đoạn văn/thông báo/tờ rơi độ dài chuẩn đề thi TN THPT (140-200 từ) và các câu hỏi trắc nghiệm mức độ Nhận biết và Thông hiểu (mục tiêu 5.0 - 7.0+ điểm) theo đúng số lượng câu giáo viên yêu cầu (mặc định 6 câu).";
 
-      const fullPrompt = `Bạn là giáo viên Tiếng Anh THPT luyện thi Tốt nghiệp THPT Việt Nam. Hãy soạn 1 gói bài tập thuộc chuyên đề "${topic}" theo yêu cầu sau của giáo viên: "${userPrompt}". Yêu cầu bắt buộc: ${formatRule} Trả về JSON thuần theo đúng cấu trúc: {"title": "Tiêu đề ngắn gọn", "passage": "Đoạn văn/thông báo hoàn chỉnh (đánh số (1)...(6) nếu là bài điền từ)", "questions": [{"q": "Question 1: ...", "options": ["Phương án A", "Phương án B", "Phương án C", "Phương án D"], "answer": 0, "explain": "Giải thích ngắn gọn bằng tiếng Việt"}]}`;
+      const fullPrompt = `Bạn là giáo viên Tiếng Anh THPT luyện thi Tốt nghiệp THPT Việt Nam. Hãy soạn 1 gói bài tập thuộc chuyên đề "${topic}" theo yêu cầu sau của giáo viên: "${userPrompt}". Yêu cầu bắt buộc: ${formatRule} Trả về JSON thuần theo đúng cấu trúc: {"title": "Tiêu đề ngắn gọn", "passage": "Đoạn văn/thông báo hoàn chỉnh (đánh số (1)... nếu là bài điền từ)", "questions": [{"q": "Question 1: ...", "options": ["Phương án A", "Phương án B", "Phương án C", "Phương án D"], "answer": 0, "explain": "Giải thích ngắn gọn bằng tiếng Việt"}]}`;
 
       try {
         if (!customApiKey) throw new Error("NO_KEY");
@@ -1098,7 +1097,7 @@
       }
     }
 
-    // ==================== 2. BỘ TÁCH ĐỀ DÁN SẴN (BẮT ĐƯỢC MỌI BIẾN THỂ WORD) ====================
+    // ==================== 2. BỘ TÁCH ĐỀ DÁN SẴN (TÁCH CÂU HỎI, ĐÁP ÁN & GIẢI THÍCH) ====================
     function fillSamplePasteFormat() {
       document.getElementById("ai-raw-paste").value = `ANNOUNCEMENT: SCHOOL ENGLISH SPEAKING CONTEST 2026
 
@@ -1149,11 +1148,10 @@ A. wonder
 C. wonderfully
 D. wondered
 Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderful").`;
-      showToast("Đã nạp ví dụ định dạng chuẩn! Cô bấm 'Chuyển thành bài Online' để kiểm tra.");
+      showToast("Đã nạp ví dụ định dạng chuẩn kèm giải thích! Cô bấm 'Chuyển thành bài Online' để kiểm tra.");
     }
 
     function parseRawExamSmart(rawText) {
-      // Chuẩn hóa ký tự từ Word (khoảng trắng không ngắt, dấu chấm fullwidth, dấu sao...)
       const normalized = rawText
         .replace(/\r\n/g, "\n")
         .replace(/\u00A0/g, " ")
@@ -1161,24 +1159,21 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
 
       const lines = normalized.split("\n");
 
-      // Nhận diện tiêu đề câu hỏi: "Question 1:", "Câu 1.", "Q1:", hoặc "1." / "1)" (khi phía dưới có A. B. C. D.)
       const explicitQRegex = /^(?:Question|Câu|Q)\s*(\d+)\s*[:.)\-]?\s*(.*)$/i;
       const numericQRegex = /^(\d+)\s*[.):]\s*(.*)$/;
-      // Nhận diện phương án đầu dòng: "*A. text", "A. text", "*A) text", "(A) text"
       const singleOptRegex = /^(\*)?\s*\(?([A-D])\)?\s*[.):\-]\s*(.+)$/i;
-      // Nhận diện nhiều phương án trên cùng 1 dòng (cách nhau bởi tab hoặc >= 2 dấu cách, hoặc có dấu *)
       const multiOptSplitter = /(?:^|\s{2,}|\t+)(?=\*?\(?[A-D]\)?\s*[.):\-])/i;
       const ansKeyRegex = /^(?:Đáp án|Answer|Key|ĐA)\s*[:\-]?\s*([A-D])\b/i;
-      const explainRegex = /^(?:Giải thích|Explanation|HD|Hướng dẫn)\s*[:\-]\s*(.+)/i;
+      const explainRegex = /^(?:Giải thích|Explanation|GT|HD|Hướng dẫn|Lời giải)\s*[:.\-]?\s*(.+)/i;
 
       let passageLines = [];
       let questions = [];
       let currentQ = null;
       let answerKeyMap = {};
+      let inExplainMode = false;
 
-      // Hàm kiểm tra xem vài dòng kế tiếp có phương án A., B. không (để phân biệt "1. Nội dung câu hỏi" với số thứ tự trong bài đọc)
       function hasUpcomingOptions(startIndex) {
-        for (let j = startIndex + 1; j < Math.min(startIndex + 8, lines.length); j++) {
+        for (let j = startIndex + 1; j < Math.min(startIndex + 10, lines.length); j++) {
           const nxt = lines[j].trim();
           if (!nxt) continue;
           if (/^(\*)?\s*\(?A\)?\s*[.):\-]/i.test(nxt)) return true;
@@ -1222,6 +1217,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
             hasExplicitAnswer: false,
             explain: ""
           };
+          inExplainMode = false;
           continue;
         }
 
@@ -1231,10 +1227,11 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
           continue;
         }
 
-        // 2. Dòng giải thích
+        // 2. Dòng giải thích (hỗ trợ cả Giải thích:, GT:, HD:, Lời giải:)
         const expMatch = line.match(explainRegex);
         if (expMatch) {
           currentQ.explain = expMatch[1].trim();
+          inExplainMode = true;
           continue;
         }
 
@@ -1243,10 +1240,11 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         if (ansMatch) {
           currentQ.answer = "ABCD".indexOf(ansMatch[1].toUpperCase());
           currentQ.hasExplicitAnswer = true;
+          inExplainMode = false;
           continue;
         }
 
-        // 4. Tách các phương án trên cùng 1 dòng (nếu có nhiều hơn 1 phương án trên 1 hàng)
+        // 4. Tách nhiều phương án trên cùng 1 dòng
         const parts = line.split(multiOptSplitter).map(p => p.trim()).filter(Boolean);
         if (parts.length >= 2 && parts.every(p => singleOptRegex.test(p))) {
           parts.forEach(p => {
@@ -1260,6 +1258,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
               }
             }
           });
+          inExplainMode = false;
           continue;
         }
 
@@ -1274,14 +1273,19 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
               currentQ.hasExplicitAnswer = true;
             }
           }
+          inExplainMode = false;
           continue;
         }
 
-        // 6. Dòng phụ của câu hỏi (ví dụ các câu a., b., c., d. trong bài sắp xếp)
+        // 6. Nối tiếp nội dung giải thích nếu lời giải dài nhiều dòng
+        if (inExplainMode) {
+          currentQ.explain += " " + line;
+          continue;
+        }
+
+        // 7. Dòng phụ của câu hỏi (ví dụ các câu a., b., c., d., e. trong bài sắp xếp)
         if (!currentQ.options[0] && !currentQ.options[1]) {
           currentQ.q += "\n" + line;
-        } else if (currentQ.explain) {
-          currentQ.explain += " " + line;
         }
       }
 
@@ -1337,10 +1341,11 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         explain: q.explain
       }));
 
+      const explainCount = editingQuestions.filter(q => q.explain && q.explain.trim().length > 0).length;
       renderEditorQuestions();
       document.getElementById("editor-card").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("paste-status-msg").textContent = `Đã tách thành công Bài đọc và ${editingQuestions.length} câu hỏi! Cô kiểm tra lại bên dưới rồi bấm "Lưu đề".`;
-      showToast(`Đã chuyển thành công ${editingQuestions.length} câu hỏi và phương án!`);
+      document.getElementById("paste-status-msg").textContent = `Đã tách thành công ${editingQuestions.length} câu hỏi (kèm ${explainCount}/${editingQuestions.length} lời giải thích)! Cô kiểm tra lại bên dưới rồi bấm "Lưu đề".`;
+      showToast(`Đã chuyển xong ${editingQuestions.length} câu hỏi và giải thích của cô!`);
     }
 
     function createBlankDrill() {
