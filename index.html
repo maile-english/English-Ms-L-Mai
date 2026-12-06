@@ -138,12 +138,12 @@
 
   <!-- ==================== PHÂN HỆ GIÁO VIÊN ==================== -->
   <main id="teacher-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 fade-in">
+    <!-- Thanh công cụ gọn gàng: Đã gộp Tiến bộ HS vào mục Kết quả -->
     <div class="bg-white rounded-2xl border border-slate-200 p-2 mb-5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div class="flex flex-wrap gap-1.5">
         <button onclick="switchTeacherTab('create')" id="t-tab-create" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold tab-active transition">Tạo & Chuyển đề</button>
         <button onclick="switchTeacherTab('exercises')" id="t-tab-exercises" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Bài tập</button>
         <button onclick="switchTeacherTab('homework')" id="t-tab-homework" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Bài về nhà</button>
-        <button onclick="switchTeacherTab('progress')" id="t-tab-progress" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Tiến bộ HS</button>
         <button onclick="switchTeacherTab('results')" id="t-tab-results" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Kết quả</button>
       </div>
       <div class="flex items-center gap-1.5">
@@ -362,28 +362,13 @@
       </div>
     </section>
 
-    <!-- TAB 4: THEO DÕI TIẾN BỘ TỪNG HỌC SINH -->
-    <section id="teacher-sec-progress" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">Theo dõi tiến bộ từng học sinh</h2>
-            <p class="text-xs text-slate-500">Tổng hợp lịch sử làm bài và biểu đồ điểm số cá nhân</p>
-          </div>
-          <select id="progress-student-select" onchange="renderStudentProgressDetail()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white min-w-[220px]"></select>
-        </div>
-
-        <div id="student-progress-dashboard" class="mt-5"></div>
-      </div>
-    </section>
-
-    <!-- TAB 5: KẾT QUẢ -->
+    <!-- TAB 4: KẾT QUẢ (GỘP TIẾN BỘ HỌC SINH + DANH SÁCH GỌN + CHI TIẾT LẦN 1 / LÀM LẠI) -->
     <section id="teacher-sec-results" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Bảng tổng hợp kết quả làm bài</h2>
-            <p class="text-xs text-slate-500">Kích vào <strong>Họ và tên</strong> để xem hồ sơ tổng hợp, hoặc bấm chữ <strong>Kết quả</strong> bên cạnh từng bài để xem chi tiết câu đúng/sai.</p>
+            <h2 class="text-lg font-bold text-slate-900">Tổng hợp Kết quả & Tiến bộ Học sinh</h2>
+            <p class="text-xs text-slate-500">Kích vào <strong>Họ và tên</strong> học sinh để xem các bài đã làm, số lần làm và biểu đồ tiến bộ cá nhân.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <select id="results-filter-mode" onchange="renderResultsTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
@@ -399,13 +384,10 @@
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50">
-                <th class="py-3 px-3">Họ và tên</th>
-                <th class="py-3 px-3">Chuyên đề</th>
-                <th class="py-3 px-3">Gói bài tập</th>
-                <th class="py-3 px-3">Hình thức</th>
-                <th class="py-3 px-3">Điểm số</th>
-                <th class="py-3 px-3">Thời gian nộp</th>
-                <th class="py-3 px-3 text-right">Thao tác</th>
+                <th class="py-3 px-4">Họ và tên</th>
+                <th class="py-3 px-4">Số bài đã làm</th>
+                <th class="py-3 px-4">Tiến bộ học sinh</th>
+                <th class="py-3 px-4 text-right">Thao tác</th>
               </tr>
             </thead>
             <tbody id="results-table-body" class="divide-y divide-slate-100"></tbody>
@@ -413,32 +395,32 @@
         </div>
       </div>
 
-      <!-- Khung Thống kê & Chi tiết bài làm của học sinh được chọn -->
+      <!-- Khung Chi tiết từng bài đã làm & Tiến bộ khi click vào tên học sinh -->
       <div id="student-detail-report-card" class="hidden bg-white rounded-2xl border-2 border-teal-600 p-5 shadow-md fade-in">
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div>
-            <span class="text-xs font-bold uppercase text-teal-700">Hồ sơ học tập cá nhân</span>
+            <span class="text-xs font-bold uppercase text-teal-700">Chi tiết kết quả & Tiến bộ học sinh</span>
             <h3 id="detail-report-student-name" class="text-lg font-extrabold text-slate-900"></h3>
           </div>
-          <button onclick="document.getElementById('student-detail-report-card').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Đóng</button>
+          <button onclick="closeStudentDetailReport()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Đóng</button>
         </div>
 
+        <!-- Thống kê tổng quan + Biểu đồ tiến bộ của học sinh -->
         <div id="detail-report-stats" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-4"></div>
+        <div id="detail-report-chart" class="mt-4"></div>
 
+        <!-- Bảng chi tiết từng bài đã làm: Kết quả lần 1 & Kết quả làm lại -->
         <div class="mt-5">
-          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2.5">Chi tiết từng bài đã thực hiện</h4>
+          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2.5">Danh sách các bài đã làm (Kích vào "Kết quả lần 1" hoặc "Kết quả làm lại" để xem câu đúng/sai)</h4>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
-                  <th class="py-2.5 px-3">Lần</th>
-                  <th class="py-2.5 px-3">Bài tập</th>
+                  <th class="py-2.5 px-3">Tên bài tập</th>
                   <th class="py-2.5 px-3">Chuyên đề</th>
-                  <th class="py-2.5 px-3">Hình thức</th>
-                  <th class="py-2.5 px-3">Số câu đúng</th>
-                  <th class="py-2.5 px-3">Điểm số</th>
-                  <th class="py-2.5 px-3">Thời gian</th>
-                  <th class="py-2.5 px-3 text-right">Chi tiết</th>
+                  <th class="py-2.5 px-3">Số lần làm</th>
+                  <th class="py-2.5 px-3">Kết quả lần 1</th>
+                  <th class="py-2.5 px-3">Kết quả làm lại</th>
                 </tr>
               </thead>
               <tbody id="detail-report-tbody" class="divide-y divide-slate-100"></tbody>
@@ -450,12 +432,12 @@
   </main>
 
   <!-- ==================== MODALS ==================== -->
-  <!-- Modal Xem Chi Tiết Từng Câu Đúng/Sai Khi Bấm Chữ "Kết quả" -->
+  <!-- Modal Xem Chi Tiết Từng Câu Đúng/Sai Khi Bấm "Kết quả lần 1" / "Kết quả làm lại" -->
   <div id="modal-attempt-breakdown" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl fade-in overflow-hidden">
       <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Bảng chi tiết bài làm</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Bảng chi tiết câu đúng / câu sai</span>
           <h3 id="modal-attempt-title" class="text-base sm:text-lg font-bold leading-snug"></h3>
           <p id="modal-attempt-subtitle" class="text-xs text-slate-300 mt-0.5"></p>
         </div>
@@ -647,7 +629,6 @@
     };
 
     let drills = JSON.parse(localStorage.getItem(STORAGE_KEYS.DRILLS)) || DEFAULT_DRILLS;
-    // Chuẩn hóa tên chuyên đề cũ (nếu có) sang "Mục 5: Luyện đề"
     drills.forEach(d => {
       if (d.topic && d.topic.startsWith("Mục 5:")) d.topic = "Mục 5: Luyện đề";
       if (!d.durationMinutes) d.durationMinutes = d.questions && d.questions.length >= 35 ? 50 : 10;
@@ -709,13 +690,11 @@
       }
     }
 
-    // Tạo URL chính xác thuộc riêng bài cô chọn để nhúng vào mã QR chiếu trên Tivi
     function buildQrUrlForSpecificDrill(drillId) {
       const baseUrl = window.location.origin + window.location.pathname;
       const drill = drills.find(d => d.id === drillId);
       if (!drill) return baseUrl;
 
-      // Rút gọn trường explain trong payload QR để mã QR luôn quét được siêu nhạy kể cả bài dài
       const compactDrill = {
         id: drill.id,
         title: drill.title,
@@ -1196,7 +1175,6 @@
       }
     }
 
-    // Tạo nhanh đề hoàn chỉnh 40 câu (50 phút) mức độ Nhận biết - Thông hiểu cho Mục 5: Luyện đề
     async function create40QuestionExam() {
       const assignMode = document.getElementById("ai-assign-type").value;
       const userPrompt = document.getElementById("ai-prompt-input").value.trim() || "Đề luyện thi Tốt nghiệp THPT môn Tiếng Anh (40 câu - Mức độ Nhận biết & Thông hiểu)";
@@ -1237,7 +1215,6 @@
         }
       }
 
-      // Bộ khung đề luyện hoàn chỉnh 40 câu mức Nhận biết - Thông hiểu (50 phút)
       const fullPassage = `[PART 1: ANNOUNCEMENT & LEAFLET COMPLETION (Questions 1 - 12)]
 VOLUNTEERS NEEDED FOR QUẢNG NGÃI GREEN SUMMER CAMP!
 Are you passionate (1) ______ protecting our local environment and coastal heritage? Join the annual Green Summer Youth Camp organized by high school students across Quảng Ngãi Province!
@@ -1703,7 +1680,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
 
     // ==================== BIÊN TẬP, TAB BÀI TẬP & CHIẾU TV ====================
     function switchTeacherTab(tab) {
-      ["create", "exercises", "homework", "progress", "results"].forEach(t => {
+      ["create", "exercises", "homework", "results"].forEach(t => {
         document.getElementById(`teacher-sec-${t}`).classList.add("hidden");
         const btn = document.getElementById(`t-tab-${t}`);
         btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition";
@@ -1713,7 +1690,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
 
       if (tab === "exercises") renderExercisesTab();
       if (tab === "homework") renderHomeworkTab();
-      if (tab === "progress") renderProgressTab();
       if (tab === "results") renderResultsTable();
     }
 
@@ -1723,7 +1699,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       }
       renderExercisesTab();
       renderHomeworkTab();
-      renderProgressTab();
       renderResultsTable();
     }
 
@@ -2017,103 +1992,74 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       showToast("Đã đưa bài vào mục Bài về nhà của học sinh!");
     }
 
-    // ==================== TAB TIẾN BỘ TỪNG HỌC SINH ====================
-    function renderProgressTab() {
-      const select = document.getElementById("progress-student-select");
-      const uniqueNames = [...new Set(results.map(r => r.studentName))];
-
-      if (uniqueNames.length === 0) {
-        select.innerHTML = `<option value="">Chưa có dữ liệu học sinh</option>`;
-        document.getElementById("student-progress-dashboard").innerHTML = `<p class="text-sm text-slate-500 py-6 text-center">Chưa có học sinh nào nộp bài. Khi học sinh làm bài, biểu đồ tiến bộ cá nhân sẽ tự động hiển thị tại đây.</p>`;
-        return;
-      }
-
-      const prev = select.value;
-      select.innerHTML = uniqueNames.map(n => `<option value="${n}">${n}</option>`).join("");
-      if (prev && uniqueNames.includes(prev)) select.value = prev;
-
-      renderStudentProgressDetail();
-    }
-
-    function renderStudentProgressDetail() {
-      const name = document.getElementById("progress-student-select").value;
-      const box = document.getElementById("student-progress-dashboard");
-      if (!name) return;
-
-      const stResults = results.filter(r => r.studentName === name).reverse();
-      const avg = (stResults.reduce((s, r) => s + r.score, 0) / stResults.length).toFixed(1);
-      const latest = stResults[stResults.length - 1].score;
-      const first = stResults[0].score;
-      const diff = (latest - first).toFixed(1);
-
-      const barsHtml = stResults.map((r, i) => `
-        <div class="flex flex-col items-center gap-1 flex-1 min-w-[44px]">
-          <span class="text-xs font-bold text-slate-700">${r.score}</span>
-          <div class="w-8 bg-slate-100 rounded-t-lg h-32 flex items-end overflow-hidden">
-            <div class="w-full ${r.score >= 7 ? 'bg-emerald-500' : (r.score >= 5 ? 'bg-teal-500' : 'bg-amber-500')} rounded-t-lg transition-all" style="height: ${r.score * 10}%"></div>
-          </div>
-          <span class="text-[10px] text-slate-500">Lần ${i + 1}</span>
-        </div>
-      `).join("");
-
-      box.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-xs text-slate-500">Số bài đã hoàn thành</span>
-            <p class="text-2xl font-extrabold text-slate-900 mt-1">${stResults.length} bài</p>
-          </div>
-          <div class="p-4 rounded-xl bg-teal-50 border border-teal-200">
-            <span class="text-xs text-teal-700">Điểm trung bình</span>
-            <p class="text-2xl font-extrabold text-teal-900 mt-1">${avg} / 10</p>
-          </div>
-          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-            <span class="text-xs text-amber-800">Mức độ tiến bộ</span>
-            <p class="text-2xl font-extrabold text-amber-900 mt-1">${diff >= 0 ? '+' + diff : diff} điểm</p>
-          </div>
-        </div>
-
-        <div class="p-4 rounded-xl border border-slate-200 bg-white">
-          <h4 class="text-xs font-bold uppercase text-slate-500 mb-4">Biểu đồ điểm số qua các lần luyện tập của ${name}</h4>
-          <div class="flex items-end gap-3 overflow-x-auto pb-2">${barsHtml}</div>
-        </div>
-      `;
-    }
-
-    // ==================== TAB KẾT QUẢ: NÚT "KẾT QUẢ" XEM CÂU ĐÚNG/SAI + NÚT "XÓA" ====================
+    // ==================== TAB KẾT QUẢ (GỘP TIẾN BỘ HS + DANH SÁCH GỌN + KẾT QUẢ LẦN 1 / LÀM LẠI) ====================
     function renderResultsTable() {
       const filter = document.getElementById("results-filter-mode").value;
       const tbody = document.getElementById("results-table-body");
       const filtered = results.filter(r => filter === "all" || r.mode === filter);
 
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">Chưa có dữ liệu bài làm nào.</td></tr>`;
+      // Gom nhóm theo từng học sinh (chuẩn hóa khoảng trắng)
+      const studentMap = new Map();
+      filtered.forEach(r => {
+        const key = r.studentName.trim().toLowerCase();
+        if (!studentMap.has(key)) {
+          studentMap.set(key, {
+            displayName: r.studentName.trim(),
+            records: []
+          });
+        }
+        studentMap.get(key).records.push(r);
+      });
+
+      const studentList = Array.from(studentMap.values());
+
+      if (studentList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-xs text-slate-400">Chưa có dữ liệu bài làm của học sinh nào.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(r => {
-        const safeName = r.studentName.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+      tbody.innerHTML = studentList.map(st => {
+        // Sắp xếp theo thời gian từ cũ đến mới để tính tiến bộ
+        const chronological = [...st.records].reverse();
+        const uniqueDrillsCount = new Set(chronological.map(x => x.drillId)).size;
+        const totalAttempts = chronological.length;
+        const firstScore = chronological[0].score;
+        const latestScore = chronological[chronological.length - 1].score;
+        const avgScore = (chronological.reduce((s, x) => s + x.score, 0) / totalAttempts).toFixed(1);
+        const diff = Number((latestScore - firstScore).toFixed(1));
+
+        let progressBadge = "";
+        if (totalAttempts === 1) {
+          progressBadge = `<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">TB: ${avgScore}/10 (Mới làm 1 lần)</span>`;
+        } else if (diff > 0) {
+          progressBadge = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Tiến bộ +${diff} điểm (TB: ${avgScore}/10)</span>`;
+        } else if (diff < 0) {
+          progressBadge = `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Giảm ${diff} điểm (TB: ${avgScore}/10)</span>`;
+        } else {
+          progressBadge = `<span class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">Ổn định ${latestScore}/10 (TB: ${avgScore}/10)</span>`;
+        }
+
+        const safeName = st.displayName.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+
         return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-3 px-3">
-              <button onclick="openStudentDetailReport('${safeName}')" class="font-bold text-teal-700 hover:text-teal-900 underline decoration-teal-300 underline-offset-2 text-left">
-                ${r.studentName}
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3.5 px-4">
+              <button onclick="openStudentDetailReport('${safeName}')" class="font-bold text-teal-700 hover:text-teal-900 underline decoration-teal-400 underline-offset-2 text-left text-sm sm:text-base">
+                ${st.displayName}
               </button>
             </td>
-            <td class="py-3 px-3 text-xs text-slate-600">${r.topic}</td>
-            <td class="py-3 px-3 text-xs font-medium text-slate-800">${r.drillTitle}</td>
-            <td class="py-3 px-3">
-              <span class="px-2 py-0.5 rounded text-[11px] font-bold ${r.mode === 'home' ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
-                ${r.mode === 'home' ? 'Bài về nhà' : 'Bài tập'}
-              </span>
+            <td class="py-3.5 px-4 text-xs sm:text-sm font-semibold text-slate-800">
+              ${uniqueDrillsCount} bài <span class="text-slate-400 font-normal">(${totalAttempts} lượt làm)</span>
             </td>
-            <td class="py-3 px-3 font-extrabold ${r.score >= 5 ? 'text-emerald-700' : 'text-rose-600'}">${r.score}/10 (${r.correct}/${r.total})</td>
-            <td class="py-3 px-3 text-xs text-slate-500">${r.timestamp}</td>
-            <td class="py-3 px-3 text-right">
+            <td class="py-3.5 px-4">
+              ${progressBadge}
+            </td>
+            <td class="py-3.5 px-4 text-right">
               <div class="inline-flex items-center gap-1.5">
-                <button onclick="openAttemptBreakdownModal('${r.id}')" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold">
-                  Kết quả
+                <button onclick="openStudentDetailReport('${safeName}')" class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold">
+                  Xem chi tiết
                 </button>
-                <button onclick="deleteResultRecord('${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">
+                <button onclick="deleteAllResultsForStudent('${safeName}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">
                   Xóa
                 </button>
               </div>
@@ -2123,34 +2069,143 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       }).join("");
     }
 
-    function deleteResultRecord(resultId) {
-      results = results.filter(r => r.id !== resultId);
+    function deleteAllResultsForStudent(studentName) {
+      const targetKey = studentName.trim().toLowerCase();
+      results = results.filter(r => r.studentName.trim().toLowerCase() !== targetKey);
       saveState();
       renderResultsTable();
-      renderProgressTab();
       renderExercisesTab();
       renderHomeworkTab();
-      if (activeDetailStudentName) {
-        const remaining = results.filter(r => r.studentName === activeDetailStudentName);
-        if (remaining.length > 0) {
-          openStudentDetailReport(activeDetailStudentName);
-        } else {
-          document.getElementById("student-detail-report-card").classList.add("hidden");
-          activeDetailStudentName = null;
-        }
+      if (activeDetailStudentName && activeDetailStudentName.trim().toLowerCase() === targetKey) {
+        closeStudentDetailReport();
       }
-      showToast("Đã xóa lượt kết quả làm bài.");
+      showToast(`Đã xóa toàn bộ kết quả của ${studentName}.`);
     }
 
-    function openAttemptBreakdownModal(resultId) {
+    function closeStudentDetailReport() {
+      document.getElementById("student-detail-report-card").classList.add("hidden");
+      activeDetailStudentName = null;
+    }
+
+    function openStudentDetailReport(studentName) {
+      activeDetailStudentName = studentName;
+      const filter = document.getElementById("results-filter-mode").value;
+      const targetKey = studentName.trim().toLowerCase();
+      const stResults = results
+        .filter(r => r.studentName.trim().toLowerCase() === targetKey && (filter === "all" || r.mode === filter))
+        .reverse();
+
+      if (stResults.length === 0) return;
+
+      const card = document.getElementById("student-detail-report-card");
+      card.classList.remove("hidden");
+      document.getElementById("detail-report-student-name").textContent = `Học sinh: ${studentName}`;
+
+      // 1. Thẻ thống kê tổng quan
+      const totalAttempts = stResults.length;
+      const avgScore = (stResults.reduce((sum, r) => sum + r.score, 0) / totalAttempts).toFixed(1);
+      const maxScore = Math.max(...stResults.map(r => r.score)).toFixed(1);
+      const diff = (stResults[stResults.length - 1].score - stResults[0].score).toFixed(1);
+
+      document.getElementById("detail-report-stats").innerHTML = `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-xs text-slate-500">Tổng số lượt làm</span>
+          <p class="text-xl font-extrabold text-slate-900 mt-1">${totalAttempts} lượt</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200">
+          <span class="text-xs text-teal-700">Điểm trung bình</span>
+          <p class="text-xl font-extrabold text-teal-900 mt-1">${avgScore} / 10</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+          <span class="text-xs text-emerald-700">Điểm cao nhất</span>
+          <p class="text-xl font-extrabold text-emerald-900 mt-1">${maxScore} / 10</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <span class="text-xs text-amber-800">Mức độ tiến bộ</span>
+          <p class="text-xl font-extrabold text-amber-900 mt-1">${diff >= 0 ? '+' + diff : diff} điểm</p>
+        </div>
+      `;
+
+      // 2. Biểu đồ tiến bộ của học sinh
+      const barsHtml = stResults.map((r, i) => `
+        <div class="flex flex-col items-center gap-1 flex-1 min-w-[46px]">
+          <span class="text-xs font-bold text-slate-700">${r.score}</span>
+          <div class="w-8 bg-slate-100 rounded-t-lg h-28 flex items-end overflow-hidden">
+            <div class="w-full ${r.score >= 7 ? 'bg-emerald-500' : (r.score >= 5 ? 'bg-teal-500' : 'bg-amber-500')} rounded-t-lg transition-all" style="height: ${r.score * 10}%"></div>
+          </div>
+          <span class="text-[10px] text-slate-500">Lượt ${i + 1}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("detail-report-chart").innerHTML = `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40">
+          <h4 class="text-xs font-bold uppercase text-slate-500 mb-3">Biểu đồ tiến bộ điểm số qua từng lượt làm của ${studentName}</h4>
+          <div class="flex items-end gap-3 overflow-x-auto pb-1">${barsHtml}</div>
+        </div>
+      `;
+
+      // 3. Gom nhóm theo từng bài tập để hiển thị: Tên bài, Số lần làm, "Kết quả lần 1", "Kết quả làm lại"
+      const drillGroups = new Map();
+      stResults.forEach(r => {
+        if (!drillGroups.has(r.drillId)) {
+          drillGroups.set(r.drillId, {
+            drillTitle: r.drillTitle,
+            topic: r.topic,
+            mode: r.mode,
+            attempts: []
+          });
+        }
+        drillGroups.get(r.drillId).attempts.push(r);
+      });
+
+      document.getElementById("detail-report-tbody").innerHTML = Array.from(drillGroups.values()).map(grp => {
+        const firstAttempt = grp.attempts[0];
+        const retryAttempts = grp.attempts.slice(1);
+        const modeBadge = grp.mode === "home"
+          ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">Bài về nhà</span>`
+          : `<span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold">Bài tập</span>`;
+
+        const firstBtn = `
+          <button onclick="openAttemptBreakdownModal('${firstAttempt.id}', 'Kết quả lần 1')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-bold transition">
+            <span>Kết quả lần 1: ${firstAttempt.score}/10 (${firstAttempt.correct}/${firstAttempt.total})</span>
+          </button>
+        `;
+
+        let retryHtml = `<span class="text-xs text-slate-400 italic">Chưa làm lại</span>`;
+        if (retryAttempts.length > 0) {
+          retryHtml = `<div class="flex flex-wrap gap-1.5">` + retryAttempts.map((att, rIdx) => `
+            <button onclick="openAttemptBreakdownModal('${att.id}', 'Kết quả làm lại (Lần ${rIdx + 2})')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-bold transition">
+              <span>Kết quả làm lại${retryAttempts.length > 1 ? ' #' + (rIdx + 1) : ''}: ${att.score}/10 (${att.correct}/${att.total})</span>
+            </button>
+          `).join("") + `</div>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 align-top">
+            <td class="py-3 px-3">
+              <div class="font-bold text-slate-900">${grp.drillTitle}</div>
+              <div class="mt-1">${modeBadge}</div>
+            </td>
+            <td class="py-3 px-3 text-slate-600">${grp.topic}</td>
+            <td class="py-3 px-3 font-bold text-slate-800">${grp.attempts.length} lần</td>
+            <td class="py-3 px-3">${firstBtn}</td>
+            <td class="py-3 px-3">${retryHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openAttemptBreakdownModal(resultId, attemptLabel = "Chi tiết bài làm") {
       const record = results.find(r => r.id === resultId);
       if (!record) return;
 
       const drill = drills.find(d => d.id === record.drillId);
       const letters = ["A", "B", "C", "D"];
 
-      document.getElementById("modal-attempt-title").textContent = `${record.studentName} — ${record.drillTitle}`;
-      document.getElementById("modal-attempt-subtitle").textContent = `Điểm: ${record.score}/10 (Đúng ${record.correct}/${record.total} câu) • Nộp lúc: ${record.timestamp}`;
+      document.getElementById("modal-attempt-title").textContent = `${record.studentName} — ${attemptLabel}`;
+      document.getElementById("modal-attempt-subtitle").textContent = `${record.drillTitle} • Điểm: ${record.score}/10 (Đúng ${record.correct}/${record.total} câu) • Nộp lúc: ${record.timestamp}`;
 
       const bodyEl = document.getElementById("modal-attempt-body");
 
@@ -2186,70 +2241,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       }
 
       document.getElementById("modal-attempt-breakdown").classList.remove("hidden");
-    }
-
-    function openStudentDetailReport(studentName) {
-      activeDetailStudentName = studentName;
-      const stResults = results.filter(r => r.studentName === studentName).reverse();
-      if (stResults.length === 0) return;
-
-      const card = document.getElementById("student-detail-report-card");
-      card.classList.remove("hidden");
-      document.getElementById("detail-report-student-name").textContent = `Học sinh: ${studentName}`;
-
-      const totalAttempts = stResults.length;
-      const avgScore = (stResults.reduce((sum, r) => sum + r.score, 0) / totalAttempts).toFixed(1);
-      const maxScore = Math.max(...stResults.map(r => r.score)).toFixed(1);
-      const totalCorrect = stResults.reduce((sum, r) => sum + r.correct, 0);
-      const totalQuestions = stResults.reduce((sum, r) => sum + r.total, 0);
-      const accuracyPct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
-
-      document.getElementById("detail-report-stats").innerHTML = `
-        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-          <span class="text-xs text-slate-500">Tổng số lần làm bài</span>
-          <p class="text-xl font-extrabold text-slate-900 mt-1">${totalAttempts} lần</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200">
-          <span class="text-xs text-teal-700">Điểm trung bình</span>
-          <p class="text-xl font-extrabold text-teal-900 mt-1">${avgScore} / 10</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-          <span class="text-xs text-emerald-700">Điểm cao nhất</span>
-          <p class="text-xl font-extrabold text-emerald-900 mt-1">${maxScore} / 10</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-          <span class="text-xs text-amber-800">Tỷ lệ trả lời đúng</span>
-          <p class="text-xl font-extrabold text-amber-900 mt-1">${accuracyPct}% (${totalCorrect}/${totalQuestions})</p>
-        </div>
-      `;
-
-      document.getElementById("detail-report-tbody").innerHTML = stResults.map((r, idx) => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-3 font-bold text-slate-700">Lần ${idx + 1}</td>
-          <td class="py-2.5 px-3 font-semibold text-slate-900">${r.drillTitle}</td>
-          <td class="py-2.5 px-3 text-slate-600">${r.topic}</td>
-          <td class="py-2.5 px-3">
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold ${r.mode === 'home' ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
-              ${r.mode === 'home' ? 'Bài về nhà' : 'Bài tập'}
-            </span>
-          </td>
-          <td class="py-2.5 px-3 font-medium">${r.correct}/${r.total} câu</td>
-          <td class="py-2.5 px-3 font-extrabold ${r.score >= 5 ? 'text-emerald-700' : 'text-rose-600'}">${r.score}/10</td>
-          <td class="py-2.5 px-3 text-slate-500">${r.timestamp}</td>
-          <td class="py-2.5 px-3 text-right">
-            <div class="inline-flex items-center gap-1.5">
-              <button onclick="openAttemptBreakdownModal('${r.id}')" class="px-2.5 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold">
-                Kết quả
-              </button>
-              <button onclick="deleteResultRecord('${r.id}')" class="px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">
-                Xóa
-              </button>
-            </div>
-          </td>
-        </tr>
-      `).join("");
-
-      card.scrollIntoView({ behavior: "smooth" });
     }
 
     function exportResultsCSV() {
