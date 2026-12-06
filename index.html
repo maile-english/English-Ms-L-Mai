@@ -839,19 +839,34 @@
     }
 
     async function pushDrillToGoogleSheet(drillObj) {
-      if (!sheetWebAppUrl || !drillObj) return;
+      if (!sheetWebAppUrl || !drillObj) return false;
       try {
-        await fetch(sheetWebAppUrl, {
+        const res = await fetch(sheetWebAppUrl, {
           method: "POST",
-          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "saveDrill",
             drill: drillObj
           })
         });
+        const data = await res.json();
+        return data && data.status === "ok";
       } catch (e) {
-        console.warn("Lỗi đẩy đề lên Google Sheet:", e);
+        try {
+          await fetch(sheetWebAppUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "saveDrill",
+              drill: drillObj
+            })
+          });
+          return true;
+        } catch (err2) {
+          console.warn("Lỗi đẩy đề lên Google Sheet:", err2);
+          return false;
+        }
       }
     }
 
@@ -1054,13 +1069,13 @@
       const isBuiltIn = DEFAULT_DRILLS.some(d => d.id === drill.id && d.title === drill.title);
       if (isBuiltIn) {
         return sheetWebAppUrl
-          ? `${baseUrl}#id=${encodeURIComponent(drill.id)}&s=${encodeURIComponent(sheetWebAppUrl)}`
-          : `${baseUrl}#id=${encodeURIComponent(drill.id)}`;
+          ? `${baseUrl}?id=${encodeURIComponent(drill.id)}&s=${encodeURIComponent(sheetWebAppUrl)}`
+          : `${baseUrl}?id=${encodeURIComponent(drill.id)}`;
       }
 
-      // Nếu đã kết nối Google Sheet: mã QR chỉ chứa ID bài + link Sheet -> siêu thoáng, quét 0.1 giây là mở thẳng bài!
+      // Nếu đã kết nối Google Sheet: dùng ?id=...&s=... (dùng dấu ? thay vì # để Zalo/Camera điện thoại không bao giờ cắt mất!)
       if (sheetWebAppUrl) {
-        return `${baseUrl}#id=${encodeURIComponent(drill.id)}&s=${encodeURIComponent(sheetWebAppUrl)}`;
+        return `${baseUrl}?id=${encodeURIComponent(drill.id)}&s=${encodeURIComponent(sheetWebAppUrl)}`;
       }
 
       // Nếu chưa kết nối Google Sheet: đóng gói nén nội dung vào URL
@@ -1082,7 +1097,7 @@
       };
 
       const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(compactPayload));
-      return `${baseUrl}#q=${compressed}`;
+      return `${baseUrl}?q=${compressed}`;
     }
 
     function saveState() {
@@ -2385,13 +2400,20 @@ Giải thích: Đại từ "This" quy chiếu lại việc lắp đặt pin mặ
       }
     }
 
-    function openTvForDrill(drillId) {
+    async function openTvForDrill(drillId) {
       activeTvDrillId = drillId;
+      const drill = drills.find(d => d.id === drillId);
       const card = document.getElementById("tv-projection-card");
       card.classList.remove("hidden");
       document.getElementById("tv-review-panel").classList.add("hidden");
       renderTvCardContent(drillId);
       card.scrollIntoView({ behavior: "smooth" });
+      if (sheetWebAppUrl && drill) {
+        const isDefault = DEFAULT_DRILLS.some(def => def.id === drill.id && def.title === drill.title);
+        if (!isDefault) {
+          await pushDrillToGoogleSheet(drill);
+        }
+      }
     }
 
     function drawQrForDrill(container, drill) {
@@ -2848,21 +2870,32 @@ Giải thích: Đại từ "This" quy chiếu lại việc lắp đặt pin mặ
       updateSheetIndicator();
       renderStudentHome();
 
+      // Nếu bài đã có sẵn trên máy (bài mặc định hoặc đã lưu trước đó) thì mở ngay
       if (pendingDirectDrillId && drills.some(d => d.id === pendingDirectDrillId)) {
         startStudentDrill(pendingDirectDrillId, true);
         if (sheetWebAppUrl) syncFromGoogleSheet(false);
         return;
       }
 
+      // Nếu bài chưa có trên điện thoại học sinh -> tải từ Google Sheet về rồi mở thẳng bài!
       if (sheetWebAppUrl) {
         const badge = document.getElementById("student-sync-badge");
-        if (badge) badge.textContent = "Đang tải đề từ lớp học...";
-        await syncFromGoogleSheet(false);
-        if (badge) badge.textContent = "Đã đồng bộ dữ liệu lớp học";
-
-        if (pendingDirectDrillId && drills.some(d => d.id === pendingDirectDrillId)) {
-          startStudentDrill(pendingDirectDrillId, true);
+        if (badge) badge.textContent = "Đang tải bài tập từ máy giáo viên...";
+        if (pendingDirectDrillId) {
+          showToast("Đang tải bài tập từ lớp học, em chờ 1 giây nhé...");
         }
+        const ok = await syncFromGoogleSheet(false);
+        if (badge) badge.textContent = ok ? "Đã đồng bộ dữ liệu lớp học" : "Chưa kết nối được máy chủ lớp";
+
+        if (pendingDirectDrillId) {
+          if (drills.some(d => d.id === pendingDirectDrillId)) {
+            startStudentDrill(pendingDirectDrillId, true);
+          } else {
+            showToast("Không tìm thấy bài này trên Sheet! Cô hãy bấm 'Lưu đề' hoặc 'Google Sheet -> Lưu kết nối' trên máy cô nhé.");
+          }
+        }
+      } else if (pendingDirectDrillId) {
+        showToast("Bài này chưa được đồng bộ lên Google Sheet nên điện thoại chưa tải được nội dung!");
       }
     })();
   </script>
