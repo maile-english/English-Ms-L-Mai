@@ -58,18 +58,19 @@
         <input type="text" id="student-name-input" oninput="renderStudentDrillList()" placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm font-medium" />
       </div>
 
+      <!-- Chọn Chuyên đề (Đã bỏ nút "Tất cả chuyên đề", click mục nào chỉ hiện các bài thuộc mục đó) -->
       <div class="mt-5">
         <label class="block text-sm font-semibold text-slate-700 mb-2">Chọn chuyên đề luyện tập:</label>
         <div id="student-topic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </div>
 
+      <!-- Chọn Hình thức: Tách bạch hoàn toàn Bài tập và Bài về nhà -->
       <div class="mt-5">
         <div class="flex items-center justify-between mb-2">
-          <label class="text-sm font-semibold text-slate-700">Danh sách bài luyện tập:</label>
+          <label id="student-list-heading" class="text-sm font-semibold text-slate-700">Danh sách bài luyện tập:</label>
           <div class="flex gap-1.5 bg-slate-100 p-1 rounded-lg text-xs font-semibold">
-            <button onclick="filterStudentMode('all')" id="st-filter-all" class="px-2.5 py-1 rounded-md bg-white text-teal-700 shadow-sm">Tất cả</button>
-            <button onclick="filterStudentMode('class')" id="st-filter-class" class="px-2.5 py-1 rounded-md text-slate-600">Bài tập</button>
-            <button onclick="filterStudentMode('home')" id="st-filter-home" class="px-2.5 py-1 rounded-md text-slate-600">Bài về nhà</button>
+            <button onclick="filterStudentMode('class')" id="st-filter-class" class="px-3 py-1 rounded-md bg-white text-teal-700 shadow-sm">Bài tập</button>
+            <button onclick="filterStudentMode('home')" id="st-filter-home" class="px-3 py-1 rounded-md text-slate-600">Bài về nhà</button>
           </div>
         </div>
         <div id="student-drill-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
@@ -138,7 +139,6 @@
 
   <!-- ==================== PHÂN HỆ GIÁO VIÊN ==================== -->
   <main id="teacher-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 fade-in">
-    <!-- Thanh công cụ gọn gàng: Đã gộp Tiến bộ HS vào mục Kết quả -->
     <div class="bg-white rounded-2xl border border-slate-200 p-2 mb-5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div class="flex flex-wrap gap-1.5">
         <button onclick="switchTeacherTab('create')" id="t-tab-create" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold tab-active transition">Tạo & Chuyển đề</button>
@@ -165,7 +165,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Trạm Soạn Bài AI & Chuyển Đề Trực Tuyến</h2>
-            <p class="text-xs text-slate-500">Hỗ trợ cả 2 chế độ: AI tự tạo đề mới (kể cả đề Luyện đề hoàn chỉnh 40 câu / 50 phút) hoặc chuyển đề Word có sẵn thành trắc nghiệm Online.</p>
+            <p class="text-xs text-slate-500">Hỗ trợ cả 2 chế độ: AI tự tạo đề mới hoặc chuyển đề Word có sẵn thành trắc nghiệm Online.</p>
           </div>
           <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-bold shrink-0">
             <button onclick="setCreateMode('ai')" id="mode-btn-ai" class="px-3 py-1.5 rounded-lg bg-white text-teal-700 shadow-sm">Soạn bài bằng AI</button>
@@ -186,10 +186,10 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Hình thức giao</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nơi hiển thị (Chỉ thuộc 1 trong 2 mục)</label>
             <select id="ai-assign-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white">
-              <option value="class">Bài luyện trên lớp</option>
-              <option value="home">Bài luyện ở nhà</option>
+              <option value="class">Bài tập (Trên lớp)</option>
+              <option value="home">Bài về nhà</option>
             </select>
           </div>
         </div>
@@ -288,13 +288,13 @@
       </div>
     </section>
 
-    <!-- TAB 2: BÀI TẬP -->
+    <!-- TAB 2: BÀI TẬP (CHỈ HIỂN THỊ BÀI TẬP TRÊN LỚP, KHÔNG HIỆN BÀI VỀ NHÀ) -->
     <section id="teacher-sec-exercises" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Danh sách Bài tập (<span id="exercises-total-count">0</span>)</h2>
-            <p class="text-xs text-slate-500">Mỗi bài cô soạn đều tự động lưu ở cả mục Giáo viên và mục Học sinh. Bấm <strong>Chiếu TV</strong> để mở mã QR của đúng bài đó và thống kê câu sai trực tiếp trên lớp.</p>
+            <h2 class="text-lg font-bold text-slate-900">Danh sách Bài tập trên lớp (<span id="exercises-total-count">0</span>)</h2>
+            <p class="text-xs text-slate-500">Chỉ hiển thị các bài thuộc mục <strong>Bài tập</strong>. Bấm <strong>Chiếu TV</strong> để mở mã QR của đúng bài đó và thống kê câu sai trực tiếp trên lớp.</p>
           </div>
         </div>
 
@@ -344,21 +344,16 @@
       </div>
     </section>
 
-    <!-- TAB 3: BÀI VỀ NHÀ -->
+    <!-- TAB 3: BÀI VỀ NHÀ (CHỈ HIỂN THỊ BÀI VỀ NHÀ, KHÔNG HIỆN BÀI TẬP TRÊN LỚP) -->
     <section id="teacher-sec-homework" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <h2 class="text-lg font-bold text-slate-900 mb-1">Giao bài luyện tập ở nhà</h2>
-        <p class="text-xs text-slate-500 mb-4">Chọn gói bài tập để đưa vào mục Bài về nhà. Cô chỉ cần gửi link chung của web, học sinh vào mục Bài về nhà sẽ thấy ngay bài mới.</p>
-
-        <div class="flex flex-col sm:flex-row gap-3">
-          <select id="hw-drill-select" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white"></select>
-          <button onclick="assignHomework()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm shrink-0">Đưa vào Bài về nhà</button>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Danh sách Bài về nhà (<span id="homework-total-count">0</span>)</h2>
+            <p class="text-xs text-slate-500">Chỉ hiển thị các bài thuộc mục <strong>Bài về nhà</strong>. Học sinh vào mục Bài về nhà sẽ thấy đúng danh sách này.</p>
+          </div>
         </div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <h3 class="font-bold text-slate-900 mb-3">Danh sách bài tập ở nhà</h3>
-        <div id="hw-assigned-list" class="space-y-3"></div>
+        <div id="hw-assigned-list" class="mt-4 space-y-3"></div>
       </div>
     </section>
 
@@ -405,11 +400,9 @@
           <button onclick="closeStudentDetailReport()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Đóng</button>
         </div>
 
-        <!-- Thống kê tổng quan + Biểu đồ tiến bộ của học sinh -->
         <div id="detail-report-stats" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-4"></div>
         <div id="detail-report-chart" class="mt-4"></div>
 
-        <!-- Bảng chi tiết từng bài đã làm: Kết quả lần 1 & Kết quả làm lại -->
         <div class="mt-5">
           <h4 class="text-xs font-bold uppercase text-slate-500 mb-2.5">Danh sách các bài đã làm (Kích vào "Kết quả lần 1" hoặc "Kết quả làm lại" để xem câu đúng/sai)</h4>
           <div class="overflow-x-auto">
@@ -432,7 +425,6 @@
   </main>
 
   <!-- ==================== MODALS ==================== -->
-  <!-- Modal Xem Chi Tiết Từng Câu Đúng/Sai Khi Bấm "Kết quả lần 1" / "Kết quả làm lại" -->
   <div id="modal-attempt-breakdown" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl fade-in overflow-hidden">
       <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
@@ -448,7 +440,6 @@
     </div>
   </div>
 
-  <!-- Modal Đăng nhập Giáo viên -->
   <div id="modal-teacher-login" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
       <h3 class="text-lg font-bold text-slate-900">Đăng nhập Giáo viên</h3>
@@ -462,7 +453,6 @@
     </div>
   </div>
 
-  <!-- Modal Đổi mật khẩu -->
   <div id="modal-change-pass" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
       <h3 class="text-lg font-bold text-slate-900">Đổi mật khẩu Giáo viên</h3>
@@ -486,7 +476,6 @@
     </div>
   </div>
 
-  <!-- Modal Cài đặt API Key -->
   <div id="modal-api-key" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
       <h3 class="text-lg font-bold text-slate-900">Cài đặt Khóa Gemini AI (Miễn phí)</h3>
@@ -638,8 +627,9 @@
     let teacherPass = localStorage.getItem(STORAGE_KEYS.PASS) || "GV123";
     let customApiKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || "";
 
-    let selectedStudentTopic = "ALL";
-    let selectedStudentModeFilter = "all";
+    // Mặc định chọn Mục 1 (không còn nút "Tất cả chuyên đề") và mặc định mở tab "Bài tập"
+    let selectedStudentTopic = TOPICS[0];
+    let selectedStudentModeFilter = "class";
     let activeQuizDrill = null;
     let studentAnswers = [];
     let quizTimerInterval = null;
@@ -683,6 +673,11 @@
           localStorage.setItem(STORAGE_KEYS.DRILLS, JSON.stringify(drills));
           if (payload.focusId) {
             pendingDirectDrillId = payload.focusId;
+            const target = drills.find(d => d.id === payload.focusId);
+            if (target) {
+              selectedStudentTopic = target.topic;
+              selectedStudentModeFilter = target.mode;
+            }
           }
         }
       } catch (e) {
@@ -854,23 +849,28 @@
       showToast("Đã lưu khóa Gemini AI!");
     }
 
-    // ==================== GIAO DIỆN HỌC SINH ====================
+    // ==================== GIAO DIỆN HỌC SINH (ĐÃ BỎ TẤT CẢ CHUYÊN ĐỀ & TÁCH BẠCH BÀI TẬP / BÀI VỀ NHÀ) ====================
     function renderStudentHome() {
       const topicGrid = document.getElementById("student-topic-grid");
-      const allBtnClass = selectedStudentTopic === "ALL"
-        ? "border-teal-600 bg-teal-50 text-teal-800 font-bold"
-        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-medium";
 
-      let html = `<button onclick="selectStudentTopic('ALL')" class="p-3 rounded-xl border text-left text-xs transition ${allBtnClass}">Tất cả chuyên đề (${drills.length})</button>`;
-
-      TOPICS.forEach(tp => {
+      // Chỉ hiển thị 5 chuyên đề cụ thể (đã bỏ nút "Tất cả chuyên đề")
+      topicGrid.innerHTML = TOPICS.map(tp => {
         const count = drills.filter(d => d.topic === tp).length;
         const activeClass = selectedStudentTopic === tp
-          ? "border-teal-600 bg-teal-50 text-teal-800 font-bold"
+          ? "border-teal-600 bg-teal-50 text-teal-800 font-bold shadow-xs"
           : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-medium";
-        html += `<button onclick="selectStudentTopic('${tp}')" class="p-3 rounded-xl border text-left text-xs transition ${activeClass}">${tp} (${count})</button>`;
+        return `<button onclick="selectStudentTopic('${tp}')" class="p-3 rounded-xl border text-left text-xs transition ${activeClass}">${tp} (${count})</button>`;
+      }).join("");
+
+      // Đồng bộ trạng thái nút Bài tập / Bài về nhà
+      ["class", "home"].forEach(m => {
+        const btn = document.getElementById(`st-filter-${m}`);
+        if (m === selectedStudentModeFilter) {
+          btn.className = "px-3 py-1 rounded-md bg-white text-teal-700 shadow-sm";
+        } else {
+          btn.className = "px-3 py-1 rounded-md text-slate-600";
+        }
       });
-      topicGrid.innerHTML = html;
 
       renderStudentDrillList();
     }
@@ -882,12 +882,12 @@
 
     function filterStudentMode(mode) {
       selectedStudentModeFilter = mode;
-      ["all", "class", "home"].forEach(m => {
+      ["class", "home"].forEach(m => {
         const btn = document.getElementById(`st-filter-${m}`);
         if (m === mode) {
-          btn.className = "px-2.5 py-1 rounded-md bg-white text-teal-700 shadow-sm";
+          btn.className = "px-3 py-1 rounded-md bg-white text-teal-700 shadow-sm";
         } else {
-          btn.className = "px-2.5 py-1 rounded-md text-slate-600";
+          btn.className = "px-3 py-1 rounded-md text-slate-600";
         }
       });
       renderStudentDrillList();
@@ -895,17 +895,22 @@
 
     function renderStudentDrillList() {
       const listEl = document.getElementById("student-drill-list");
+      const headingEl = document.getElementById("student-list-heading");
       const currentName = document.getElementById("student-name-input").value.trim().toLowerCase();
       const displayName = document.getElementById("student-name-input").value.trim();
 
+      const modeLabel = selectedStudentModeFilter === "home" ? "Bài về nhà" : "Bài tập";
+      headingEl.textContent = `${modeLabel} — ${selectedStudentTopic}:`;
+
+      // Lọc nghiêm ngặt theo đúng Chuyên đề đang chọn VÀ đúng Hình thức (Bài tập riêng, Bài về nhà riêng)
       const filtered = drills.filter(d => {
-        const matchTopic = selectedStudentTopic === "ALL" || d.topic === selectedStudentTopic;
-        const matchMode = selectedStudentModeFilter === "all" || d.mode === selectedStudentModeFilter;
+        const matchTopic = d.topic === selectedStudentTopic;
+        const matchMode = d.mode === selectedStudentModeFilter;
         return matchTopic && matchMode;
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Chưa có bài tập nào ở mục này.</div>`;
+        listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Chưa có ${modeLabel.toLowerCase()} nào trong "${selectedStudentTopic}".</div>`;
         return;
       }
 
@@ -1137,6 +1142,10 @@
 
     function exitStudentQuiz() {
       clearInterval(quizTimerInterval);
+      if (activeQuizDrill) {
+        selectedStudentTopic = activeQuizDrill.topic;
+        selectedStudentModeFilter = activeQuizDrill.mode;
+      }
       document.getElementById("student-quiz-card").classList.add("hidden");
       document.getElementById("student-setup-card").classList.remove("hidden");
       renderStudentHome();
@@ -1678,7 +1687,7 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       showToast(`Đã tạo khung đề trống (${qCount} câu).`);
     }
 
-    // ==================== BIÊN TẬP, TAB BÀI TẬP & CHIẾU TV ====================
+    // ==================== BIÊN TẬP, TAB BÀI TẬP & TAB BÀI VỀ NHÀ TÁCH BIỆT ====================
     function switchTeacherTab(tab) {
       ["create", "exercises", "homework", "results"].forEach(t => {
         document.getElementById(`teacher-sec-${t}`).classList.add("hidden");
@@ -1791,27 +1800,32 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
 
       saveState();
       renderExercisesTab();
+      renderHomeworkTab();
       renderStudentHome();
-      showToast("Đã lưu đề vào cả mục Giáo viên và mục Học sinh!");
+      const targetName = mode === "home" ? "Bài về nhà" : "Bài tập";
+      showToast(`Đã lưu đề vào đúng mục "${targetName}"!`);
     }
 
-    // ==================== TAB BÀI TẬP & CHIẾU TV (QR CHÍNH XÁC CỦA BÀI CÔ TẠO) ====================
+    // ==================== TAB BÀI TẬP (CHỈ HIỆN BÀI THUỘC MỤC BÀI TẬP: mode === 'class') ====================
     function renderExercisesTab() {
-      document.getElementById("exercises-total-count").textContent = drills.length;
+      const classDrills = drills.filter(d => d.mode === "class");
+      document.getElementById("exercises-total-count").textContent = classDrills.length;
       const listEl = document.getElementById("teacher-exercises-list");
 
-      listEl.innerHTML = drills.map(d => {
+      if (classDrills.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Chưa có bài nào trong mục Bài tập.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = classDrills.map(d => {
         const subCount = results.filter(r => r.drillId === d.id).length;
         const dur = d.durationMinutes || (d.questions.length >= 35 ? 50 : 10);
-        const modeBadge = d.mode === "home"
-          ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">Bài về nhà</span>`
-          : `<span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">Bài tập</span>`;
 
         return `
           <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                ${modeBadge}
+                <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">Bài tập</span>
                 <span class="text-xs font-medium text-slate-600">${d.topic}</span>
                 <span class="text-xs text-slate-400">• ${d.questions.length} câu (${dur} phút) • Đã làm: ${subCount} lần</span>
               </div>
@@ -1826,8 +1840,10 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         `;
       }).join("");
 
-      if (activeTvDrillId && drills.some(d => d.id === activeTvDrillId)) {
+      if (activeTvDrillId && classDrills.some(d => d.id === activeTvDrillId)) {
         renderTvCardContent(activeTvDrillId);
+      } else {
+        document.getElementById("tv-projection-card").classList.add("hidden");
       }
     }
 
@@ -1950,46 +1966,37 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       showToast("Đã xóa bài tập.");
     }
 
-    // ==================== TAB BÀI VỀ NHÀ ====================
+    // ==================== TAB BÀI VỀ NHÀ (CHỈ HIỆN BÀI THUỘC MỤC BÀI VỀ NHÀ: mode === 'home') ====================
     function renderHomeworkTab() {
-      const select = document.getElementById("hw-drill-select");
-      select.innerHTML = drills.map(d => `<option value="${d.id}">${d.title} (${d.topic})</option>`).join("");
-
       const homeDrills = drills.filter(d => d.mode === "home");
+      document.getElementById("homework-total-count").textContent = homeDrills.length;
       const listEl = document.getElementById("hw-assigned-list");
+
       if (homeDrills.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-slate-400">Chưa có bài tập ở nhà nào.</p>`;
+        listEl.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Chưa có bài nào trong mục Bài về nhà.</p>`;
         return;
       }
 
       listEl.innerHTML = homeDrills.map(d => {
         const subCount = results.filter(r => r.drillId === d.id).length;
+        const dur = d.durationMinutes || (d.questions.length >= 35 ? 50 : 10);
         return `
-          <div class="p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="font-bold text-sm text-slate-900">${d.title}</h4>
-              <p class="text-xs text-slate-500">${d.topic} • Đã làm: <strong class="text-teal-700">${subCount} lần</strong></p>
+          <div class="p-4 rounded-xl border border-slate-200 bg-amber-50/30 hover:bg-white transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">Bài về nhà</span>
+                <span class="text-xs font-medium text-slate-600">${d.topic}</span>
+                <span class="text-xs text-slate-400">• ${d.questions.length} câu (${dur} phút) • Đã làm: <strong class="text-teal-700">${subCount} lần</strong></span>
+              </div>
+              <h4 class="font-bold text-sm sm:text-base text-slate-900 truncate">${d.title}</h4>
             </div>
-            <div class="flex gap-1.5">
-              <button onclick="switchTeacherTab('create'); loadDrillIntoEditor('${d.id}', true)" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">Chỉnh sửa</button>
+            <div class="flex gap-1.5 shrink-0">
+              <button onclick="switchTeacherTab('create'); loadDrillIntoEditor('${d.id}', true)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">Chỉnh sửa</button>
               <button onclick="deleteDrill('${d.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100">Xóa</button>
             </div>
           </div>
         `;
       }).join("");
-    }
-
-    function assignHomework() {
-      const id = document.getElementById("hw-drill-select").value;
-      const drill = drills.find(d => d.id === id);
-      if (!drill) return;
-
-      drill.mode = "home";
-      saveState();
-      renderHomeworkTab();
-      renderExercisesTab();
-      renderStudentHome();
-      showToast("Đã đưa bài vào mục Bài về nhà của học sinh!");
     }
 
     // ==================== TAB KẾT QUẢ (GỘP TIẾN BỘ HS + DANH SÁCH GỌN + KẾT QUẢ LẦN 1 / LÀM LẠI) ====================
@@ -1998,7 +2005,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       const tbody = document.getElementById("results-table-body");
       const filtered = results.filter(r => filter === "all" || r.mode === filter);
 
-      // Gom nhóm theo từng học sinh (chuẩn hóa khoảng trắng)
       const studentMap = new Map();
       filtered.forEach(r => {
         const key = r.studentName.trim().toLowerCase();
@@ -2019,7 +2025,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       }
 
       tbody.innerHTML = studentList.map(st => {
-        // Sắp xếp theo thời gian từ cũ đến mới để tính tiến bộ
         const chronological = [...st.records].reverse();
         const uniqueDrillsCount = new Set(chronological.map(x => x.drillId)).size;
         const totalAttempts = chronological.length;
@@ -2101,7 +2106,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
       card.classList.remove("hidden");
       document.getElementById("detail-report-student-name").textContent = `Học sinh: ${studentName}`;
 
-      // 1. Thẻ thống kê tổng quan
       const totalAttempts = stResults.length;
       const avgScore = (stResults.reduce((sum, r) => sum + r.score, 0) / totalAttempts).toFixed(1);
       const maxScore = Math.max(...stResults.map(r => r.score)).toFixed(1);
@@ -2126,7 +2130,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         </div>
       `;
 
-      // 2. Biểu đồ tiến bộ của học sinh
       const barsHtml = stResults.map((r, i) => `
         <div class="flex flex-col items-center gap-1 flex-1 min-w-[46px]">
           <span class="text-xs font-bold text-slate-700">${r.score}</span>
@@ -2144,7 +2147,6 @@ Giải thích: Trước danh từ "opportunity" cần một tính từ ("wonderf
         </div>
       `;
 
-      // 3. Gom nhóm theo từng bài tập để hiển thị: Tên bài, Số lần làm, "Kết quả lần 1", "Kết quả làm lại"
       const drillGroups = new Map();
       stResults.forEach(r => {
         if (!drillGroups.has(r.drillId)) {
